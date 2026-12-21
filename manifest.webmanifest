@@ -1,0 +1,19 @@
+{
+  "name": "Piano de 0 a héroe",
+  "short_name": "Piano 0→héroe",
+  "description": "Aprende piano tocando: diecisiete niveles, teoría con ejemplos que suenan, una jam que te acompaña y juegos de práctica.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbfaf8",
+  "theme_color": "#a3162b",
+  "categories": ["education", "music"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

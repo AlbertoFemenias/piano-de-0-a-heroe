@@ -12,9 +12,15 @@ Una web para aprender piano **tocando**, pensada para quien ya conoce las notas 
 - **Jam automática**: música de fondo que va pasando por estilos (balada, ambiente, lo-fi, rock, boogie, rumba, jazz…). Cada estilo cambia de patrones, rellenos y colores por partes, y la app explica en todo momento qué está tocando cada mano.
 - **Crea tu jam**: la máquina de acompañamiento para elegir progresión, tonalidad, patrones de cada mano, rellenos y tempo, con puntos de partida que ya suenan bien.
 - **Práctica**: juegos de oído y de construcción de acordes, con niveles y rachas.
-- **Ajustes**: sonido (piano de cola grabado, piano eléctrico o sintetizado), volumen, reverberación, teclado seguido o separado y borrar el progreso.
+- **Ajustes**: sonido (piano de cola grabado, piano eléctrico o sintetizado), volumen, reverberación, teclado seguido o separado, teclado MIDI, y borrar o pasar tu progreso a otro dispositivo.
 
-El teclado muestra el pedal (cuándo pisarlo y cambiarlo) y el progreso se guarda en el navegador (localStorage); no hay cuentas ni servidor.
+Además:
+
+- **Teclado MIDI**: conecta tu piano digital por USB (probado pensando en un Casio CT-S1) y verás en morado lo que tocas; en Práctica, tocas el acorde y se comprueba solo. También puedes hacer que lo que toca la app suene en tu teclado. Funciona en Chrome y Edge (ordenador y Android); en iPhone no hay Web MIDI.
+- **Teclado del ordenador**: sin piano a mano, A S D F… son las teclas blancas y W E T Y U las negras.
+- **Instalable y sin conexión**: se puede añadir a la pantalla de inicio y, tras la primera visita, funciona sin red.
+
+El teclado muestra el pedal (cuándo pisarlo y cambiarlo) y el progreso se guarda en el navegador (localStorage); no hay cuentas ni servidor. Para seguir en otro dispositivo, Ajustes da un código que se copia en uno y se pega en el otro.
 
 ## Lecciones en vídeo
 
@@ -28,10 +34,18 @@ Las explicaciones de la app son propias. Estos son los vídeos que inspiraron pa
 
 ## Cómo funciona
 
-Es un único `index.html` sin dependencias ni proceso de compilación: HTML, CSS y JavaScript a mano, con Web Audio. La carpeta `audio/` tiene 20 muestras de piano (una cada tres semitonos) que se cargan al sonar la primera nota. Para probarla en local, sírvela con un servidor (por ejemplo `python3 -m http.server`), porque el navegador no carga las muestras abriendo el archivo directamente; sin ellas suena el piano sintetizado.
+Es un único `index.html` sin dependencias ni proceso de compilación: HTML, CSS y JavaScript a mano, con Web Audio y Web MIDI. Junto a él:
+
+- `audio/`: 20 muestras de piano (una cada tres semitonos) que se cargan al sonar la primera nota.
+- `fonts/`: Fraunces e Inter, servidas desde aquí (sin Google Fonts).
+- `img/`, `manifest.webmanifest` y `sw.js`: iconos, instalación y funcionamiento sin conexión. Si cambias fuentes, iconos o muestras, sube `VERSION` en `sw.js`.
+- `spec.md` y `spec/contenido.json`: la especificación completa del producto y todo su contenido exportado, por si quieres rehacerla o ampliarla.
+
+Para probarla en local, sírvela con un servidor (por ejemplo `python3 -m http.server`), porque el navegador no carga las muestras abriendo el archivo directamente; sin ellas suena el piano sintetizado.
 
 ## Créditos
 
+- Fuentes: [Fraunces](https://github.com/undercasetype/Fraunces) e [Inter](https://rsms.me/inter/), licencia SIL Open Font License 1.1.
 - Piano de cola: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) de Alexander Holm, licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Muestras recortadas y convertidas a MP3 mono.
 
 La web se publica con GitHub Pages desde la rama `main`.

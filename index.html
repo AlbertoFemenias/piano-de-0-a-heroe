@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piano de 0 a héroe</title>
-<meta name="description" content="Aprende piano tocando: progresiones, acordes, patrones y rellenos en una ruta de diez niveles, con nomenclatura Do, Re, Mi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%B9%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Aprende piano tocando: una ruta de diecisiete niveles con acordes, progresiones, patrones, rellenos e improvisación, teoría con ejemplos que suenan y una jam que acompaña. Nomenclatura Do, Re, Mi.">
+<meta name="theme-color" content="#a3162b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Piano de 0 a héroe">
+<meta property="og:description" content="Aprende piano tocando: diecisiete niveles, teoría con ejemplos que suenan y una jam que te acompaña.">
+<meta property="og:image" content="https://albertofemenias.github.io/piano-de-0-a-heroe/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Piano 0→héroe">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <meta name="claude:search" content="Aplicación para aprender piano tocando, con nomenclatura española (Do, Re, Mi): una ruta de diecisiete niveles en cuatro bloques, con pasos para tocar, entender, retos y una pieza por nivel. Incluye una sección de teoría con capítulos y glosario, trucos, un explorador de acordes, una jam automática que explica qué toca y juegos de oído. Teclado de piano interactivo con sonido de piano de cola e indicador de pedal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fraunces-700.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141110);--ink:light-dark(#1b1513,#f4efea);--mute:light-dark(#6d635d,#aaa098);--panel:light-dark(#f0ebe5,#221d1b);--line:light-dark(#ddd4ca,#3a322e);--felt:light-dark(#a3162b,#ff5c70);--band:light-dark(#a3162b,#8e1426);--rh:#ffd23f;--lh:#3fb2ff;--ok:light-dark(#16794a,#3ccf7e);--bad:light-dark(#c42a20,#ff7064)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -124,7 +135,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
   <div class="intro" id="rIntro" hidden>
    <h2>Cómo funciona</h2>
    <ol>
-    <li><b>Ten tu piano o teclado delante.</b> Vale cualquiera. La app suena y te enseña qué teclas tocar; tú lo tocas en tu instrumento. Si no tienes, puedes tocar las teclas de la pantalla.</li>
+    <li><b>Ten tu piano o teclado delante.</b> Vale cualquiera. La app suena y te enseña qué teclas tocar; tú lo tocas en tu instrumento. Si es digital y tiene USB, conéctalo en Ajustes y la app verá lo que tocas. Si no tienes, puedes tocar las teclas de la pantalla o, en el ordenador, las letras A S D F…</li>
     <li><b>Escucha primero, toca después.</b> En cada paso pulsa «Escuchar». Con «Tú: derecha» la app deja de tocar esa mano y la tocas tú, siguiendo las teclas con contorno.</li>
     <li><b>Colores:</b> <span class="dot" style="background:var(--lh)"></span>azul, mano izquierda; <span class="dot" style="background:var(--rh)"></span>amarillo, mano derecha. Las notas se llaman Do, Re, Mi, Fa, Sol, La y Si.</li>
     <li><b>A tu ritmo.</b> Cuando te salga, pulsa «¡Lo tengo!» y sigue. ¿Una duda? En <b>Teoría</b> lo tienes todo explicado. Tu progreso se guarda en este navegador.</li>
@@ -387,10 +398,27 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
  <div class="sl"><label for="aRev">Sala (reverberación)</label><input type="range" id="aRev" min="0" max="60" step="2"><output id="aRevV"></output></div>
  <h3>Teclado</h3>
  <div class="seg" id="aKb"><button data-v="one">Teclado seguido</button><button data-v="split">Manos separadas</button></div>
+ <h3>Tocar desde tu teclado</h3>
+ <p class="legend" style="margin-top:0">Conecta tu teclado o piano digital por USB (MIDI) y verás en morado las teclas que tocas. En Práctica, toca el acorde y la app lo comprueba sola.</p>
+ <div class="tp"><button class="tog" id="aMidi">Conectar teclado</button></div>
+ <p class="legend" id="aMidiSt" aria-live="polite"></p>
+ <div id="aMidiOpt" hidden>
+  <p class="legend">Lo que toca la app suena en</p>
+  <div class="seg" id="aMo" style="margin-top:6px"><button data-v="app">La app</button><button data-v="kb">Tu teclado</button></div>
+  <div class="tp"><button class="tog" id="aEcho" aria-pressed="false">Oír también en la app lo que toco</button></div>
+ </div>
+ <div class="tp qwo"><button class="tog" id="aQw" aria-pressed="true">Usar el teclado del ordenador</button></div>
+ <p class="legend qwo">Sin piano a mano, en el ordenador: A S D F G H J K son las teclas blancas desde Do, W E T Y U las negras, y Z y X bajan o suben una octava.</p>
  <h3>Tu progreso</h3>
  <p id="aProg"></p>
  <div class="tp"><button class="btn danger" id="aReset">Borrar mi progreso</button></div>
  <p class="legend">Se borran los pasos hechos, los retos, las rachas y los días de práctica. Tus ajustes y lo que tengas en el Jam se quedan.</p>
+ <details class="xfer"><summary>Pasar tu progreso a otro dispositivo</summary>
+  <p class="legend">El progreso se guarda en este navegador. Para seguir en otro (del móvil al ordenador, por ejemplo), copia aquí tu código y pégalo en Ajustes del otro. Lleva tus pasos, retos, rachas y ajustes.</p>
+  <div class="tp"><button class="tog" id="aExp">Copiar mi código</button></div>
+  <textarea id="aCode" rows="3" spellcheck="false" autocomplete="off" aria-label="Código de progreso" placeholder="Pega aquí el código del otro dispositivo"></textarea>
+  <div class="tp"><button class="tog" id="aImp">Cargar este código</button></div>
+ </details>
  <h3>Ayuda</h3>
  <p><button class="linkb" id="aHelp">Ver otra vez «Cómo funciona»</button></p>
  <h3>Créditos</h3>
@@ -402,6 +430,14 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 .sl{display:grid;grid-template-columns:minmax(0,1fr) 3.5ch;align-items:center;gap:2px 10px;margin:10px 0}.sl label{grid-column:1/-1;font-size:14px;color:var(--mute);font-weight:700}
 .sl input{width:100%;height:40px;accent-color:var(--felt)}.sl output{font-variant-numeric:tabular-nums;text-align:right}
 #v-ajustes h3{font-size:20px;margin:26px 0 8px}.btn.danger{background:#b3261e;color:#fff}.btn.danger.armed{background:#7a1610}
+a{color:var(--felt);text-underline-offset:.15em}
+.kb.one .k.c0 i{font-size:clamp(8px,2.3vw,12px);letter-spacing:-.3px}
+.k.w.u{background:#b9a3ff}.k.b.u{background:#7650f0}.k.w.u i{color:#1b1030}.k.b.u i{color:#fff}
+body:not([data-midi=on]) .kbbar .you{display:none}
+@media (min-width:900px){.tabs{padding-left:calc(50% - 380px);padding-right:calc(50% - 380px)}}
+#aCode{display:block;width:100%;min-height:84px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px;font:13px/1.4 ui-monospace,Menlo,monospace;resize:vertical;word-break:break-all}
+details.xfer{margin-top:6px}details.xfer summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--felt);list-style:none}details.xfer summary::-webkit-details-marker{display:none}details.xfer summary::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}details.xfer[open] summary::before{transform:rotate(45deg)}
+@media (hover:none) and (pointer:coarse){.qwo{display:none}}
 </style>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -681,6 +717,7 @@ function smpLoad(){
 function voAdd(x){if(VO.length>160){const n=AC.currentTime;for(let k=VO.length-1;k>=0;k--)if(VO[k].end<n)VO.splice(k,1)}VO.push(x)}
 function pnote(m,t,d,v){
  if(!AC)return;v=v==null?.7:v;const k=S&&S.snd||'grand';
+ if(MI.out&&S.mo==='kb'){miOut(m,t,d,v);return}
  if(k==='grand'&&pGrand(m,t,d,v))return;
  if(k==='ep'){pEP(m,t,d,v);return}
  pSyn(m,t,d,v);
@@ -728,7 +765,7 @@ function pSyn(m,t,d,v){
 function hush(){
  if(!AC)return;const n=AC.currentTime;
  for(const x of VO){if(x.end<=n)continue;try{const p=x.g.gain;if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(n);else p.cancelScheduledValues(n);p.setTargetAtTime(0,n,.03);x.o.forEach(o=>o.stop(n+.25))}catch(e){}}
- VO.length=0;
+ VO.length=0;miHush();
 }
 function click(t,acc){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1760:1180;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(acc?.5:.3,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);g.connect(CLK);o.start(t);o.stop(t+.08)}
 
@@ -739,10 +776,10 @@ function play(cfg,st,opt){
  if(!audio())return;stopAll();opt=opt||{};
  Object.assign(E,{cfg,st,S:build(cfg),on:true,idx:0,beat:cfg.countin?-4:0,t:AC.currentTime+.12,loops:0,max:opt.loops||0,end:0,onstop:opt.onstop||null,q:[],ev:[]});
  st.clear();st.layer('tone',[]);
- E.tm=setInterval(tick,25);tick();requestAnimationFrame(frame);
+ E.tm=setInterval(tick,25);tick();requestAnimationFrame(frame);wlOn();
 }
 function stop(nat){
- if(!E.on)return;E.on=false;clearInterval(E.tm);if(nat!==true)hush();E.q=[];
+ if(!E.on)return;E.on=false;clearInterval(E.tm);if(nat!==true)hush();E.q=[];wlOff();
  const st=E.st,f=E.onstop;E.onstop=null;if(st)st.clear();if(f)f(nat===true);
 }
 function tick(){if(!E.on||!AC)return;let g=0;while(!E.end&&E.t<AC.currentTime+.15&&g++<32){sched();adv()}}
@@ -779,7 +816,7 @@ function stopAll(){stop();seqCancel()}
 const later=(t,tok,fn)=>setTimeout(()=>{if(tok===SQ)fn()},Math.max(0,(t-AC.currentTime)*1000));
 
 /* ---------- teclado ---------- */
-const ORD=['sc','tone','play','sel','fb'];
+const ORD=['sc','tone','play','sel','midi','fb'];
 function KB(el,lo,hi,one){
  this.el=el;this.lo=lo;this.hi=hi;this.one=!!one;this.L={};this.k={};this.onpress=null;
  const wh=[];for(let m=lo;m<=hi;m++)if(!BLK.includes(m%12))wh.push(m);
@@ -814,9 +851,10 @@ KB.prototype.paint=function(){
  }
 };
 function Stage(el,hooks){
+ this.el=el;
  el.querySelectorAll('.kbbar,.kb.one,.kbsw,.pedb').forEach(x=>x.remove());
  const bar=document.createElement('div'),one=document.createElement('div'),sw=document.createElement('button');
- bar.className='kbbar';bar.innerHTML='<span><span class="dot" style="background:var(--lh)"></span>Izquierda</span><span><span class="dot" style="background:var(--rh)"></span>Derecha</span>';
+ bar.className='kbbar';bar.innerHTML='<span><span class="dot" style="background:var(--lh)"></span>Izquierda</span><span><span class="dot" style="background:var(--rh)"></span>Derecha</span><span class="you"><span class="dot" style="background:#8b6cff"></span>Tú</span>';
  one.className='kb one';sw.type='button';sw.className='kbsw';sw.innerHTML='<span class="a">Separar manos</span><span class="b">Teclado seguido</span>';
  const pd=document.createElement('div');pd.className='pedb';pd.hidden=true;pd.innerHTML='<span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1.5 13h-7z"/><path d="M6 20h12"/></svg>Pedal</span><span class="pt"></span><small class="ps"></small>';
  el.prepend(one);el.prepend(bar);el.appendChild(pd);el.appendChild(sw);this.pd=pd;
@@ -1987,7 +2025,7 @@ function newQ(silent){
  ['sel','fb','tone'].forEach(n=>stP.layer(n,[]));fb('');$('#pOpts').innerHTML='';
  if(g==='build'){
   const c=P.cur=randC(lvl);
-  $('#pQ').innerHTML=`Toca <b>${esc(nm(c.ch.r)+' '+Q[c.ch.q].n)}</b> (${esc(cname(c.ch))}) en <b>${esc(INVN[c.inv])}</b>.<small>Pulsa las teclas en el teclado y luego «Comprobar».</small>`;
+  $('#pQ').innerHTML=`Toca <b>${esc(nm(c.ch.r)+' '+Q[c.ch.q].n)}</b> (${esc(cname(c.ch))}) en <b>${esc(INVN[c.inv])}</b>.<small>${esc(kbHint())}</small>`;
   pBtns(['pCheck','pHear','pHint','pSol','pNext']);
  }else if(g==='what'){
   const c=P.cur=randC(lvl);
@@ -1999,7 +2037,7 @@ function newQ(silent){
   pOpts(EARQ[lvl].map(q=>({t:cap1(Q[q].n),ok:q===c.ch.q})));pBtns(['pHear','pNext']);if(!silent)playChord(c.v,[],true);
  }else{
   const c=P.cur=voiceQ();
-  $('#pQ').innerHTML=`De <b>${esc(cname(c.A))}</b> (${esc(c.sv.map(m=>labIn(m,c.ta)).join('–'))}, en azul) a <b>${esc(cname(c.B))}</b>: toca ${esc(cname(c.B))} con la derecha moviendo lo mínimo.<small>Tonalidad de ${esc(nm(c.T))} mayor.</small>`;
+  $('#pQ').innerHTML=`De <b>${esc(cname(c.A))}</b> (${esc(c.sv.map(m=>labIn(m,c.ta)).join('–'))}, en azul) a <b>${esc(cname(c.B))}</b>: toca ${esc(cname(c.B))} con la derecha moviendo lo mínimo.<small>Tonalidad de ${esc(nm(c.T))} mayor.${MI.st==='on'?' Tócalo en tu teclado: al soltar, se comprueba solo.':''}</small>`;
   stP.show(c.sv,[],m=>labIn(m,c.ta),'l');pBtns(['pCheck','pHear','pHint','pSol','pNext']);if(!silent)playChord(c.sv,[],false);
  }
  renderScore();save();
@@ -2065,13 +2103,92 @@ function pAnswer(i){
 }
 
 /* ---------- arranque ---------- */
+/* ---------- teclado MIDI, pantalla encendida y copia del progreso ---------- */
+const MI={acc:null,in:[],out:null,held:new Set(),gest:new Set(),seq:{},st:'off',last:null};
+const QW={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15,Semicolon:16,Quote:17,BracketRight:18},QWD={},FINE=matchMedia('(hover:hover) and (pointer:fine)');
+function qwInit(){
+ document.addEventListener('keydown',e=>{const o=QW[e.code];if(o==null||e.repeat||e.ctrlKey||e.metaKey||e.altKey||S.qw===0||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.isContentEditable)return;
+  e.preventDefault();const m=60+12*(S.qo||0)+o;QWD[e.code]=m;miOn(m,85,true)});
+ document.addEventListener('keyup',e=>{const m=QWD[e.code];if(m==null)return;delete QWD[e.code];miOff(m)});
+ document.addEventListener('keydown',e=>{if((e.code==='KeyZ'||e.code==='KeyX')&&S.qw!==0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){S.qo=Math.max(-2,Math.min(1,(S.qo||0)+(e.code==='KeyX'?1:-1)));save();toast('Teclado del ordenador: la A es el Do '+['dos octavas por debajo del central','una octava por debajo del central','central','una octava por encima del central'][S.qo+2]+'.')}});
+ window.addEventListener('blur',()=>{Object.keys(QWD).forEach(k=>{const m=QWD[k];delete QWD[k];miOff(m)})});
+}
+const kbHint=()=>MI.st==='on'?'Tócalo en tu teclado: al soltar las teclas, la app lo comprueba sola. También vale pulsar las de la pantalla.':(FINE.matches&&S.qw!==0?'Pulsa las teclas de la pantalla, o tócalo con el teclado del ordenador (A S D F… son las blancas), y luego «Comprobar».':'Pulsa las teclas en el teclado y luego «Comprobar».');
+function miStage(){for(const s of [stT,stX,stH,stJ,stP])if(s&&s.el&&s.el.offsetParent&&s.el.closest('.view.on'))return s;return null}
+function miPaint(){const s=miStage();if(MI.last&&MI.last!==s)MI.last.layer('midi',[]);MI.last=s;if(s)s.layer('midi',[...MI.held].map(m=>({m,c:'u',t:defName(m)})))}
+function miMsg(e){const d=e.data,c=d[0]&0xf0;if(c===0x90&&d[2]>0)miOn(d[1],d[2]);else if(c===0x80||c===0x90)miOff(d[1]);else if(c===0xb0&&d[1]===64)miPed(d[2]>=64)}
+function miOn(m,v,qw){
+ MI.held.add(m);MI.gest.add(m);
+ if((qw||S.mecho&&S.mo!=='kb')&&audio())pnote(m,AC.currentTime+.005,qw?1.1:1.4,Math.min(1,.25+v/150));
+ const s=miStage();if(s){s.one.flash(m);(m>=60?s.rh:s.lh).flash(m)}miPaint();
+}
+function miOff(m){
+ if(!MI.held.delete(m))return;miPaint();if(MI.held.size)return;if(Object.keys(QWD).length)return;
+ const g=[...MI.gest];MI.gest.clear();
+ if(!g.length||!document.querySelector('#v-practica.on')||!P.cur||P.ans||(S.P.g!=='build'&&S.P.g!=='voice'))return;
+ if(g.length===1){if(stP.onpress)stP.onpress(g[0]);return}
+ P.sel=new Set(g);stP.layer('fb',[]);selShow();pCheck();
+ if(P.ans)setTimeout(()=>{if(P.ans&&document.querySelector('#v-practica.on'))newQ()},1800);
+}
+function miPed(on){if(E.on)return;const s=miStage();if(s)s.pedal(on?'on':'off')}
+function miOut(m,t,d,v){
+ const o=MI.out,ts=performance.now()+Math.max(0,(t-AC.currentTime)*1000),k=MI.seq[m]=(MI.seq[m]||0)+1;
+ try{o.send([0x90,m,Math.max(1,Math.min(127,Math.round(v*127)))],ts)}catch(e){return}
+ setTimeout(()=>{if(MI.seq[m]===k)try{o.send([0x80,m,0])}catch(e){}},ts-performance.now()+Math.max(.08,d)*1000);
+}
+function miHush(){const o=MI.out;if(!o)return;MI.seq={};try{if(o.clear)o.clear();o.send([0xb0,123,0]);o.send([0xb0,120,0])}catch(e){}}
+function miPorts(){
+ const a=MI.acc;if(!a)return;
+ MI.in=[...a.inputs.values()].filter(p=>p.state!=='disconnected');MI.in.forEach(p=>{p.onmidimessage=miMsg});
+ const outs=[...a.outputs.values()].filter(p=>p.state!=='disconnected');
+ MI.out=outs.find(o=>MI.in.some(i=>i.name===o.name))||outs[0]||null;
+ MI.st=MI.in.length?'on':'none';document.body.dataset.midi=MI.st==='on'?'on':'';
+ if(MI.st!=='on'){MI.held.clear();MI.gest.clear();miPaint()}
+ miUI();
+}
+async function miConnect(user){
+ if(!navigator.requestMIDIAccess){MI.st='na';miUI();return}
+ MI.st='wait';miUI();
+ try{MI.acc=await navigator.requestMIDIAccess({sysex:false});MI.acc.onstatechange=miPorts;S.midi=1;save();miPorts()}
+ catch(e){MI.st='deny';if(user){S.midi=0;save()}miUI()}
+}
+async function miInit(){
+ if(!S.midi||!navigator.requestMIDIAccess)return;
+ try{if(navigator.permissions){const q=await navigator.permissions.query({name:'midi'});if(q.state!=='granted')return}}catch(e){}
+ miConnect(false);
+}
+function miUI(){
+ const st=$('#aMidiSt');if(!st)return;
+ const T={off:'',na:'Este navegador no puede usar teclados MIDI. Funciona en Chrome o Edge, en ordenador y en Android; en iPhone y iPad no es posible.',wait:'Esperando permiso del navegador…',deny:'El navegador no ha dado permiso para usar MIDI. Puedes darlo en los permisos del sitio y volver a pulsar.',none:'Permiso dado, pero no veo ningún teclado. Conéctalo por USB y enciéndelo: aparecerá solo.',on:'Conectado: '+MI.in.map(p=>p.name).join(', ')+'.'};
+ st.textContent=T[MI.st]||'';$('#aMidi').textContent=MI.st==='on'||MI.st==='none'?'Buscar de nuevo':'Conectar teclado';
+ const sm=$('#pQ small');if(sm&&/«Comprobar»\.$|comprueba sola/.test(sm.textContent))sm.textContent=kbHint();
+ $('#aMidiOpt').hidden=MI.st!=='on';$('#aQw').setAttribute('aria-pressed',String(S.qw!==0));if(!MI.out&&S.mo==='kb')S.mo='app';
+ segSet('aMo',S.mo==='kb'?'kb':'app');$('#aMo [data-v=kb]').disabled=!MI.out;$('#aEcho').setAttribute('aria-pressed',String(!!S.mecho));
+}
+const WL={s:null};
+async function wlOn(){try{if(navigator.wakeLock&&!WL.s&&document.visibilityState==='visible'){const s=await navigator.wakeLock.request('screen');if(!E.on){s.release();return}WL.s=s;s.addEventListener('release',()=>{if(WL.s===s)WL.s=null})}}catch(e){}}
+function wlOff(){const s=WL.s;WL.s=null;try{if(s)s.release()}catch(e){}}
+const XP='P0H1.';
+function xpCode(){const b=new TextEncoder().encode(JSON.stringify(S));let t='';b.forEach(x=>{t+=String.fromCharCode(x)});return XP+btoa(t)}
+function xpRead(c){c=(c||'').replace(/\s+/g,'');if(!c.startsWith(XP))return null;try{const t=atob(c.slice(XP.length)),b=Uint8Array.from(t,x=>x.charCodeAt(0)),o=JSON.parse(new TextDecoder().decode(b));return o&&typeof o==='object'&&o.tr&&o.J?o:null}catch(e){return null}}
+function xpInit(){
+ $('#aExp').onclick=async()=>{const a=$('#aCode');a.value=xpCode();a.select();let ok=false;try{await navigator.clipboard.writeText(a.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}toast(ok?'Código copiado. Pégalo en el otro dispositivo, en Ajustes.':'Código listo en el recuadro: cópialo a mano.')};
+ $('#aImp').onclick=()=>{const o=xpRead($('#aCode').value);if(!o){toast('Ese código no es válido. Cópialo entero, empieza por '+XP);return}
+  const b=$('#aImp');if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Pulsa otra vez: sustituye tu progreso aquí';setTimeout(()=>{b.classList.remove('armed');b.textContent='Cargar este código'},5000);return}
+  stopAll();S=o;save();location.reload()};
+}
+
 function start(hot){
  const d=hot&&hot.J?hot:load(),D={tab:'ruta',done:{},rt:{id:null,last:null},sc2:{},days:[],J:null,X:{r:{l:0,a:0},q:'maj',inv:0,key:0,sev:false},P:{g:'build',lvl:'A'},sc:{},tr:{id:null,sp:1,play:'both',v:{},cs:{},cd:{}}};
  S=Object.assign(D,d||{});S.tr=Object.assign({id:null,sp:1,play:'both',v:{},cs:{},cd:{}},S.tr||{});S.X=Object.assign(D.X,S.X||{});S.P=Object.assign({g:'build',lvl:'A'},S.P||{});S.rt=Object.assign({id:null,last:null},S.rt||{});S.sc2=S.sc2||{};S.days=S.days||[];S.th=Object.assign({tab:'cap',cur:null,read:{}},S.th||{});
  J=null;J=S.J=Object.assign(dflt('pop4'),S.J||{});if(!Array.isArray(J.fills))J.fills=[];
  document.body.dataset.kb=S.kbm==='split'?'split':'one';
  if(!kbMode.on){kbMode.on=1;document.addEventListener('click',e=>{if(e.target.closest('.kbsw'))kbMode(S.kbm==='split'?'one':'split')})}
- ajInit();
+ ajInit();xpInit();miInit();qwInit();
+ $('#aQw').onclick=()=>{S.qw=S.qw===0?1:0;save();miUI()};
+ $('#aMidi').onclick=()=>miConnect(true);
+ $('#aMo').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;miHush();S.mo=b.dataset.v;save();miUI()};
+ $('#aEcho').onclick=()=>{S.mecho=!S.mecho;save();miUI()};
  $('#rIntroOk').onclick=()=>{S.intro=1;save();$('#rIntro').hidden=true;const g=$('#rHero [data-go]');if(g)g.click();else window.scrollTo(0,0)};
  $('#rHelp').onclick=()=>{S.intro=0;save();$('#rIntro').hidden=false;window.scrollTo(0,0)};
  $('#aHelp').onclick=()=>{S.intro=0;save();go('ruta')};
@@ -2140,7 +2257,8 @@ function start(hot){
 
  if(!S.mig2){S.mig2=1;const od=S.done||{};RUTA.forEach(r=>r.lessons.forEach((v,i)=>{if(v.old&&od[v.old])markDone(r,i)}))}
  if(!S.mig3){S.mig3=1;const cd=S.tr.cd||{};S.tr.ck=S.tr.ck||{};Object.keys(K0).forEach(id=>K0[id].forEach((k,i)=>{if((cd[id]||{})[i])S.tr.ck[k]=1}));if(/^n\d+$/.test(S.rt.id||''))S.rt.id=null;if(/^n\d+$/.test(S.rt.last||''))S.rt.last=null;save()}
- renderX();jamUI();newQ(true);route();
+ renderX();jamUI();newQ(true);route();miUI();
+ if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 const H=window.claude&&window.claude.hot;
 if(H&&H.snapshot)H.snapshot(()=>S);
