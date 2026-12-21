@@ -6,13 +6,12 @@ Una web para aprender piano **tocando**, pensada para quien ya conoce las notas 
 
 ## Qué tiene
 
-- **Ruta**: diez niveles cortos. En cada uno tocas, entiendes un poco de teoría, superas un reto y terminas con una pieza nueva para tu repertorio.
+- **Ruta**: diecisiete niveles cortos en cuatro bloques (los cimientos; acordes como un pianista; estilo, blues e improvisación; suena a pianista). Cada nivel introduce una sola idea nueva: tocas, entiendes por qué, superas un reto y terminas con una pieza nueva para tu repertorio.
 - **Trucos**: patrones y adornos sueltos para repasar, y las **lecciones en vídeo** en las que se basa parte de la ruta, cada una con su versión para practicar paso a paso.
-- **Acordes**: explorador de acordes e inversiones sobre un teclado.
+- **Teoría**: doce capítulos para leer en orden (del teclado y las distancias hasta las progresiones, el acompañamiento y la improvisación), con ejemplos que suenan sobre un teclado; un glosario de unos cincuenta términos con buscador; y el explorador de acordes e inversiones. Cada paso de la ruta enlaza con su capítulo.
 - **Jam automática**: música de fondo que va pasando por estilos (balada, ambiente, lo-fi, rock, boogie, rumba, jazz…). Cada estilo cambia de patrones, rellenos y colores por partes, y la app explica en todo momento qué está tocando cada mano.
 - **Crea tu jam**: la máquina de acompañamiento para elegir progresión, tonalidad, patrones de cada mano, rellenos y tempo, con puntos de partida que ya suenan bien.
 - **Práctica**: juegos de oído y de construcción de acordes, con niveles y rachas.
-
 - **Ajustes**: sonido (piano de cola grabado, piano eléctrico o sintetizado), volumen, reverberación, teclado seguido o separado y borrar el progreso.
 
 El teclado muestra el pedal (cuándo pisarlo y cambiarlo) y el progreso se guarda en el navegador (localStorage); no hay cuentas ni servidor.
@@ -23,9 +22,9 @@ Las explicaciones de la app son propias. Estos son los vídeos que inspiraron pa
 
 | Vídeo | En la app |
 | --- | --- |
-| [Learn This Relaxing Ambient Piano Pattern in 8 Minutes](https://www.youtube.com/watch?v=PC7SJbtTyOA) | Curso «Tu primera pieza ambiental» (niveles 2 y 7) |
-| [How to Add Fills, Runs and Embellishments to Chords](https://www.youtube.com/watch?v=Gcht0ISD2mw) | Curso «Do–Lam–Fa–Sol con adornos» (niveles 6 y 9) |
-| [Play This & People Will Think You've Been Playing for Years](https://www.youtube.com/watch?v=vqYyMB7LCQ4) | Truco «La onda» (desde el nivel 5) |
+| [Learn This Relaxing Ambient Piano Pattern in 8 Minutes](https://www.youtube.com/watch?v=PC7SJbtTyOA) | Curso «Tu primera pieza ambiental» (niveles 4 y 12) |
+| [How to Add Fills, Runs and Embellishments to Chords](https://www.youtube.com/watch?v=Gcht0ISD2mw) | Curso «Do–Lam–Fa–Sol con adornos» (niveles 3, 14 y 15) |
+| [Play This & People Will Think You've Been Playing for Years](https://www.youtube.com/watch?v=vqYyMB7LCQ4) | Truco «La onda» (desde el nivel 8) |
 
 ## Cómo funciona
 

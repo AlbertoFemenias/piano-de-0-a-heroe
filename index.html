@@ -6,7 +6,7 @@
 <title>Piano de 0 a héroe</title>
 <meta name="description" content="Aprende piano tocando: progresiones, acordes, patrones y rellenos en una ruta de diez niveles, con nomenclatura Do, Re, Mi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%B9%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="Aplicación para aprender piano tocando, con nomenclatura española (Do, Re, Mi): una ruta de diez niveles con pasos para tocar, entender, retos y una pieza por nivel. Incluye trucos y lecciones en vídeo, un explorador de acordes, una jam automática que va cambiando de estilo y explica qué toca en cada momento, un creador de jams y juegos de oído. Teclado de piano interactivo con sonido de piano de cola, indicador de pedal y ajustes de sonido.">
+<meta name="claude:search" content="Aplicación para aprender piano tocando, con nomenclatura española (Do, Re, Mi): una ruta de diecisiete niveles en cuatro bloques, con pasos para tocar, entender, retos y una pieza por nivel. Incluye una sección de teoría con capítulos y glosario, trucos, un explorador de acordes, una jam automática que explica qué toca y juegos de oído. Teclado de piano interactivo con sonido de piano de cola e indicador de pedal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -78,7 +78,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 </style>
 
 <header class="top"><div class="in">
- <div><h1>Piano de 0 a héroe</h1><p>Aprende tocando: diez niveles y, al final de cada uno, una pieza nueva para tu repertorio.</p></div>
+ <div><h1>Piano de 0 a héroe</h1><p>Aprende tocando: diecisiete niveles y, al final de cada uno, una pieza nueva para tu repertorio.</p></div>
  <div class="pg"><span id="pgTxt"></span><b><i id="pgBar"></i></b><span id="pgDays"></span></div>
 </div></header>
 
@@ -127,7 +127,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
     <li><b>Ten tu piano o teclado delante.</b> Vale cualquiera. La app suena y te enseña qué teclas tocar; tú lo tocas en tu instrumento. Si no tienes, puedes tocar las teclas de la pantalla.</li>
     <li><b>Escucha primero, toca después.</b> En cada paso pulsa «Escuchar». Con «Tú: derecha» la app deja de tocar esa mano y la tocas tú, siguiendo las teclas con contorno.</li>
     <li><b>Colores:</b> <span class="dot" style="background:var(--lh)"></span>azul, mano izquierda; <span class="dot" style="background:var(--rh)"></span>amarillo, mano derecha. Las notas se llaman Do, Re, Mi, Fa, Sol, La y Si.</li>
-    <li><b>A tu ritmo.</b> Cuando te salga, pulsa «¡Lo tengo!» y sigue. Tu progreso se guarda en este navegador.</li>
+    <li><b>A tu ritmo.</b> Cuando te salga, pulsa «¡Lo tengo!» y sigue. ¿Una duda? En <b>Teoría</b> lo tienes todo explicado. Tu progreso se guarda en este navegador.</li>
    </ol>
    <p class="legend">¿No oyes nada? Sube el volumen y, en el iPhone, quita el modo silencio.</p>
    <button class="btn" id="rIntroOk">Entendido, vamos</button>
@@ -139,7 +139,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
   <h2 class="sh">Tu repertorio</h2>
   <p class="legend">Las piezas que ya sabes tocar, una por nivel. Vuelve a ellas a menudo para no olvidarlas.</p>
   <div class="rep" id="rRep"></div>
-  <p class="legend">¿Quieres más? En <a href="#trucos">Trucos</a> tienes patrones y adornos sueltos para repasar o curiosear, y en el <a href="#jam">Jam</a> puedes escuchar estilos que cambian solos o crear una base para tocar encima.</p>
+  <p class="legend">¿Quieres más? En <a href="#teoria">Teoría</a> tienes todo explicado en orden y un glosario; en <a href="#trucos">Trucos</a>, patrones y adornos sueltos para repasar o curiosear, y en el <a href="#jam">Jam</a> puedes escuchar estilos que cambian solos o crear una base para tocar encima.</p>
   <p><button class="linkb" id="rHelp">¿Cómo funciona la app?</button></p>
  </div>
  <div id="rSlot"></div>
@@ -216,9 +216,40 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 .dia button{display:grid;justify-items:center;line-height:1.15;min-width:64px}.dia small{font-size:13px;opacity:.85}
 </style>
 
+<section class="view" id="v-teoria">
+ <div class="wrap" id="hList">
+  <h2 class="vt">Teoría</h2>
+  <div class="seg" id="hTab"><button data-v="cap">Capítulos</button><button data-v="glo">Glosario</button><button data-v="acordes">Acordes</button></div>
+  <div id="hCaps">
+   <p class="legend vi" style="margin-top:10px">Todo lo que usa la ruta, explicado en orden y con ejemplos que suenan. Léelo de principio a fin o salta al capítulo que necesites.</p>
+   <div class="tl" id="hCL"></div>
+  </div>
+  <div id="hGlo" hidden>
+   <p class="legend vi" style="margin-top:10px">Cada término en dos líneas, con su capítulo por si quieres saber más.</p>
+   <input type="search" id="hQ" placeholder="Busca: acorde, pedal, síncopa…" autocomplete="off" aria-label="Buscar en el glosario">
+   <div class="gl" id="hGL"></div>
+  </div>
+ </div>
+ <div id="hDet" hidden>
+  <div class="wrap"><button class="back" id="hBack">← Todos los capítulos</button><small class="hnum" id="hNum"></small><h2 class="tt" id="hTitle"></h2><p class="legend" id="hLead"></p></div>
+  <div class="rs"><div class="wrap"><div class="cap"><b id="hName"></b><span id="hSub"></span></div><div class="stage cmp" id="stH"><span class="hl">Mano derecha</span><div class="kb rh"></div><span class="hl">Mano izquierda</span><div class="kb lh"></div></div></div></div>
+  <div class="wrap"><div class="thb" id="hBody"></div><div class="tp hnav" id="hNav"></div></div>
+ </div>
+</section>
+<style>
+.tw{overflow-x:auto;margin:10px 0}.tt2{border-collapse:collapse;width:100%;font-size:15px}.tt2 th,.tt2 td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tt2 th{white-space:nowrap}.tt2 th{color:var(--mute);font-size:13px;font-weight:700}
+.thb{font-size:17px;line-height:1.6}.thb h4{font:700 21px/1.2 Fraunces,Georgia,serif;margin:26px 0 6px}.thb p{margin:8px 0}
+.hnum{display:block;color:var(--mute);font-weight:700;font-size:14px;margin-top:6px}.hnav{margin:26px 0 36px}
+#hQ{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:4px 0 12px}
+.gl{display:grid;gap:8px;margin-bottom:30px}.gi{background:var(--panel);border-radius:12px;padding:10px 14px}.gi b{display:block;font-size:17px}.gi p{margin:2px 0 0}.gi .linkb{min-height:36px;padding:4px 0;font-size:14px}
+.blq{margin:22px 0 0;font:700 22px/1.15 Fraunces,Georgia,serif}.lv .blq:first-child{margin-top:4px}.blq small{display:block;font:700 13px/1.4 Inter,system-ui,sans-serif;color:var(--felt)}.blq span{display:block;font:400 14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.thl{margin:12px 0 0}
+</style>
+
 <section class="view" id="v-acordes"><div class="wrap">
- <h2 class="vt">Acordes</h2>
- <p class="legend vi">Elige una nota y un tipo de acorde para ver qué teclas lo forman y oírlo. Más abajo puedes cambiar la inversión o ver los siete acordes de una tonalidad.</p>
+ <h2 class="vt">Teoría</h2>
+ <div class="seg" id="xTab"><button data-v="cap">Capítulos</button><button data-v="glo">Glosario</button><button data-v="acordes">Acordes</button></div>
+ <p class="legend vi" style="margin-top:10px">Elige una nota y un tipo de acorde para ver qué teclas lo forman y oírlo. Más abajo puedes cambiar la inversión o ver los siete acordes de una tonalidad.</p>
  <div class="cap"><b id="xName">Do</b><span id="xSub">mayor · estado fundamental</span></div>
  <div class="stage" id="stX"><span class="hl">Mano derecha</span><div class="kb rh"></div><span class="hl">Mano izquierda</span><div class="kb lh"></div></div>
  <div class="xi"><div><small>Notas del acorde</small><b id="xNotes"></b></div><div><small>Saltos en la derecha</small><b id="xForm"></b></div><div><small>Intervalos</small><span id="xIv"></span></div></div>
@@ -377,7 +408,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 <nav class="tabs" id="tabs" style="grid-template-columns:repeat(6,minmax(0,1fr))">
  <a href="#ruta" data-v="ruta"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg>Ruta</a>
  <a href="#trucos" data-v="trucos"><svg viewBox="0 0 24 24"><path d="M12 3l2.3 5.7L20 11l-5.7 2.3L12 19l-2.3-5.7L4 11l5.7-2.3z"/></svg>Trucos</a>
- <a href="#acordes" data-v="acordes"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 20v-6M15 20v-6M7.5 4v10h3V4M13.5 4v10h3V4"/></svg>Acordes</a>
+ <a href="#teoria" data-v="teoria"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6M9 10.5h6"/></svg>Teoría</a>
  <a href="#jam" data-v="jam"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>Jam</a>
  <a href="#practica" data-v="practica"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Práctica</a>
  <a href="#ajustes" data-v="ajustes"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Ajustes</a>
@@ -538,6 +569,7 @@ const RHP={
  rumba:{n:'Rumba',f:c=>rng(8).map(i=>{const a=i===0||i===3||i===6;return ev(i*.5,a?.45:.2,c.C,a?.66:.3)})},
  roll:{n:'Acorde rodado (lo-fi)',f:c=>{const r=(t,d,v)=>c.C.map((m,k)=>ev(t+k*.07,d-k*.07,[m],v));return r(0,2.4,.55).concat(r(2.5,1.5,.48))}},
  cima:{n:'Melodía en la nota de arriba',f:c=>{const C=c.C;return [ev(0,3,[C[C.length-1]],.58),ev(3,1,[C[C.length-2]],.46)]}},
+ drone8:{n:'Mano quieta en corcheas',f:c=>{const t=c.S.T.pc,a=above(md(t+7,12),63),b=above(t,a),d=above(md(t+2,12),b);return rng(8).map(i=>ev(i*.5,.5,[[a,b,d,b][i%4]],i%2?.45:.58))}},
  drone:{n:'Mano quieta (5–1–9 de la tónica)',f:c=>{const t=c.S.T.pc,a=above(md(t+7,12),63),b=above(t,a),d=above(md(t+2,12),b);return [a,b,d,b].map((m,i)=>ev(i,4-i,[m],i?.5:.6))}},
  rio:{n:'Río (sigue a la izquierda)',f:c=>{const tn=c.x.tn,t3=(tn.find(t=>base(t.lab)==='3')||tn[1]).pc,f5=(tn.find(t=>base(t.lab)==='5')||tn[2]||tn[1]).pc,a=above(t3,c.O),b=above(f5,a),d=above(tn[0].pc,b);return [ev(1.5,2.5,[a],.5),ev(2,2,[b],.52),ev(2.5,1.5,[d],.58),ev(3,1,[b],.5),ev(3.5,.5,[a],.46)]}},
  impro:{n:'Improvisación (ejemplo)',f:c=>{
@@ -803,14 +835,14 @@ Stage.prototype.hook=function(n,a,b){if(this.h[n])this.h[n](a,b)};
 Stage.prototype.show=function(rh,lh,lab,cr,cl){this.layer('tone',rh.map(m=>({m,c:cr||'r',t:lab(m)})).concat(lh.map(m=>({m,c:cl||'l',t:lab(m)}))))};
 
 /* ---------- estado ---------- */
-let S=null,J=null,JS=null,stX,stJ,stP,stT;
+let S=null,J=null,JS=null,stX,stJ,stP,stT,stH;
 const KEYS='piano0h';
 function load(){try{return JSON.parse(localStorage.getItem(KEYS)||'null')}catch(e){return null}}
 function save(){try{localStorage.setItem(KEYS,JSON.stringify(S))}catch(e){}}
 function dflt(id){const p=PG(id);return{prog:p.id,key:p.k,color:'tri',voic:'smooth',lh:p.lh,rh:p.rh,fills:[],every:false,play:'both',bpm:p.bpm,metro:false,countin:false,scale:false,custom:(J&&J.custom)||'I vi ii V'}}
 function cfgFrom(pl){
  const parts=pl.split('|'),cfg=dflt(parts[0]);
- parts.slice(1).forEach(kv=>{const [k,v]=kv.split('=');if(k==='fill')cfg.fills=v.split(',');else if(k==='every'||k==='scale')cfg[k]=v==='1';else if(k==='key'||k==='bpm')cfg[k]=+v;else cfg[k]=v});
+ parts.slice(1).forEach(kv=>{const [k,v]=kv.split('=');if(k==='fill')cfg.fills=v.split(',');else if(k==='every'||k==='scale')cfg[k]=v==='1';else if(k==='key'||k==='bpm'||k==='meter')cfg[k]=+v;else cfg[k]=v});
  return cfg;
 }
 
@@ -822,10 +854,11 @@ function playChord(rh,lh,arp){
  lh.forEach(m=>pnote(m,t,1.7,.7));rh.forEach(m=>pnote(m,t,1.5,.62));
  if(arp)rh.forEach((m,k)=>pnote(m,t+1.5+k*.2,.7,.55));
 }
+let XS=null;const xst=()=>XS||stT,xcap=(a,b)=>XS?hcap(a,b):rcap(a,b);
 function exChord(r,q,inv,bass){
  const ch={r,q},tn=tonesOf(ch),v=chordVoice(ch,inv),lh=bass?[48+tn[0].pc]:[];
- stT.show(v,lh,m=>labIn(m,tn));playChord(v,lh,true);
- rcap(cname(ch),Q[q].n+' · '+invName(v,tn)+' · '+v.map(m=>labIn(m,tn)).join(' – '));
+ xst().show(v,lh,m=>labIn(m,tn));playChord(v,lh,true);
+ xcap(cname(ch),Q[q].n+' · '+invName(v,tn)+' · '+v.map(m=>labIn(m,tn)).join(' – '));
 }
 function seqPlay(st,steps,dt,cap){
  if(!audio())return;stopAll();const tok=SQ,t0=AC.currentTime+.06;
@@ -842,29 +875,30 @@ function exSeq(pl){
   let lh;if(m[3]==='-')lh=[];else if(m[3])lh=[+m[3]];else{pb=pickBass(bassTone(ch,tn).pc,pb);lh=[pb]}
   pv=v;steps.push({rh:v,lh,tn,name:cname(ch),rom:ch.tok});
  }
- if(steps.length)seqPlay(stT,steps,1.15,s=>rcap(s.name,romD(s.rom)+' · '+invName(s.rh,s.tn)+' · '+s.rh.map(m=>labIn(m,s.tn)).join(' – ')));
+ if(steps.length)seqPlay(xst(),steps,1.15,s=>xcap(s.name,romD(s.rom)+' · '+invName(s.rh,s.tn)+' · '+s.rh.map(m=>labIn(m,s.tn)).join(' – ')));
 }
 function exNotes(pl,sim){
  const it=pl.split(',').map(x=>{const [m,t]=x.split('=');return{m:+m,t:t||defName(+m)}});
- if(sim){if(!audio())return;stopAll();const t=AC.currentTime+.03;it.forEach(x=>pnote(x.m,t,1.6,.7));stT.layer('tone',it.map(x=>({m:x.m,c:x.m<60?'l':'r',t:x.t})));rcap(it.map(x=>x.t).join(' + '),'a la vez');return}
+ if(sim){if(!audio())return;stopAll();const t=AC.currentTime+.03;it.forEach(x=>pnote(x.m,t,1.6,.7));xst().layer('tone',it.map(x=>({m:x.m,c:x.m<60?'l':'r',t:x.t})));xcap(it.map(x=>x.t).join(' + '),'a la vez');return}
  if(!audio())return;stopAll();const tok=SQ,t0=AC.currentTime+.05,dt=.42;
- rcap(it.map(x=>x.t).join(' – '),'Escucha y mira cada nota');
- it.forEach((x,i)=>{pnote(x.m,t0+i*dt,dt*1.6,.7);later(t0+i*dt,tok,()=>stT.layer('tone',it.slice(0,i+1).map((y,j)=>({m:y.m,c:(j===i?'':'g')+(y.m<60?'l':'r'),t:y.t}))))});
+ xcap(it.map(x=>x.t).join(' – '),'Escucha y mira cada nota');
+ it.forEach((x,i)=>{pnote(x.m,t0+i*dt,dt*1.6,.7);later(t0+i*dt,tok,()=>xst().layer('tone',it.slice(0,i+1).map((y,j)=>({m:y.m,c:(j===i?'':'g')+(y.m<60?'l':'r'),t:y.t}))))});
 }
 function exGrace(){
  if(!audio())return;stopAll();const tok=SQ,t=AC.currentTime+.05,L=m=>({60:'Do',63:'Re♯',64:'Mi',67:'Sol',48:'Do'}[m]);
  [0,1.6].forEach(o=>{pnote(48,t+o,1.4,.65);pnote(60,t+o,1.4,.6);pnote(67,t+o,1.4,.6);pnote(63,t+o,.13,.55);pnote(64,t+o+.11,1.3,.66);
-  later(t+o,tok,()=>stT.show([60,63,67],[48],L));later(t+o+.12,tok,()=>stT.show([60,64,67],[48],L))});
- rcap('Re♯ → Mi','nota de adorno sobre Do');
+  later(t+o,tok,()=>xst().show([60,63,67],[48],L));later(t+o+.12,tok,()=>xst().show([60,64,67],[48],L))});
+ xcap('Re♯ → Mi','nota de adorno sobre Do');
 }
 function exDemo(pl,btn){
  if(E.on&&E.btn===btn){stop();return}
  const cfg=cfgFrom(pl),n=build(cfg).ch.length;
  btn.dataset.lab=btn.dataset.lab||btn.textContent;
- play(cfg,stT,{loops:n>=8?1:2,onstop:()=>{btn.classList.remove('on');btn.textContent=btn.dataset.lab;if(E.btn===btn)E.btn=null}});
+ play(cfg,xst(),{loops:n>=8?1:2,onstop:()=>{btn.classList.remove('on');btn.textContent=btn.dataset.lab;if(E.btn===btn)E.btn=null}});
  btn.classList.add('on');btn.textContent='Parar';E.btn=btn;
 }
 function runEx(s,btn){
+ XS=btn&&btn.closest&&btn.closest('#v-teoria')?stH:null;
  const i=s.indexOf(':'),ty=i<0?s:s.slice(0,i),pl=i<0?'':s.slice(i+1);
  if(ty==='c'){const a=pl.split(':');exChord(parseRoot(a[0]),a[1],+a[2]||0,a[3]==='b')}
  else if(ty==='v')exSeq(pl);
@@ -879,16 +913,16 @@ function runEx(s,btn){
 }
 
 /* ---------- vistas ---------- */
-const VIEWS=['ruta','trucos','acordes','jam','practica','ajustes'];
+const VIEWS=['ruta','trucos','teoria','acordes','jam','practica','ajustes'];
 function go(v){stopAll();S.tab=v;if(location.hash!=='#'+v)location.hash=v;route();window.scrollTo(0,0)}
 function route(){
  let v=(location.hash||'').slice(1);if(!VIEWS.includes(v))v=S.tab||'ruta';
  const changed=S.tab!==v;S.tab=v;document.body.dataset.v=v;
  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
- $$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ $$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='acordes'&&a.dataset.v==='teoria')));
  if(changed){stopAll();window.scrollTo(0,0)}
  if(v==='jam'&&!E.on)jIdle();
- if(v==='ruta')rutaView();else if(v==='trucos')trucosView();else if(v==='ajustes')ajView();
+ if(v==='ruta')rutaView();else if(v==='trucos')trucosView();else if(v==='ajustes')ajView();else if(v==='teoria')thView();else if(v==='acordes')segSet('xTab','acordes');
  save();
 }
 
@@ -1286,7 +1320,7 @@ function seqText(evs,h,x,S2,M){
 }
 function stripHi(s,i){if(!s)return;[...s.children].forEach((c,k)=>c.classList.toggle('on',k===i));const c=s.children[i];if(c&&s.offsetParent)s.scrollTo({left:Math.max(0,c.offsetLeft-s.clientWidth/2+c.clientWidth/2),behavior:RMO.matches?'auto':'smooth'})}
 function mapHi(i){const t=$('#tMap');if(!t)return;t.querySelectorAll('tr[data-i]').forEach(r=>{const a=+r.dataset.i,b=r.dataset.to!=null?+r.dataset.to:a;r.classList.toggle('on',i>=a&&i<=b)})}
-const showRom=()=>!(TR.ctx==='ruta'&&TR.r&&TR.r.n<3);
+const showRom=()=>!(TR.ctx==='ruta'&&TR.r&&TR.r.n<6);
 function trCap(S2,i){const x=S2.ch[i],n=S2.ch.length,pl=E.on&&E.st===stT;stripHi($('#tProg'),i);mapHi(i);$('#tName').textContent=x.name;$('#tSub').textContent=(x.sec?x.sec+' · ':'')+(showRom()?romD(x.rom)+' · ':'')+'compás '+(i+1)+' de '+n+(pl&&!E.max?' · vuelta '+(E.loops+1):'');$('#tBar').textContent='Compás '+(i+1)+' de '+n;TR.bar=i}
 function trStep(i,ghost){
  if(!TR.r)return;const S2=TR.S,n=S2.ch.length;i=md(i,n);TR.bar=i;
@@ -1322,7 +1356,7 @@ function trRender(){
    $('#tCS').innerHTML=L.map((x,i)=>{const d=isDone(r,i);return `<button data-i="${i}" class="${i===ci?'on':''}${d?' ok':''}" aria-label="Paso ${i+1}: ${esc(x.t)}">${d?'✓':i+1}</button>`}).join('');
    $('#tCK').className='kind k-'+k;$('#tCK').textContent=KIND[k];
    $('#tCN').textContent='Paso '+(ci+1)+' de '+L.length+(dn?' · hecho':'');$('#tCT').textContent=v.t;
-   $('#tCX').innerHTML=(v.txt||'').replace('%PLIST%',plistHTML());$('#tCG').textContent=v.goal||'';$('#tCG').parentNode.hidden=!v.goal;
+   $('#tCX').innerHTML=(v.txt||'').replace('%PLIST%',plistHTML())+(v.th?`<p class="thl"><button class="linkb" data-th="${v.th}">Leer más en Teoría: ${esc((TEO.find(x=>x.id===v.th)||{t:''}).t)}</button></p>`:'');$('#tCG').textContent=v.goal||'';$('#tCG').parentNode.hidden=!v.goal;
    $('#tCSug').hidden=!hasP;if(hasP)$('#tCSug').textContent='Práctica sugerida: «'+PN[v.play||'L']+'», velocidad '+({0.6:'Lenta',0.8:'Media',1:'Normal'}[v.sp||1]||'Normal')+'.';
    $('#tCChk').hidden=!ck;if(ck){const b2=chkBest(ck);$('#tCChk').textContent=b2>=ck.n?'¡Reto superado! Tu mejor racha: '+b2+'.':'Tu mejor racha en este reto: '+b2+' de '+ck.n+'.'}
    $('#tCGo').hidden=!(hasP||ck||v.jam);$('#tCGo').textContent=ck?'Ir al reto':v.jam?'Abrir el Jam':(E.on&&E.st===stT?'Parar':'Practicar este paso');
@@ -1345,7 +1379,7 @@ function trRender(){
    $('#tMap').innerHTML=`<thead><tr><th>Compases</th><th>Parte</th><th>${DL}Izquierda</th><th>${DR}Derecha</th></tr></thead><tbody>`+secs.map(c=>`<tr data-i="${c.from}" data-to="${c.to}"><td>${c.from+1}${c.to>c.from?'–'+(c.to+1):''}</td><td><b>${esc(c.lab||'')}</b></td><td>${esc(c.lab==='Final'?'acorde largo':pn(LHP,c.pl||cfg.lh))}</td><td>${esc(c.lab==='Final'?'acorde largo':pn(RHP,c.pr||cfg.rh))}</td></tr>`).join('')+'</tbody>';
   }else{
    $('#tMapH').textContent='Mapa de acordes';$('#tMapL').textContent='Las teclas que toca cada mano en cada compás, de grave a agudo. Toca una fila para verla y oírla en el teclado.';
-   const imp=cfg.rh==='impro'?'teclas negras, improvisando':/imp5|mix6/.test(cfg.rh)?'Re, Mi, Fa, Sol y La, improvisando':'';
+   const imp=cfg.rh==='impro'?'notas de la '+TR.S.sc.n+', improvisando':/imp5|mix6/.test(cfg.rh)?'Re, Mi, Fa, Sol y La, improvisando':'';
    $('#tMap').innerHTML=`<thead><tr><th>Compás</th><th>Acorde</th><th>${DL}Izquierda</th><th>${DR}Derecha</th></tr></thead><tbody>`+TR.S.ch.map((x,i)=>{const evs=gen(TR.S,i,cfg);return `<tr data-i="${i}"><td>${i+1}</td><td><b>${esc(x.name)}</b>${sr?`<small>${esc(romD(x.rom))}</small>`:''}</td><td>${esc(nm2(evs,'L',x))}</td><td>${esc(imp||nm2(evs,'R',x))}</td></tr>`}).join('')+'</tbody>';
   }
   if(hasP)trStep(TR.bar<TR.S.ch.length?TR.bar:0);else{stT.act.clear();stT.sync();stT.layer('tone',[]);rcap(v.t,'Pulsa los botones del paso para verlos y oírlos aquí.')}
@@ -1364,9 +1398,9 @@ function trHear(){
  later(end+.15,tok,()=>trStep(i));
 }
 
-/* ---------- ruta: 10 niveles, cada uno con tocar, entender, reto y pieza ---------- */
+/* ---------- ruta: 17 niveles en 4 bloques; RUTA0 guarda la ruta antigua de 10 niveles para reutilizar pasos y migrar el progreso ---------- */
 const C_=id=>TRK.find(x=>x.id===id);
-const fc=(cid,i,kind,ex)=>Object.assign({},C_(cid).lessons[i],{kind:kind||'toca',ref:[cid,i],cfg:C_(cid).cfg},ex||{});
+const fc=(cid,i,kind,ex)=>Object.assign({},C_(cid).lessons[i],{kind:kind||'toca',ref:[cid,i],k:cid+'-'+i,cfg:C_(cid).cfg},ex||{});
 const tcf=id=>C_(id).cfg;
 const XB=(ex,l)=>`<button class="ex" data-ex="${ex}">${l}</button>`;
 const XBS=(...a)=>`<div class="exs">${a.join('')}</div>`;
@@ -1375,7 +1409,7 @@ const kindOf=v=>v.kind||(v.arr?'pieza':v.check?'reto':v.jam?'jam':'toca');
 const DEG=['I Do','ii Rem','iii Mim','IV Fa','V Sol','vi Lam','vii° Si°'].map(s=>{const[a,b]=s.split(' ');return `<button class="ex" data-ex="v:0|${a}"><small>${a}</small>${b}</button>`}).join('');
 const BAL={prog:'pop4',key:0,voic:'root',lh:'uno',rh:'redonda',bpm:76};
 const BAL2={prog:'pop4',key:0,voic:'smooth',lh:'red',rh:'redonda',bpm:76};
-const RUTA=[
+const RUTA0=[
 {id:'n1',n:1,t:'Primer día: suena bien desde ya',pay:'una improvisación con las dos manos en las teclas negras',rep:'Improvisación en teclas negras',
  hook:'Empezamos tocando, no estudiando. En cinco minutos estarás improvisando algo que suena bien; después entenderás por qué.',
  lessons:[
@@ -1386,7 +1420,7 @@ const RUTA=[
    txt:'En el piano todo se mide en <b>semitonos</b>: de una tecla a la de al lado, contando también las negras. Dos semitonos forman un <b>tono</b>.'+XBS(XB('s:64=Mi,65=Fa','Semitono: Mi → Fa'),XB('s:60=Do,62=Re','Tono: Do → Re'))+'Entre las cinco teclas negras nunca hay un semitono, siempre un tono o más. Por eso no chocan: forman la <b>escala pentatónica</b>, la escala sin choques.'+XBS(XB('s:66=Fa♯,68=Sol♯,70=La♯,73=Do♯,75=Re♯,78=Fa♯','Las cinco teclas negras')),
    goal:'Busca en tu piano un semitono y un tono.'},
   {kind:'entiende',t:'Mayor y menor',old:1,
-   txt:'Un acorde básico, una <b>tríada</b>, son tres notas tocando una tecla blanca sí y otra no: <b>1, 3 y 5</b>. Do–Mi–Sol es Do mayor. La nota del medio decide el carácter: en el <b>mayor</b> hay 4 semitonos y luego 3; en el <b>menor</b>, 3 y luego 4.'+XBS(XB('c:Do:maj:0','Do'),XB('c:Do:min:0','Dom'),XB('c:Re:maj:0','Re'),XB('c:Re:min:0','Rem'))+'Truco: para pasar de mayor a menor, <b>baja la nota del medio un semitono</b>. Se escriben «Do» y «Dom». Y dos curiosos que oirás menos: el disminuido, tenso, y el aumentado, misterioso.'+XBS(XB('c:Si:dim:0','Si°'),XB('c:Do:aug:0','Do+')),
+   txt:'Un acorde básico, una <b>tríada</b>, son tres notas tocando una tecla blanca sí y otra no: <b>1, 3 y 5</b>. Do–Mi–Sol es Do mayor. La nota del medio decide el carácter: en el <b>mayor</b> hay 4 semitonos y luego 3; en el <b>menor</b>, 3 y luego 4.'+XBS(XB('c:Do:maj:0','Do'),XB('c:Do:min:0','Dom'),XB('c:Re:maj:0','Re'),XB('c:Re:min:0','Rem'))+'Truco: para pasar de mayor a menor, <b>baja la nota del medio un semitono</b>. Se escriben «Do» y «Dom».',
    goal:'Toca Do y Dom en tu piano y escucha la diferencia de color.'},
   {kind:'reto',t:'Oído: ¿alegre o triste?',check:{g:'ear',lvl:'A',n:5},
    txt:'La app toca un acorde y tú decides si es mayor o menor. Fíate de la sensación: el mayor suena luminoso; el menor, más triste.',
@@ -1405,7 +1439,7 @@ const RUTA=[
    txt:'Calentamos el oído. Pon la mano derecha sobre <b>Sol, Do y Re</b> y tócalas una a una (Sol, Do, Re, Do) sin moverla nunca. La app cambia los acordes por debajo: escucha cómo las mismas tres notas cambian de color.',
    goal:'Dos vueltas. Fíjate en qué acorde te gusta más.'},
   {kind:'entiende',t:'La quinta y el compás de 6',
-   txt:'Una <b>quinta</b> son dos notas separadas por 7 semitonos, como Re y La o Do y Sol. Con la izquierda se toca con meñique y pulgar, y <b>la forma de la mano no cambia nunca</b>: solo la desplazas. Se llama acorde de quinta (Re5): no es ni mayor ni menor, suena abierto.'+XBS(XB('n:50=Re,57=La','Re5'),XB('n:46=Si♭,53=Fa','Si♭5'),XB('n:43=Sol,50=Re','Sol5'),XB('n:45=La,52=Mi','La5'))+'La pieza de este nivel va en <b>compás de 6</b>: cuentas 1-2-3-4-5-6 y vuelves a empezar. El 1 es el tiempo fuerte.',
+   txt:'Una <b>quinta</b> son dos notas separadas por 7 semitonos, como Re y La o Do y Sol. Con la izquierda se toca con meñique y pulgar, y <b>la forma de la mano no cambia nunca</b>: solo la desplazas. Se llama acorde de quinta (Re5): no es ni mayor ni menor, suena abierto.'+XBS(XB('n:50=Re,57=La','Re5'),XB('n:46=Si♭,53=Fa','Si♭5'),XB('n:43=Sol,50=Re','Sol5'),XB('n:45=La,52=Mi','La5'))+'La pieza de este nivel va en <b>compás de 6</b>: cuentas 1-2-3-4-5-6 y vuelves a empezar. El 1 es el tiempo fuerte. Y está en <b>Re menor</b>, un color más melancólico: en el nivel 5 verás qué significa.',
    goal:'Encuentra las cuatro quintas en tu piano sin mirar la app.'},
   fc('curso1',0),fc('curso1',1),fc('curso1',2),fc('curso1',3),
   fc('curso1',4,'pieza',{t:'Tu pieza: la parte A con las dos manos'})
@@ -1417,7 +1451,7 @@ const RUTA=[
    txt:'Escucha esta progresión: <b>Do – Sol – Lam – Fa</b>. Es la de Let It Be, Someone Like You y cientos de éxitos.'+XBS(XB('d:pop4|lh=red|rh=redonda|voic=root','Escuchar')),
    goal:'Escúchala y tararea encima. En este nivel la tocas tú.'},
   {kind:'entiende',t:'Los 7 acordes de Do',old:2,
-   txt:'Si construyes una tríada sobre cada nota de la escala de Do usando solo teclas blancas, salen siete acordes: la <b>familia</b> de Do.'+`<div class="exs deg">${DEG}</div>`+'El patrón se repite en <b>todas</b> las tonalidades mayores: mayor, menor, menor, mayor, mayor, menor, disminuido. Por eso se numeran con <b>grados</b>, en números romanos (mayúscula para mayor, minúscula para menor): «I–V–vi–IV» es Do–Sol–Lam–Fa en Do y Sol–Re–Mim–Do en Sol.'+XBS(XB('v:0s|I|V|vi|IV','I–V–vi–IV en Do'),XB('v:7s|I|V|vi|IV','En Sol'))+'Cada grado tiene un papel: el <b>I</b> es la casa, el <b>IV</b> sale de casa y el <b>V</b> crea una tensión que pide volver.'+XBS(XB('v:0s|I|IV|V|I','Casa, salida, tensión, casa'),XB('v:0s|I|IV|V|vi','Final sorpresa: V → vi')),
+   txt:'Si construyes una tríada sobre cada nota de la escala de Do usando solo teclas blancas, salen siete acordes: la <b>familia</b> de Do.'+`<div class="exs deg">${DEG}</div>`+'El patrón se repite en <b>todas</b> las tonalidades mayores: mayor, menor, menor, mayor, mayor, menor y <b>disminuido</b> (dos terceras menores: suena tenso). Por eso se numeran con <b>grados</b>, en números romanos (mayúscula para mayor, minúscula para menor): «I–V–vi–IV» es Do–Sol–Lam–Fa en Do y Sol–Re–Mim–Do en Sol.'+XBS(XB('v:0s|I|V|vi|IV','I–V–vi–IV en Do'),XB('v:7s|I|V|vi|IV','En Sol'))+'Cada grado tiene un papel: el <b>I</b> es la casa, el <b>IV</b> sale de casa y el <b>V</b> crea una tensión que pide volver.'+XBS(XB('v:0s|I|IV|V|I','Casa, salida, tensión, casa'),XB('v:0s|I|IV|V|vi','Final sorpresa: V → vi')),
    goal:'Toca los 7 acordes de Do subiendo, solo con teclas blancas.'},
   {kind:'toca',t:'La derecha: acordes largos',cfg:BAL,play:'L',sp:.6,
    txt:'Do (Do–Mi–Sol), Sol (Sol–Si–Re), Lam (La–Do–Mi) y Fa (Fa–La–Do), todos con los dedos 1-3-5. Un acorde por compás: cambia justo en el tiempo 1. La app toca el bajo.',
@@ -1451,7 +1485,7 @@ const RUTA=[
    txt:'La app te da un acorde de partida, en azul, y tú buscas el siguiente moviendo lo mínimo. Usa la regla de oro.',
    goal:'3 aciertos perfectos seguidos en el juego Conducción.'},
   {kind:'pieza',t:'Tu balada, versión pianista',cfg:BAL2,play:'L',sp:.8,
-   txt:'La balada del nivel 3, pero con la derecha en la inversión más cercana: Do (Mi–Sol–Do) → Sol (Re–Sol–Si) → Lam (Mi–La–Do) → Fa (Fa–La–Do). Primero con la app en la izquierda; después, con las dos manos.',
+   txt:'La balada del nivel 6, pero con la derecha en la inversión más cercana: Do (Mi–Sol–Do) → Sol (Re–Sol–Si) → Lam (Mi–La–Do) → Fa (Fa–La–Do). Primero con la app en la izquierda; después, con las dos manos.',
    goal:'Cuatro vueltas con «Tú: derecha» y dos con «Tú: las dos».'}
  ]},
 {id:'n5',n:5,t:'La izquierda que se mueve',pay:'la balada con la izquierda en arpegio 1–5–8 y pedal',rep:'Balada pop 1–5–8',
@@ -1467,7 +1501,7 @@ const RUTA=[
    txt:'El pedal derecho mantiene las notas sonando. El truco es el <b>pedal sincopado</b>: toca el acorde nuevo, y justo <b>después</b> levanta el pedal y vuelve a pisarlo. Si lo cambias antes de tocar, se corta el sonido; si no lo cambias, se mezclan los acordes.'+XBS(XB('d:pop4|lh=balada|rh=redonda|bpm=72','Así suena bien pedalizado')),
    goal:'Practica el cambio de pedal entre dos acordes, muy despacio.'},
   {kind:'toca',t:'Manos juntas',cfg:{prog:'pop4',key:0,voic:'smooth',lh:'balada',rh:'redonda',bpm:72},play:'none',sp:.6,
-   txt:'Las dos manos: la izquierda en 1–5–8 y la derecha con acordes largos en inversiones cercanas, las del nivel 4. Si se te traba, vuelve un momento a «Tú: izquierda».',
+   txt:'Las dos manos: la izquierda en 1–5–8 y la derecha con acordes largos en inversiones cercanas, las del nivel 7. Si se te traba, vuelve un momento a «Tú: izquierda».',
    goal:'Dos vueltas seguidas en velocidad Lenta.'},
   {kind:'toca',t:'Otra izquierda: el tresillo',cfg:{prog:'pop4',key:0,voic:'smooth',lh:'tresillo',rh:'redonda',bpm:92},play:'R',sp:.8,
    txt:'Tres golpes que reparten el compás en 3+3+2: fundamental, quinta y octava. Es el ritmo del pop actual y de la música latina. Cuenta: <b>1</b> y 2 <b>y</b> 3 y <b>4</b> y.',
@@ -1480,7 +1514,7 @@ const RUTA=[
  hook:'Con los mismos acordes, el ritmo decide si suena a balada, a pop o a rock. Y aprendes el blues de 12 compases.',
  lessons:[
   {kind:'escucha',t:'Siete estilos',old:7,
-   txt:'La misma progresión con siete ritmos de mano derecha:<ol class="pat"><li><b>Acorde largo.</b> '+XB('d:pop4|rh=redonda|lh=red','Escuchar')+'</li><li><b>Negras en bloque.</b> '+XB('d:pop4|rh=bloque|lh=oct','Escuchar')+'</li><li><b>Corcheas pop-rock.</b> '+XB('d:rock|rh=corch|lh=oct','Escuchar')+'</li><li><b>Acorde partido.</b> '+XB('d:pop4|rh=partido|lh=red','Escuchar')+'</li><li><b>Arpegio.</b> '+XB('d:doowop|rh=arpeg|lh=red','Escuchar')+'</li><li><b>Síncopa pop.</b> '+XB('d:pop4|rh=sinc|lh=tresillo|bpm=92','Escuchar')+'</li><li><b>Contratiempo, ska y reggae.</b> '+XB('d:pop4|rh=cont|lh=oct|bpm=100','Escuchar')+'</li></ol>Para contar corcheas di <b>«1 y 2 y 3 y 4 y»</b>: los números caen en los tiempos y la «y» justo en medio.',
+   txt:'La misma progresión con siete ritmos de mano derecha:<ol class="pat"><li><b>Acorde largo.</b> '+XB('d:pop4|rh=redonda|lh=red','Escuchar')+'</li><li><b>Negras en bloque.</b> '+XB('d:pop4|rh=bloque|lh=oct','Escuchar')+'</li><li><b>Corcheas pop-rock.</b> '+XB('d:rock|rh=corch|lh=oct','Escuchar')+'</li><li><b>Acorde partido.</b> '+XB('d:pop4|rh=partido|lh=red','Escuchar')+'</li><li><b>Arpegio.</b> '+XB('d:doowop|rh=arpeg|lh=red','Escuchar')+'</li><li><b>Síncopa pop.</b> '+XB('d:pop4|rh=sinc|lh=tresillo|bpm=92','Escuchar')+'</li><li><b>Contratiempo, ska y reggae.</b> '+XB('d:pop4|rh=cont|lh=oct|bpm=100','Escuchar')+'</li></ol>Cuenta las corcheas <b>«1 y 2 y 3 y 4 y»</b>, como en el nivel 2.',
    goal:'Escucha los siete y cuenta en voz alta con dos de ellos.'},
   fc('curso2',0),fc('curso2',1),fc('curso2',2),
   {kind:'toca',t:'Síncopa pop',cfg:{prog:'pop4',key:0,voic:'smooth',lh:'oct',rh:'sinc',bpm:88},play:'L',sp:.6,
@@ -1504,7 +1538,7 @@ const RUTA=[
    goal:'Toca la pentatónica de Do subiendo y bajando, y luego desordénala.'},
   fc('curso1',5),fc('curso1',6),fc('curso1',7),
   {kind:'toca',t:'Improvisa sobre el blues',cfg:{prog:'blues',key:0,lh:'boogie',rh:'impro',bpm:96},play:'L',sp:.8,
-   txt:'Tus nuevas armas sobre el blues del nivel 6, con la escala de blues de Do: Do, Mi♭, Fa, Fa♯, Sol y Si♭. La app toca el boogie y te sugiere notas; tú puedes seguirlas o inventar.',
+   txt:'Tus nuevas armas sobre el blues del nivel 10, con la escala de blues de Do: Do, Mi♭, Fa, Fa♯, Sol y Si♭. La app toca el boogie y te sugiere notas; tú puedes seguirlas o inventar.',
    goal:'Tres minutos sin parar, aunque te equivoques.'},
   fc('curso1',8,'pieza')
  ]},
@@ -1562,22 +1596,305 @@ const RUTA=[
    goal:'Tócasela a alguien.'}
  ]}
 ];
-const TLV={vid3:5,negras:1,quieta:2,vid1:2,curso1:2,balada:5,abierto:5,cine:5,rio:7,lofi:8,rock:6,rumba:10,final:10,vid2:9,curso2:6,rodar:8,trem:9,bord:9,carr:9,gracia:9,cascada:9,cromatico:9,sus43:9,mezcla:9};
+const K0={n1:['impro','semitono','mayormenor','retoear','retobuild','impro2'],n2:['quieta','quinta','curso1-0','curso1-1','curso1-2','curso1-3','curso1-4'],n3:['cuatro','familia','derecha','izquierda','retowhat','balada'],n4:['saltar','posiciones','retoinv','reglaoro','retovoice','baladainv'],n5:['ochoiz','iz158','pedal','manosjuntas','tresillo','balada158'],n6:['sieteestilos','curso2-0','curso2-1','curso2-2','sincopa','blues','iz56','rockp'],n7:['escalas','curso1-5','curso1-6','curso1-7','imprblues','curso1-8'],n8:['unanota','saltarblanca','formabaja','iivi','retoearc','lofip'],n9:['antesdesp','curso2-3','curso2-4','curso2-5','curso2-6','curso2-7','curso2-8','curso2-9'],n10:['final','prestados','rumba','plist','creaprog','cancion']};
+const O=(id,i,ex)=>Object.assign({},RUTA0.find(r=>r.id===id).lessons[i],{k:K0[id][i]},ex||{});
+const BLQ=[{n:'Los cimientos',d:'El teclado, el ritmo, los acordes básicos y las tonalidades.'},{n:'Acordes como un pianista',d:'La familia de acordes, las inversiones, la mano izquierda y el ritmo.'},{n:'Estilo, blues e improvisación',d:'El blues, inventar melodías y el color de las séptimas.'},{n:'Suena a pianista',d:'Rellenos, acordes prestados y tu propia música.'}];
+const QUIETA8=Object.assign({},tcf('quieta'),{rh:'drone8'});
+const RUTA=[
+{id:'L1',b:0,n:1,t:'Primer día: suena bien desde ya',pay:'una improvisación con las dos manos en las teclas negras',rep:'Improvisación en teclas negras',
+ hook:'Empezamos tocando, no estudiando. En cinco minutos estarás improvisando algo que suena bien; después entenderás por qué.',
+ lessons:[
+  O('n1',0),
+  {kind:'entiende',k:'teclado',th:'teclado',t:'El mapa del teclado',
+   txt:'Las teclas negras van en grupos de <b>dos y tres</b>: son tu mapa. La tecla blanca justo a la izquierda de cada grupo de dos es <b>Do</b>. A partir de ahí, las blancas se llaman <b>Do, Re, Mi, Fa, Sol, La y Si</b>, y vuelven a empezar.'+XBS(XB('s:60=Do,62=Re,64=Mi,65=Fa,67=Sol,69=La,71=Si,72=Do','Do Re Mi Fa Sol La Si Do'))+'De un Do al siguiente hay una <b>octava</b>: la misma nota, más aguda. El Do del centro del teclado es el <b>Do central</b>, y la mano derecha suele empezar ahí.'+XBS(XB('s:48=Do,60=Do central,72=Do','Tres Do en tres octavas'))+'Las teclas negras toman el nombre de sus vecinas: la de encima de Do es <b>Do♯</b> (sostenido, más agudo) y también <b>Re♭</b> (bemol, más grave). Es la misma tecla con dos nombres. Los dedos se numeran del <b>1</b>, el pulgar, al <b>5</b>, el meñique.',
+   goal:'Encuentra todos los Do de tu teclado y luego todos los Fa.'},
+  O('n1',1,{th:'distancias'}),
+  O('n1',5)
+ ]},
+{id:'L2',b:0,n:2,t:'El pulso: tocar a tiempo',pay:'la mano quieta con ritmo sobre cuatro acordes',rep:'La mano quieta, con ritmo',
+ hook:'Antes de más notas, el ritmo: contar, sentir el pulso y tocar justo a tiempo. Con tres notas que no se mueven ya suena a banda sonora.',
+ lessons:[
+  O('n2',0),
+  {kind:'entiende',k:'pulso',th:'ritmo',t:'Pulso, compás y figuras',
+   txt:'El <b>pulso</b> es el latido regular de la música, lo que marcas con el pie. Los pulsos se agrupan en <b>compases</b>: casi todo lo que vas a tocar va de 4 en 4, y el <b>1</b> es el más fuerte.'+XBS(XB('d:custom|custom=vi IV I V|lh=red|rh=drone|bpm=72|metro=1','Escucha y cuenta 1 2 3 4'))+'Cada nota dura un número de pulsos: la <b>redonda</b> 4, la <b>blanca</b> 2, la <b>negra</b> 1 y la <b>corchea</b> medio. Dos corcheas caben en un pulso y se cuentan <b>«1 y 2 y 3 y 4 y»</b>: el número cae en el pulso y la «y» justo en medio.'+XBS(XB('d:custom|custom=vi IV I V|lh=red|rh=drone|bpm=72|metro=1','Negras'),XB('d:custom|custom=vi IV I V|lh=red|rh=drone8|bpm=72|metro=1','Corcheas')),
+   goal:'Marca el pulso con el pie y cuenta en voz alta: primero negras, luego corcheas.'},
+  {kind:'toca',k:'quieta8',t:'Corcheas con la mano quieta',cfg:QUIETA8,play:'L',sp:.6,
+   txt:'Las mismas tres notas, <b>Sol, Do y Re</b>, pero ahora en corcheas: dos notas por pulso. Cuenta «1 y 2 y 3 y 4 y» en voz alta y toca justo cuando dices cada número y cada «y».',
+   goal:'Dos vueltas contando en voz alta sin acelerarte.'},
+  {kind:'pieza',k:'quietap',t:'Tu pieza: la mano quieta, con ritmo',cfg:Object.assign({},QUIETA8,{lh:'uno'}),play:'none',sp:.6,
+   txt:'Las dos manos. La izquierda toca una sola nota larga por compás: <b>La, Fa, Do y Sol</b>. La derecha, la mano quieta en corcheas. Empieza en Lenta y sube a Media cuando no tengas que pensarlo.',
+   goal:'Cuatro vueltas seguidas sin parar.'}
+ ]},
+{id:'L3',b:0,n:3,t:'Acordes mayores y menores',pay:'tus primeros cuatro acordes con las dos manos',rep:'Do – Lam – Fa – Sol',
+ hook:'Tres notas bien elegidas forman un acorde. Aprendes los dos tipos básicos, a distinguirlos de oído y a tocar cuatro seguidos.',
+ lessons:[
+  O('n1',2,{th:'triadas'}),O('n1',3),O('n1',4),
+  O('n6',1,{kind:'toca'}),O('n6',2,{kind:'toca'}),
+  O('n6',3,{kind:'pieza',t:'Tu pieza: los cuatro acordes con las dos manos'})
+ ]},
+{id:'L4',b:0,n:4,t:'La izquierda en quintas',pay:'la primera parte de una pieza ambiental, con las dos manos',rep:'Pieza ambiental (parte A)',
+ hook:'Aprendes la forma más útil de la mano izquierda, la quinta, y con ella montas la primera parte de una pieza ambiental.',
+ lessons:[O('n2',1,{th:'triadas'}),O('n2',2),O('n2',3),O('n2',4),O('n2',5),O('n2',6)]},
+{id:'L5',b:0,n:5,t:'La escala mayor y las tonalidades',pay:'tus cuatro acordes en otra tonalidad',rep:'Sol – Mim – Do – Re',
+ hook:'Por qué Do mayor va solo con teclas blancas y Sol mayor lleva un Fa♯. Con eso puedes llevar cualquier canción a otra tonalidad.',
+ lessons:[
+  {kind:'entiende',k:'escala',th:'escalas',t:'La escala mayor',
+   txt:'Una <b>escala</b> son las notas de una tonalidad en orden. La mayor sigue siempre el mismo dibujo de pasos: <b>tono, tono, semitono, tono, tono, tono, semitono</b> (T T S T T T S).'+XBS(XB('s:60=Do,62=Re,64=Mi,65=Fa,67=Sol,69=La,71=Si,72=Do','Do mayor'))+'En Do ese dibujo cae justo en las teclas blancas: los semitonos están entre Mi–Fa y Si–Do, donde no hay tecla negra. Si empiezas en otra nota, el dibujo te obliga a usar alguna negra:'+XBS(XB('s:67=Sol,69=La,71=Si,72=Do,74=Re,76=Mi,78=Fa♯,79=Sol','Sol mayor: un Fa♯'),XB('s:65=Fa,67=Sol,69=La,70=Si♭,72=Do,74=Re,76=Mi,77=Fa','Fa mayor: un Si♭'))+'<b>Dedos con la derecha, en Do:</b> 1-2-3, el pulgar pasa por debajo, y 1-2-3-4-5.',
+   goal:'Toca la escala de Do y la de Sol con la derecha, subiendo y bajando.'},
+  {kind:'entiende',k:'tonalidad',th:'tonalidad',t:'Qué es una tonalidad',
+   txt:'Tocar <b>en Sol mayor</b> es usar las notas de su escala, con Sol como casa: cada Fa pasa a ser Fa♯. Esas alteraciones fijas se llaman <b>armadura</b>.'+XBS(XB('v:0s|I|IV|V|I','En Do'),XB('v:7s|I|IV|V|I','Lo mismo en Sol'))+'Cada tonalidad mayor tiene una <b>relativa menor</b> con sus mismas notas, que empieza tres semitonos más abajo: Do mayor y La menor, Fa mayor y Re menor. Por eso la pieza en Re menor del nivel 4 lleva Si♭.'+XBS(XB('s:69=La,71=Si,72=Do,74=Re,76=Mi,77=Fa,79=Sol,81=La','La menor: las notas de Do'))+'Las más fáciles para empezar: <b>Do</b> (ninguna alteración), <b>Sol</b> (Fa♯), <b>Fa</b> (Si♭) y <b>Re</b> (Fa♯ y Do♯), y sus relativas menores: Lam, Mim, Rem y Sim.',
+   goal:'Di sin mirar qué tecla negra lleva Sol mayor y cuál lleva Fa mayor.'},
+  {kind:'toca',k:'transp',t:'Los cuatro acordes en Sol',cfg:Object.assign({},tcf('curso2'),{key:7,rh:'redonda'}),play:'L',sp:.6,
+   txt:'Llevar una canción a otra tonalidad se llama <b>transportar</b>: todas las notas se mueven la misma distancia. De Do a Sol hay 7 semitonos, así que Do – Lam – Fa – Sol pasa a ser <b>Sol – Mim – Do – Re</b>. Ojo: el Re lleva Fa♯, la alteración de Sol mayor.',
+   goal:'Dos vueltas en Sol con la derecha, cambiando justo a tiempo.'},
+  {kind:'pieza',k:'transpp',t:'Tu pieza: los cuatro acordes en Sol',cfg:Object.assign({},tcf('curso2'),{key:7}),play:'none',sp:.8,
+   txt:'Las dos manos en Sol mayor: acordes en negras con la derecha y la fundamental con su octava, larga, con la izquierda. Cuando te salga, pruébalo tú solo en Fa mayor: <b>Fa – Rem – Si♭ – Do</b>.',
+   goal:'Cuatro vueltas seguidas en Sol.'}
+ ]},
+{id:'L6',b:1,n:6,t:'Los acordes de la familia',pay:'una balada con los cuatro acordes más famosos del pop',rep:'Balada pop (primera versión)',
+ hook:'Descubres qué acordes son «de la familia» en cada tonalidad y tocas la progresión de cientos de canciones.',
+ lessons:[O('n3',0),O('n3',1,{th:'grados'}),O('n3',2),O('n3',3),O('n3',4),O('n3',5)]},
+{id:'L7',b:1,n:7,t:'Inversiones: deja de saltar',pay:'la balada moviendo la mano lo mínimo, como un pianista',rep:'Balada pop con inversiones',
+ hook:'El truco que separa a un principiante de alguien que suena bien: cambiar de acorde casi sin mover la mano.',
+ lessons:[
+  {kind:'toca',k:'rep7',t:'Repaso: tu balada',cfg:{prog:'pop4',key:0,voic:'root',lh:'red',rh:'bloque',bpm:80},play:'none',sp:.8,
+   txt:'Antes de cambiar nada, toca la balada del nivel 6 tal como la aprendiste. Fíjate en cuánto salta tu mano derecha de un acorde a otro: en este nivel lo vas a arreglar.',
+   goal:'Dos vueltas seguidas.'},
+  O('n4',0),O('n4',1,{th:'inversiones'}),O('n4',2),O('n4',3,{th:'inversiones'}),O('n4',4),O('n4',5)]},
+{id:'L8',b:1,n:8,t:'La izquierda que se mueve',pay:'la balada con la izquierda en arpegio 1–5–8 y pedal',rep:'Balada pop 1–5–8',
+ hook:'La izquierda deja de esperar y empieza a llevar el ritmo. Con un solo patrón, tus acordes suenan a canción.',
+ lessons:[O('n5',0,{th:'acompanar'}),O('n5',1),O('n5',2,{th:'acompanar'}),O('n5',3),O('n5',4),O('n5',5)]},
+{id:'L9',b:1,n:9,t:'Ritmo: el mismo acorde, otro estilo',pay:'la balada con ritmo de síncopa pop',rep:'Balada con síncopa',
+ hook:'Con los mismos acordes, el ritmo decide si suena a balada, a pop o a reggae. Aprendes a tocar entre los pulsos.',
+ lessons:[
+  O('n6',0,{th:'ritmo'}),O('n6',4),
+  {kind:'toca',k:'contra',t:'Contratiempo: ska y reggae',cfg:{prog:'pop4',key:0,voic:'smooth',lh:'oct',rh:'cont',bpm:96},play:'L',sp:.6,
+   txt:'Acordes cortos justo en la «y», entre los pulsos, mientras la izquierda marca el 1 y el 3. Cuenta «1 y 2 y 3 y 4 y» y toca <b>solo en las «y»</b>.',
+   goal:'Dos vueltas sin adelantarte.'},
+  {kind:'pieza',k:'sincopap',t:'Tu balada con síncopa',cfg:{prog:'pop4',key:0,voic:'smooth',lh:'oct',rh:'sinc',bpm:84},play:'none',sp:.6,
+   txt:'Las dos manos: la izquierda con la fundamental y su octava en el 1 y el 3, y la derecha con la síncopa pop en inversiones cercanas. Cuenta en voz alta las primeras vueltas.',
+   goal:'Cuatro vueltas seguidas sin perder el pulso.'}
+ ]},
+{id:'L10',b:2,n:10,t:'El blues y la séptima',pay:'un rock and roll de 12 compases',rep:'Rock and roll de 12 compases',
+ hook:'Doce compases, tres acordes y una nota extra que les da el sabor del blues: la base del rock and roll.',
+ lessons:[
+  {kind:'entiende',k:'sept7',th:'cuatro',t:'La séptima del blues',
+   txt:'Si a un acorde mayor le añades una nota más, tres semitonos por encima de la quinta, tienes un acorde de <b>séptima</b>: Do7 es <b>Do–Mi–Sol–Si♭</b>. Suena con tensión, como si quisiera ir a otro sitio, y es el sonido del blues.'+XBS(XB('c:Do:maj:0','Do'),XB('c:Do:dom7:0','Do7'),XB('c:Fa:dom7:0','Fa7'),XB('c:Sol:dom7:0','Sol7'))+'En el nivel 13 verás más acordes de cuatro notas; para el blues te bastan estos tres.',
+   goal:'Toca Do y luego Do7, y escucha qué cambia.'},
+  O('n6',5,{th:'progresiones'}),O('n6',6),O('n6',7)]},
+{id:'L11',b:2,n:11,t:'Improvisar: escalas que no fallan',pay:'una improvisación sobre el blues',rep:'Improvisación sobre el blues',
+ hook:'Con cinco o seis notas bien elegidas puedes inventar melodías encima de cualquier base. Empiezas sobre la balada y terminas sobre el blues.',
+ lessons:[
+  {kind:'toca',k:'rep11',t:'Repaso: tu rock and roll',cfg:tcf('rock'),play:'none',sp:.8,
+   txt:'Calienta con la pieza del nivel 10. Al final de este nivel vas a improvisar encima de ella.',
+   goal:'Una vuelta completa de 12 compases.'},
+  O('n7',0,{th:'improvisar'}),
+  {kind:'toca',k:'imprbal',t:'Improvisa sobre la balada',cfg:{prog:'pop4',key:0,voic:'smooth',lh:'balada',rh:'impro',bpm:76},play:'L',sp:.8,
+   txt:'La app toca la balada con la izquierda 1–5–8 y te sugiere notas de la <b>pentatónica de Do</b>: Do, Re, Mi, Sol y La. Tú tocas la derecha: sigue las sugerencias o inventa, cayendo en una nota del acorde al empezar cada compás.',
+   goal:'Dos minutos sin parar.'},
+  O('n7',4,{kind:'pieza',t:'Tu pieza: improvisa sobre el blues'})]},
+{id:'L12',b:2,n:12,t:'Termina tu pieza ambiental',pay:'tu pieza ambiental completa, con una parte improvisada',rep:'Pieza ambiental completa',
+ hook:'Vuelves a la pieza del nivel 4 con capas nuevas y una parte en la que la melodía la inventas tú.',
+ lessons:[
+  Object.assign({},C_('curso1').lessons[4],{kind:'toca',k:'rep12',t:'Repaso: la parte A',cfg:tcf('curso1'),play:'none',sp:.8,
+   txt:'Antes de seguir, toca la parte A de tu pieza ambiental, la del nivel 4, con las dos manos. En este nivel le añades capas nuevas y una parte improvisada.',
+   goal:'Dos vueltas seguidas.'}),
+  O('n7',1),O('n7',2),O('n7',3),O('n7',5)]},
+{id:'L13',b:2,n:13,t:'Color: séptimas y sus',pay:'una pieza lo-fi con acordes de séptima',rep:'Lo-fi: la forma que baja',
+ hook:'Añadir una sola nota convierte acordes sencillos en sonido de jazz, de lo-fi o de pop moderno.',
+ lessons:[O('n8',0,{th:'cuatro'}),O('n8',1,{th:'cuatro'}),O('n8',2),O('n8',3),O('n8',4),O('n8',5)]},
+{id:'L14',b:3,n:14,t:'Rellenos I: sus2 y giros',pay:'Do – Lam – Fa – Sol con rellenos sus2 y giros',rep:'Rellenos sus2 y giros',
+ hook:'Los gestos pequeños entre acorde y acorde que hacen que suene a pianista. Empiezas por los más fáciles.',
+ lessons:[
+  O('n9',0,{th:'acompanar'}),O('n9',1),O('n9',2),O('n9',3),
+  {kind:'pieza',k:'rell1p',t:'Tu pieza: sus2 y giros',cfg:tcf('curso2'),play:'L',sp:.8,end:'I',
+   arr:[{lab:'Base',rh:'bloque',n:1},{lab:'Sus2',rh:'sus2f',n:2},{lab:'Sus2 rápido',rh:'sus2r',n:1},{lab:'Giro',rh:'turn',n:2}],
+   txt:'Los cuatro acordes con una vuelta de base, dos con el relleno sus2, una con el sus2 rápido y dos con el giro, y un acorde final de Do.',
+   goal:'Entera con «Tú: derecha»; después, con las dos manos.'}
+ ]},
+{id:'L15',b:3,n:15,t:'Rellenos II: saltos, apoyaturas y cascadas',pay:'tu pieza de Do–Lam–Fa–Sol con todos los rellenos',rep:'Do–Lam–Fa–Sol con adornos',
+ hook:'Los rellenos más vistosos, y al final todos juntos en una pieza de minuto y medio.',
+ lessons:[O('n9',4),O('n9',5),O('n9',6),O('n9',7)]},
+{id:'L16',b:3,n:16,t:'Acordes prestados y flamenco',pay:'una rumba con la cadencia andaluza',rep:'Rumba flamenca',
+ hook:'Acordes de fuera de la tonalidad que ponen la piel de gallina, y el sonido más español del piano.',
+ lessons:[
+  O('n10',0),O('n10',1,{th:'progresiones'}),
+  {kind:'entiende',k:'menorV',th:'grados',t:'El V mayor en menor',
+   txt:'En una tonalidad menor, el acorde del quinto grado debería ser menor (Mim en La menor), pero casi siempre se toca <b>mayor</b>: su tercera sube un semitono, de Sol a <b>Sol♯</b>. Así tira mucho más fuerte hacia casa.'+XBS(XB('v:9ms|i|iv|v|i','Con Mim'),XB('v:9ms|i|iv|V|i','Con Mi mayor'))+'Ya lo has tocado: el La mayor de tu pieza ambiental en Re menor, con su Do♯. Y es el final de la <b>cadencia andaluza</b>: Lam – Sol – Fa – <b>Mi</b>.',
+   goal:'Escucha las dos versiones y di cuál te pide más volver a Lam.'},
+  O('n10',2,{kind:'pieza',t:'Tu rumba con la andaluza'})]},
+{id:'L17',b:3,n:17,t:'Modo héroe: tu propia música',pay:'tu propia progresión, con todo lo aprendido',rep:'Tu propia canción',
+ hook:'Escuchas las progresiones más famosas, eliges los ingredientes y creas tu propia canción.',
+ lessons:[
+  {kind:'toca',k:'rep17',t:'Repaso: tu repertorio',
+   txt:'Antes de crear, toca de memoria dos piezas de tu repertorio, las que más te gusten. Las tienes en la Ruta, debajo de la lista de niveles.',
+   goal:'Dos piezas seguidas sin mirar la app.'},
+  O('n10',3,{th:'progresiones'}),O('n10',4),O('n10',5)]}
+];
+const TLV={vid3:8,negras:1,quieta:2,vid1:4,curso1:4,balada:8,abierto:8,cine:8,rio:12,lofi:13,rock:10,rumba:16,final:16,vid2:14,curso2:3,rodar:13,trem:14,bord:14,carr:14,gracia:14,cascada:14,cromatico:14,sus43:14,mezcla:15};
 const VIDS=[
- {u:'https://www.youtube.com/watch?v=PC7SJbtTyOA',t:'Learn This Relaxing Ambient Piano Pattern in 8 Minutes',d:'Un patrón ambiental en Re menor: izquierda en quintas, tres notas en la derecha, quintas que laten, terceras e improvisación con cinco notas.',app:'curso1',where:'En la Ruta: niveles 2 y 7.'},
- {u:'https://www.youtube.com/watch?v=Gcht0ISD2mw',t:'How to Add Fills, Runs and Embellishments to Chords',d:'Rellenos sobre Do–Lam–Fa–Sol: sus2, giros, salto de octava, apoyaturas y una cascada.',app:'curso2',where:'En la Ruta: niveles 6 y 9.'},
- {u:'https://www.youtube.com/watch?v=vqYyMB7LCQ4',t:'Play This & People Will Think You\'ve Been Playing for Years',d:'Una onda de octavas y terceras repartida entre las dos manos sobre acordes de teclas blancas, con versión para manos pequeñas, acordes de paso e improvisación.',app:'vid3',where:'En Trucos, desde el nivel 5.'}
+ {u:'https://www.youtube.com/watch?v=PC7SJbtTyOA',t:'Learn This Relaxing Ambient Piano Pattern in 8 Minutes',d:'Un patrón ambiental en Re menor: izquierda en quintas, tres notas en la derecha, quintas que laten, terceras e improvisación con cinco notas.',app:'curso1',where:'En la Ruta: niveles 4 y 12.'},
+ {u:'https://www.youtube.com/watch?v=Gcht0ISD2mw',t:'How to Add Fills, Runs and Embellishments to Chords',d:'Rellenos sobre Do–Lam–Fa–Sol: sus2, giros, salto de octava, apoyaturas y una cascada.',app:'curso2',where:'En la Ruta: niveles 3, 14 y 15.'},
+ {u:'https://www.youtube.com/watch?v=vqYyMB7LCQ4',t:'Play This & People Will Think You\'ve Been Playing for Years',d:'Una onda de octavas y terceras repartida entre las dos manos sobre acordes de teclas blancas, con versión para manos pequeñas, acordes de paso e improvisación.',app:'vid3',where:'En Trucos, desde el nivel 8.'}
 ];
 function vidCards(){$('#tVids').innerHTML=VIDS.map(v=>`<div class="vc"><span class="tg">Vídeo en inglés</span><b>${esc((C_(v.app)||{t:v.t}).t)}</b><p>${esc(v.d)}</p><small>Lección original: «${esc(v.t)}», de Birds Piano Academy. ${esc(v.where)}</small><div class="tp"><button class="btn" data-tr="${v.app}">Practicar aquí</button><a class="btn alt" href="${esc(v.u)}" target="_blank" rel="noopener">Ver en YouTube</a></div></div>`).join('')}
 let PL_=null;
 function plistHTML(){if(PL_)return PL_;return PL_='<div class="plist">'+PROGS.filter(p=>p.id!=='custom').map(p=>{const S2=build(dflt(p.id));
  return `<div class="pr"><div class="prh"><b>${esc(p.n)}</b><span class="rn">${esc(p.r.split(' ').map(romD).join(' – '))}</span></div><div class="prc">${esc(S2.ch.map(x=>x.name).join(' – '))} <small>en ${esc(nm(S2.T))}${p.min?' menor':' mayor'}</small></div><p>${esc(p.d)}${p.ej?' <small>Suena en '+esc(p.ej)+'.</small>':''}</p><div class="exs"><button class="ex" data-ex="d:${p.id}">Escuchar</button><button class="ex" data-ex="j:${p.id}">Al Jam</button></div></div>`}).join('')+'</div>'}
+/* ---------- teoría: capítulos y glosario ---------- */
+const TB=(h,...rows)=>`<div class="tw"><table class="tt2"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const TEO=[
+{id:'teclado',t:'El teclado y las notas',s:'Dónde está cada nota, qué son las octavas y las teclas negras, y cómo se numeran los dedos.',lv:1,b:
+'<p>Las teclas negras van en grupos de <b>dos</b> y de <b>tres</b>, y ese dibujo se repite a lo largo de todo el teclado: es tu mapa. La tecla blanca justo a la izquierda de cada grupo de dos es <b>Do</b>.</p>'+XBS(XB('s:60=Do,62=Re,64=Mi,65=Fa,67=Sol,69=La,71=Si,72=Do','Las siete notas blancas'))+
+'<h4>Siete nombres que se repiten</h4><p>Las teclas blancas se llaman <b>Do, Re, Mi, Fa, Sol, La y Si</b>, y después vuelve a empezar con otro Do. En canciones con acordes y en internet verás casi siempre letras, el sistema inglés:</p>'+TB(['Do','Re','Mi','Fa','Sol','La','Si'],['C','D','E','F','G','A','B'])+'<p>Así, «Am» es La menor y «G7» es Sol7. En esta app se usa el sistema Do, Re, Mi.</p>'+
+'<h4>Octavas y el Do central</h4><p>De un Do al siguiente hay una <b>octava</b>: es la misma nota, pero más aguda. Hacia la izquierda el sonido es más <b>grave</b> y hacia la derecha más <b>agudo</b>. El Do que queda en el centro del teclado se llama <b>Do central</b>: en un teclado de 61 teclas es el tercer Do empezando por la izquierda, y en un piano de 88, el cuarto.</p>'+XBS(XB('s:48=Do,60=Do central,72=Do','Tres Do seguidos'))+
+'<h4>Las teclas negras: sostenidos y bemoles</h4><p>Una tecla negra toma el nombre de la blanca de al lado. La que está justo encima de Do es <b>Do♯</b> («Do sostenido»: un semitono más agudo) y también <b>Re♭</b> («Re bemol»: un semitono más grave que Re). Es la misma tecla con dos nombres, y cuál se usa depende de la tonalidad. El <b>becuadro</b> (♮) anula un sostenido o un bemol.</p>'+XBS(XB('s:60=Do,61=Do♯,62=Re','Do → Do♯ → Re'),XB('s:64=Mi,63=Mi♭,62=Re','Mi → Mi♭ → Re'))+'<p>Entre Mi y Fa, y entre Si y Do, no hay tecla negra: son vecinas directas.</p>'+
+'<h4>Los dedos se numeran</h4><p>En las dos manos, el pulgar es el <b>1</b>, el índice el <b>2</b>, el corazón el <b>3</b>, el anular el <b>4</b> y el meñique el <b>5</b>. Cuando la app dice «dedos 1-3-5» se refiere a pulgar, corazón y meñique.</p>'},
+{id:'distancias',t:'Distancias: semitonos, tonos e intervalos',s:'Cómo se mide la distancia entre dos notas y cómo suena cada distancia.',lv:1,b:
+'<p>En el piano todo se mide en <b>semitonos</b>: de una tecla a la de al lado, contando también las negras. Dos semitonos forman un <b>tono</b>.</p>'+XBS(XB('s:64=Mi,65=Fa','Semitono: Mi → Fa'),XB('s:60=Do,61=Do♯','Semitono: Do → Do♯'),XB('s:60=Do,62=Re','Tono: Do → Re'))+
+'<h4>Intervalos</h4><p>Un <b>intervalo</b> es la distancia entre dos notas. Se nombra contando notas, incluidas la primera y la última: de Do a Mi hay una <b>tercera</b> (Do, Re, Mi). Después, los semitonos dicen si es mayor, menor o justa:</p>'+
+TB(['Intervalo','Semitonos','Desde Do'],['2ª menor','1','Re♭'],['2ª mayor','2','Re'],['3ª menor','3','Mi♭'],['3ª mayor','4','Mi'],['4ª justa','5','Fa'],['Tritono','6','Fa♯'],['5ª justa','7','Sol'],['6ª menor','8','La♭'],['6ª mayor','9','La'],['7ª menor','10','Si♭'],['7ª mayor','11','Si'],['Octava','12','Do'])+
+XBS(XB('n:60=Do,64=Mi','3ª mayor'),XB('n:60=Do,63=Mi♭','3ª menor'),XB('n:60=Do,67=Sol','5ª justa'),XB('n:60=Do,66=Fa♯','Tritono'),XB('n:60=Do,72=Do','Octava'))+
+'<h4>Cómo suenan</h4><p>Las terceras, sextas, quintas y octavas suenan estables (<b>consonantes</b>). Las segundas, las séptimas y el tritono suenan tensos (<b>disonantes</b>): no están mal, crean una tensión que pide moverse, y los acordes juegan con eso.</p><p>Para reconocerlos de oído ayuda asociarlos al comienzo de melodías conocidas: la 4ª justa, la marcha nupcial de las bodas; la 5ª justa, el salto del tema de La guerra de las galaxias; la octava, Somewhere Over the Rainbow.</p>'+XBS(XB('s:67=Sol,72=Do','4ª justa'),XB('s:60=Do,67=Sol','5ª justa'),XB('s:60=Do,72=Do','Octava'))},
+{id:'ritmo',t:'El ritmo: pulso, compás y figuras',s:'Contar, medir cuánto dura cada nota y entender la síncopa y el contratiempo.',lv:2,b:
+'<p>El <b>pulso</b> es el latido regular de la música: lo que marcas con el pie sin pensar. Su velocidad es el <b>tempo</b>, que se mide en pulsos por minuto: 60 es un pulso por segundo.</p>'+
+'<h4>Compases</h4><p>Los pulsos se agrupan en <b>compases</b>. El más común es el de <b>4</b> (4/4): cuentas 1 2 3 4 y el <b>1</b> es el tiempo fuerte, donde suelen cambiar los acordes. El de <b>3</b> (3/4) es el del vals, y el de <b>6</b> (6/8) se siente como dos grupos de tres: 1 2 3 4 5 6, con apoyo en el 1 y un poco en el 4.</p>'+XBS(XB('d:custom|custom=I vi IV V|lh=red|rh=bloque|bpm=80|metro=1','Compás de 4, con metrónomo'),XB('d:custom|custom=i5 bVI5 iv5 V5|key=2|min=1|meter=6|lh=r5|rh=tres|bpm=84','Compás de 6'))+
+'<h4>Cuánto dura cada nota</h4>'+TB(['Figura','Dura'],['Redonda','4 pulsos'],['Blanca','2 pulsos'],['Negra','1 pulso'],['Corchea','½ pulso'],['Semicorchea','¼ de pulso'])+'<p>Un <b>puntillo</b> junto a una figura le suma la mitad: una blanca con puntillo dura 3 pulsos. Cada figura tiene su <b>silencio</b>, que dura lo mismo pero sin sonar.</p>'+
+'<h4>Contar corcheas</h4><p>Dos corcheas caben en un pulso. Se cuentan <b>«1 y 2 y 3 y 4 y»</b>: el número cae en el pulso y la «y» justo en medio. Contar en voz alta mientras tocas es el truco que más rápido arregla el ritmo.</p>'+XBS(XB('d:custom|custom=vi IV I V|lh=red|rh=drone|bpm=72|metro=1','Negras'),XB('d:custom|custom=vi IV I V|lh=red|rh=drone8|bpm=72|metro=1','Corcheas'))+
+'<h4>Síncopa y contratiempo</h4><p>Una <b>síncopa</b> es un golpe que cae fuera del pulso, en una «y», y se alarga por encima del pulso siguiente: da el empuje del pop. El <b>contratiempo</b> es tocar solo en las «y», entre los pulsos: el sonido del ska y del reggae.</p>'+XBS(XB('d:pop4|rh=sinc|lh=oct|bpm=88','Síncopa pop'),XB('d:pop4|rh=cont|lh=oct|bpm=100','Contratiempo'))+
+'<h4>El tresillo</h4><p>En el pop y en la música latina, el <b>tresillo</b> reparte las ocho corcheas del compás en 3+3+2: tres golpes, en el 1, en el «2y» y en el 4. Ojo: en teoría musical «tresillo» también significa tres notas iguales en el espacio de dos.</p>'+XBS(XB('d:pop4|lh=tresillo|rh=redonda|bpm=96','Tresillo 3+3+2'))},
+{id:'escalas',t:'Escalas: mayor, menor, pentatónica y blues',s:'Las escalas de las que salen los acordes y las melodías, y cómo sacarlas empezando en cualquier nota.',lv:5,b:
+'<p>Una <b>escala</b> es una serie de notas en orden, de una nota a su octava. Cada tipo de escala tiene un dibujo fijo de tonos (T) y semitonos (S), así que, sabiendo el dibujo, puedes sacarla empezando en cualquier tecla.</p>'+
+'<h4>La escala mayor</h4><p>Su dibujo es <b>T T S T T T S</b>. En Do cae justo en las teclas blancas: los dos semitonos están entre Mi–Fa y Si–Do. Empezando en otra nota, el mismo dibujo obliga a usar teclas negras:</p>'+XBS(XB('s:60=Do,62=Re,64=Mi,65=Fa,67=Sol,69=La,71=Si,72=Do','Do mayor'),XB('s:67=Sol,69=La,71=Si,72=Do,74=Re,76=Mi,78=Fa♯,79=Sol','Sol mayor'),XB('s:65=Fa,67=Sol,69=La,70=Si♭,72=Do,74=Re,76=Mi,77=Fa','Fa mayor'))+'<p><b>Dedos con la derecha, en Do:</b> 1-2-3, el pulgar pasa por debajo, y 1-2-3-4-5. <b>Con la izquierda, subiendo:</b> 5-4-3-2-1, el 3 pasa por encima, y 3-2-1.</p>'+
+'<h4>La escala menor</h4><p>La <b>menor natural</b> sigue el dibujo <b>T S T T S T T</b>. La de La menor usa las mismas teclas blancas que Do mayor, pero empieza y termina en La: por eso suena más melancólica.</p>'+XBS(XB('s:69=La,71=Si,72=Do,74=Re,76=Mi,77=Fa,79=Sol,81=La','La menor natural'),XB('s:69=La,71=Si,72=Do,74=Re,76=Mi,77=Fa,80=Sol♯,81=La','La menor armónica'))+'<p>En la <b>menor armónica</b>, la séptima nota sube un semitono (Sol → Sol♯). Así el acorde de Mi se vuelve mayor y tira con fuerza hacia La: pasa en la cadencia andaluza y en el La mayor de la pieza ambiental en Re menor.</p>'+
+'<h4>Pentatónicas: las escalas sin choques</h4><p>Si a la escala mayor le quitas las dos notas que más chocan (la 4ª y la 7ª), queda la <b>pentatónica mayor</b>, de cinco notas: Do, Re, Mi, Sol y La. La <b>pentatónica menor</b> tiene las mismas notas empezando en La: La, Do, Re, Mi y Sol. Las cinco teclas negras forman también una pentatónica.</p>'+XBS(XB('s:60=Do,62=Re,64=Mi,67=Sol,69=La,72=Do','Pentatónica de Do'),XB('s:69=La,72=Do,74=Re,76=Mi,79=Sol,81=La','Pentatónica de La menor'))+
+'<h4>La escala de blues</h4><p>Es la pentatónica menor con una nota más, la <b>blue note</b>. En Do: <b>Do, Mi♭, Fa, Fa♯, Sol y Si♭</b>. Sobre un blues en Do suena a blues al instante; la blue note se usa de paso, sin quedarse en ella.</p>'+XBS(XB('s:60=Do,63=Mi♭,65=Fa,66=Fa♯,67=Sol,70=Si♭,72=Do','Escala de blues de Do'))},
+{id:'tonalidad',t:'Tonalidades y armaduras',s:'Qué significa tocar en Sol o en La menor, qué es la armadura y cómo transportar.',lv:5,b:
+'<p>Tocar <b>en una tonalidad</b> es usar las notas de su escala con una de ellas como casa: la <b>tónica</b>. En Sol mayor la casa es Sol, y todas las notas son blancas salvo el Fa, que pasa a Fa♯.</p>'+
+'<h4>La armadura</h4><p>Las alteraciones fijas de una tonalidad se escriben al principio de la partitura: es la <b>armadura</b>. Los sostenidos aparecen siempre en el mismo orden, <b>Fa, Do, Sol, Re, La, Mi, Si</b>, y los bemoles al revés: <b>Si, Mi, La, Re, Sol, Do, Fa</b>.</p>'+
+TB(['Mayor','Alteraciones','Relativa menor'],['Do','ninguna','La menor'],['Sol','Fa♯','Mi menor'],['Re','Fa♯ Do♯','Si menor'],['La','Fa♯ Do♯ Sol♯','Fa♯ menor'],['Mi','Fa♯ Do♯ Sol♯ Re♯','Do♯ menor'],['Fa','Si♭','Re menor'],['Si♭','Si♭ Mi♭','Sol menor'],['Mi♭','Si♭ Mi♭ La♭','Do menor'])+
+'<h4>El círculo de quintas</h4><p>Si subes de quinta en quinta (Do → Sol → Re → La → Mi), cada tonalidad añade un sostenido; si bajas (Do → Fa → Si♭ → Mi♭), un bemol. Ese recorrido se dibuja como un círculo, el <b>círculo de quintas</b>. Las tonalidades vecinas en el círculo comparten casi todas sus notas, y por eso se pasa de una a otra con suavidad.</p>'+
+'<h4>Relativas: las mismas notas, otra casa</h4><p>Cada tonalidad mayor tiene una <b>relativa menor</b> con su misma armadura, que empieza tres semitonos más abajo: Do mayor y La menor, Fa mayor y Re menor. Comparten notas y acordes, pero su casa es otra, y por eso su carácter también.</p>'+
+'<h4>Transportar</h4><p><b>Transportar</b> es llevar una canción a otra tonalidad moviendo todas las notas la misma distancia. Pensar en grados lo hace fácil: I–vi–IV–V es Do–Lam–Fa–Sol en Do, Sol–Mim–Do–Re en Sol y Fa–Rem–Si♭–Do en Fa.</p>'+XBS(XB('v:0s|I|vi|IV|V','En Do'),XB('v:7s|I|vi|IV|V','En Sol'),XB('v:5s|I|vi|IV|V','En Fa'))+'<p>En Acordes puedes ver los siete acordes de cada tonalidad:</p>'+XBS(XB('k:7','Familia de Sol'),XB('k:5','Familia de Fa'))},
+{id:'triadas',t:'Acordes de tres notas',s:'Cómo construir cualquier acorde mayor, menor, disminuido o aumentado, y cómo se escribe.',lv:3,b:
+'<p>Un <b>acorde</b> son varias notas a la vez. El básico, la <b>tríada</b>, se construye apilando terceras: una nota sí y otra no. Sus notas se llaman <b>fundamental</b> (la que le da nombre), <b>tercera</b> y <b>quinta</b>.</p>'+
+'<h4>Los cuatro tipos</h4>'+TB(['Tipo','Semitonos','Ejemplo','Se escribe'],['Mayor','4 + 3','Do–Mi–Sol','Do (C)'],['Menor','3 + 4','Do–Mi♭–Sol','Dom (Cm)'],['Disminuido','3 + 3','Do–Mi♭–Sol♭','Do° (Cdim)'],['Aumentado','4 + 4','Do–Mi–Sol♯','Do+ (Caug)'])+
+XBS(XB('c:Do:maj:0','Do'),XB('c:Do:min:0','Dom'),XB('c:Do:dim:0','Do°'),XB('c:Do:aug:0','Do+'))+'<p>El mayor suena luminoso; el menor, más triste; el disminuido, tenso, y el aumentado, misterioso. Para pasar de mayor a menor basta con <b>bajar la tercera un semitono</b>.</p>'+
+'<h4>Sacar cualquier acorde</h4><p>Pon el pulgar en la fundamental, cuenta 4 semitonos para la tercera y 3 más para la quinta. Unos mayores son solo teclas blancas (Do, Fa, Sol), otros llevan una negra en medio (Re, Mi, La) y otros más.</p>'+XBS(XB('c:Re:maj:0','Re'),XB('c:Mi:maj:0','Mi'),XB('c:La:maj:0','La'),XB('c:Si:maj:0','Si'))+
+'<h4>Sin tercera: suspendidos y quintas</h4><p>Si cambias la tercera por la segunda o la cuarta tienes un acorde <b>suspendido</b>: Dosus2 (Do–Re–Sol) y Dosus4 (Do–Fa–Sol). No es ni mayor ni menor y suena abierto, a la espera. Si quitas la tercera del todo te queda el <b>acorde de quinta</b> (Do5: Do–Sol), el de las guitarras de rock y el de la mano izquierda de la pieza ambiental.</p>'+XBS(XB('c:Do:sus2:0','Dosus2'),XB('c:Do:sus4:0','Dosus4'),XB('c:Do:p5:0','Do5'))},
+{id:'inversiones',t:'Inversiones y cómo enlazar acordes',s:'Cambiar el orden de las notas para mover la mano lo mínimo, y qué significa Do/Mi.',lv:7,b:
+'<p>Un acorde no tiene por qué tocarse con la fundamental abajo. Una <b>inversión</b> es el mismo acorde con otra nota abajo: Do–Mi–Sol, Mi–Sol–Do y Sol–Do–Mi son todos Do mayor.</p>'+XBS(XB('c:Do:maj:0','Estado fundamental'),XB('c:Do:maj:1','1ª inversión'),XB('c:Do:maj:2','2ª inversión'))+
+'<h4>Cómo reconocerlas</h4><p>En estado fundamental las notas están igual de separadas, una tecla blanca sí y otra no. En una inversión aparece un hueco más grande, y <b>la nota de arriba del hueco es la fundamental</b>. Dedos de la derecha: fundamental 1-3-5, 1ª inversión 1-2-5 y 2ª inversión 1-3-5.</p>'+XBS(XB('c:Fa:maj:2','Do–Fa–La: es Fa'),XB('c:La:min:1','Do–Mi–La: es Lam'))+
+'<h4>Enlazar acordes: la regla de oro</h4><p>Para pasar de un acorde a otro como un pianista, <b>las notas comunes se quedan quietas y las demás van a la nota más cercana</b>. La mano casi no se mueve y los acordes suenan unidos, como voces que cantan. A esto se le llama <b>conducción de voces</b>.</p>'+XBS(XB('v:0|I=60,64,67|V=67,71,74|vi=69,72,76|IV=65,69,72','Saltando'),XB('v:0|I=64,67,72|V=62,67,71|vi=64,69,72|IV=65,69,72','Con inversiones'))+
+'<h4>El acorde con barra</h4><p><b>Do/Mi</b> significa «Do con Mi en el bajo»: la mano izquierda toca Mi en vez de Do. Sirve para que el bajo camine nota a nota, como en el bajo descendente: Do – Sol/Si – Lam – Do/Sol…</p>'+XBS(XB('d:baja|bpm=72','Bajo descendente'))},
+{id:'cuatro',t:'Acordes de cuatro notas y otros colores',s:'Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.',lv:13,b:
+'<p>Si apilas una tercera más sobre la tríada salen los acordes de <b>séptima</b>, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:</p>'+
+TB(['Acorde','Notas en Do','Carácter'],['Domaj7 (Cmaj7)','Do–Mi–Sol–Si','soñador'],['Do7 (C7)','Do–Mi–Sol–Si♭','tenso, de blues'],['Dom7 (Cm7)','Do–Mi♭–Sol–Si♭','suave, melancólico'],['Dom7♭5 (Cø)','Do–Mi♭–Sol♭–Si♭','inquieto'])+
+XBS(XB('c:Do:maj7:0','Domaj7'),XB('c:Do:dom7:0','Do7'),XB('c:Do:m7:0','Dom7'),XB('c:Do:m7b5:0','Dom7♭5'))+'<p>El 7 a secas se llama <b>de dominante</b>: se forma solo sobre el quinto grado (Sol7 en Do) y es el que más empuja hacia la casa.</p>'+
+'<h4>La familia con séptimas</h4><p>Con cuatro notas saltando una tecla blanca sobre cada grado de Do salen Domaj7, Rem7, Mim7, Famaj7, Sol7, Lam7 y Siø (Si–Re–Fa–La).</p>'+XBS(XB('v:0s|Imaj7|ii7|iii7|IVmaj7|V7|vi7','La familia de Do con séptimas'),XB('v:0s|ii7|V7|Imaj7','ii–V–I de jazz'))+
+'<h4>Más colores</h4><p>Sin llegar a la séptima también puedes añadir notas: <b>add9</b> suma la novena, que es la segunda una octava más arriba (el brillo del pop moderno), y <b>6</b> suma la sexta (Do–Mi–Sol–La, un sonido retro). Los <b>sus</b> cambian la tercera por la segunda o la cuarta y suelen resolver en el acorde normal.</p>'+XBS(XB('c:Do:add9:0','Doadd9'),XB('c:Do:six:0','Do6'),XB('v:0|Isus4|I|Isus4|I','Sus4 → Do'))},
+{id:'grados',t:'Grados, funciones y cadencias',s:'Por qué unos acordes suenan a casa y otros a tensión, y qué significan los números romanos.',lv:6,b:
+'<p>Si construyes una tríada sobre cada nota de la escala mayor, usando solo notas de la escala, salen siete acordes: la <b>familia</b> de la tonalidad. Se numeran con <b>grados</b> en números romanos: mayúscula para mayor, minúscula para menor y ° para disminuido.</p>'+
+TB(['I','ii','iii','IV','V','vi','vii°'],['Do','Rem','Mim','Fa','Sol','Lam','Si°'],['Sol','Lam','Sim','Do','Re','Mim','Fa♯°'])+`<div class="exs deg">${DEG}</div>`+
+'<p>El dibujo mayor, menor, menor, mayor, mayor, menor, disminuido es igual en todas las tonalidades mayores. Por eso los músicos hablan en grados: «I–V–vi–IV» vale en cualquier tonalidad.</p>'+
+'<h4>Tres funciones</h4><p>Cada acorde tiene un papel. La <b>tónica</b> (el I, y también el vi y el iii) es la casa: reposo. La <b>subdominante</b> (el IV y el ii) sale de casa. La <b>dominante</b> (el V y el vii°) crea una tensión que pide volver al I. Esa tensión viene de la nota Si, que está a un semitono de Do y «quiere» subir.</p>'+XBS(XB('v:0s|I|IV|V|I','Casa, salida, tensión, casa'))+
+'<h4>Cadencias: cómo terminan las frases</h4>'+TB(['Cadencia','Grados','Suena a'],['Auténtica','V → I','punto final'],['Plagal','IV → I','un «amén», más suave'],['Rota','V → vi','sorpresa: esperabas casa'],['Semicadencia','… → V','coma: la frase sigue'])+XBS(XB('v:0s|IV|V|I','Auténtica'),XB('v:0s|I|IV|I','Plagal'),XB('v:0s|IV|V|vi','Rota'),XB('v:0s|I|vi|ii|V','Semicadencia'))+
+'<h4>En menor</h4><p>En una tonalidad menor, la familia es i, ii°, ♭III, iv, v, ♭VI y ♭VII, pero el v casi siempre se toca <b>mayor</b> para que tire hacia casa, gracias a la escala menor armónica. En La menor: Lam, Rem, Mi mayor, Fa y Sol.</p>'+XBS(XB('v:9ms|i|iv|v|i','Con Mim'),XB('v:9ms|i|iv|V|i','Con Mi mayor'))},
+{id:'progresiones',t:'Progresiones que funcionan',s:'Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.',lv:17,b:
+'<p>Una <b>progresión</b> es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:</p>%PLIST%'+
+'<h4>Acordes prestados</h4><p>Un acorde <b>prestado</b> viene de la tonalidad menor del mismo nombre (Do menor si estás en Do mayor) y da un golpe de emoción:</p><ol class="pat"><li><b>El iv menor.</b> Fa → Fam → Do: nostalgia pura. '+XB('v:0s|IV|iv|I','Escuchar')+'</li><li><b>El ♭VII.</b> Si♭ en Do: rock de estadio. '+XB('v:0s|I|bVII|IV|I','Escuchar')+'</li><li><b>El ♭VI.</b> La♭ en Do: épico, de banda sonora. '+XB('v:0s|I|bVI|bVII|I','Escuchar')+'</li></ol>'+
+'<h4>Dominantes secundarios</h4><p>Cualquier acorde puede tener «su propio V»: un acorde mayor con séptima una quinta por encima, que empuja hacia él. Mi7 lleva a Lam y Re7 lleva a Sol.</p>'+XBS(XB('v:0s|I|III7|vi|II7|V7|I','Do – Mi7 – Lam – Re7 – Sol7 – Do'))+
+'<h4>La cadencia andaluza y el bajo pedal</h4><p>La <b>cadencia andaluza</b> baja por grados en menor, i – ♭VII – ♭VI – V (Lam – Sol – Fa – Mi), y termina en un V mayor que pide volver a empezar. Con un <b>bajo pedal</b>, la izquierda mantiene la tónica mientras arriba cambian los acordes, y crea suspense.</p>'+XBS(XB('d:andaluza','Cadencia andaluza'),XB('d:pop4|lh=pedal|rh=arpeg|bpm=76','Bajo pedal'))},
+{id:'acompanar',t:'Acompañar: patrones, pedal y dinámica',s:'Repartir el trabajo entre las manos, usar el pedal sin emborronar y tocar con matices.',lv:8,b:
+'<p>Acompañar es convertir una progresión en música. Lo habitual es repartir: la <b>izquierda</b> lleva el bajo y el ritmo, y la <b>derecha</b>, los acordes o la melodía. Cambiando solo el patrón de una mano, la misma progresión suena a balada, a rock o a jazz.</p>'+
+'<h4>Patrones de izquierda</h4><ol class="pat"><li><b>Notas largas:</b> la fundamental al empezar cada acorde. '+XB('d:pop4|lh=red|rh=redonda','Escuchar')+'</li><li><b>Octavas:</b> fundamental y octava. '+XB('d:pop4|lh=oct|rh=redonda','Escuchar')+'</li><li><b>1–5–8:</b> fundamental, quinta y octava en corcheas. '+XB('d:pop4|lh=balada|rh=redonda|bpm=76','Escuchar')+'</li><li><b>Alberti:</b> fundamental, quinta, tercera, quinta: el estilo clásico. '+XB('d:pop4|lh=alberti|rh=redonda|bpm=76','Escuchar')+'</li><li><b>Boogie-woogie</b> y <b>bajo caminante:</b> blues y jazz. '+XB('d:blues|lh=boogie|rh=none','Boogie')+' '+XB('d:jazz|lh=walk|rh=redonda','Caminante')+'</li></ol>'+
+'<h4>Ritmos de derecha</h4><p>Acorde largo para baladas, negras en bloque para empujar, corcheas para el rock, arpegios para fluir y síncopa para el pop. Si la izquierda se mueve mucho, la derecha mejor tranquila, y al revés.</p>'+XBS(XB('d:pop4|rh=arpeg|lh=red','Arpegio'),XB('d:rock|rh=corch|lh=oct','Corcheas'),XB('d:pop4|rh=sinc|lh=tresillo|bpm=92','Síncopa'))+
+'<h4>El pedal</h4><p>El pedal derecho, o de <b>sustain</b>, deja sonar las notas aunque sueltes las teclas. El truco es el <b>pedal sincopado</b>: toca el acorde nuevo y justo <b>después</b> levanta el pedal y vuelve a pisarlo. Si lo cambias antes, se corta el sonido; si no lo cambias, se mezclan los acordes. En los ritmos secos (rock, boogie, rumba) se usa poco o nada. En esta app, la barra de pedal bajo el teclado te dice cuándo.</p>'+
+'<h4>Dinámica</h4><p>La <b>dinámica</b> es el volumen: <i>p</i> (piano, suave), <i>mf</i> (mezzoforte, medio fuerte) y <i>f</i> (forte, fuerte). El <b>crescendo</b> va subiendo poco a poco y el <b>diminuendo</b>, bajando. Un buen truco: la melodía, un poco más fuerte que el acompañamiento.</p>'+
+'<h4>Rellenos y adornos</h4><p>Entre acorde y acorde caben gestos cortos: notas de adorno, suspendidos que resuelven, giros, carrerillas o cascadas. Usan notas del acorde o de la tonalidad, así que no chocan. Los tienes todos en Trucos.</p>'+XBS(XB('t:','Ver los trucos'))},
+{id:'improvisar',t:'Improvisar',s:'Ideas sencillas para inventar melodías que suenen bien sobre cualquier progresión.',lv:11,b:
+'<p>Improvisar no es tocar notas al azar: es elegir pocas notas seguras y jugar con el ritmo. Estas ideas funcionan desde el primer día:</p><ol class="pat"><li><b>Elige una escala segura.</b> La pentatónica de la tonalidad no choca con ningún acorde; sobre un blues, la escala de blues.</li><li><b>Cae en notas del acorde en el tiempo fuerte.</b> En el 1 de cada compás, toca la fundamental, la tercera o la quinta del acorde que suena; entre medias, lo que quieras.</li><li><b>Un motivo y sus variaciones.</b> Inventa una idea de tres o cuatro notas, repítela y cambia solo el final.</li><li><b>Pregunta y respuesta.</b> Una frase sube y la siguiente baja, como una conversación.</li><li><b>Deja silencios.</b> Respirar entre frases hace que la melodía se entienda.</li><li><b>El ritmo manda.</b> Una sola nota con buen ritmo suena mejor que muchas sin él.</li></ol>'+
+XBS(XB('d:pop4|lh=balada|rh=impro|bpm=76','Ejemplo sobre la balada'),XB('d:blues|lh=boogie|rh=impro|bpm=96','Ejemplo sobre el blues'))+
+'<h4>Para practicar</h4><p>Pon una base en el Jam con «Solo izquierda» y activa «Mostrar la escala en la derecha»: las teclas con punto gris son seguras, y las de punto rojo son notas del acorde que suena.</p>'+XBS(XB('j:pop4|lh=balada|rh=redonda|play=L|scale=1','Abrir la balada en el Jam'))}
+];
+const GLO=[
+['Acorde','Varias notas que suenan a la vez. El básico, la tríada, tiene tres.','triadas'],
+['Acorde de quinta','Fundamental y quinta, sin tercera (Do5). Ni mayor ni menor: suena abierto.','triadas'],
+['Acorde prestado','Acorde que viene de la tonalidad menor del mismo nombre, como Fam en Do mayor.','progresiones'],
+['Alteración','Signo que sube o baja una nota: sostenido (♯), bemol (♭) o becuadro (♮).','teclado'],
+['Apoyatura','Nota de fuera del acorde que cae en el tiempo y resbala a una nota del acorde.','acompanar'],
+['Armadura','Alteraciones fijas de una tonalidad, escritas al principio de la partitura.','tonalidad'],
+['Arpegio','Las notas de un acorde tocadas una detrás de otra en vez de a la vez.','acompanar'],
+['Bajo Alberti','Patrón de izquierda clásico: fundamental, quinta, tercera y quinta.','acompanar'],
+['Bajo caminante','Bajo que se mueve en negras, nota a nota, típico del jazz.','acompanar'],
+['Bajo pedal','Nota grave que se mantiene mientras los acordes cambian por encima.','progresiones'],
+['Bemol (♭)','Baja una nota un semitono: Mi♭ es la tecla negra de debajo de Mi.','teclado'],
+['Blue note','Nota de la escala de blues entre la 4ª y la 5ª (Fa♯ en Do).','escalas'],
+['Bordadura','Nota vecina que adorna a otra: sales un paso y vuelves.','acompanar'],
+['Cadencia','Final de una frase armónica, como V → I (auténtica) o IV → I (plagal).','grados'],
+['Cifrado','Forma de escribir los acordes: Do, Dom, Do7, Do/Mi… o en inglés C, Cm, C7, C/E.','triadas'],
+['Círculo de quintas','Las tonalidades ordenadas de quinta en quinta; cada paso añade un sostenido o un bemol.','tonalidad'],
+['Compás','Grupo de pulsos que se repite, normalmente de 4 en 4, con el 1 como tiempo fuerte.','ritmo'],
+['Conducción de voces','Pasar de un acorde a otro moviendo cada nota lo mínimo.','inversiones'],
+['Contratiempo','Tocar entre los pulsos, en las «y»: el sonido del ska y el reggae.','ritmo'],
+['Corchea','Nota que dura medio pulso. Se cuentan «1 y 2 y».','ritmo'],
+['Disminuido','Tríada de dos terceras menores (3 + 3 semitonos). Suena tensa: Si°.','triadas'],
+['Dominante','El V grado, y su función: crea tensión que pide volver a la tónica.','grados'],
+['Escala','Notas de una tonalidad en orden, de una nota a su octava.','escalas'],
+['Estado fundamental','Acorde con la fundamental abajo.','inversiones'],
+['Fundamental','La nota que da nombre al acorde: Do en Do mayor.','triadas'],
+['Grado','Posición de una nota o un acorde en la escala, en números romanos: I, ii, iii…','grados'],
+['Intervalo','Distancia entre dos notas: tercera, quinta, octava…','distancias'],
+['Inversión','El mismo acorde con otra nota que no es la fundamental abajo.','inversiones'],
+['Mayor / menor','Tipo de acorde o tonalidad. En la tríada lo decide la tercera: 4 semitonos mayor, 3 menor.','triadas'],
+['Metrónomo','Aparato o sonido que marca el pulso a un tempo fijo.','ritmo'],
+['Negra','Nota que dura un pulso.','ritmo'],
+['Nota de adorno','Nota rapidísima que resbala a la siguiente, como Re♯ → Mi.','acompanar'],
+['Octava','De una nota a la siguiente con el mismo nombre, 12 semitonos más arriba.','teclado'],
+['Pedal de sustain','El pedal derecho: mantiene las notas sonando al soltar las teclas.','acompanar'],
+['Pentatónica','Escala de cinco notas sin semitonos entre ellas: no choca con casi nada.','escalas'],
+['Progresión','Serie de acordes que se repite, como I–V–vi–IV.','progresiones'],
+['Pulso','El latido regular de la música, lo que marcas con el pie.','ritmo'],
+['Relativa menor','Tonalidad menor con las mismas notas que una mayor: La menor de Do mayor.','tonalidad'],
+['Relleno','Gesto corto entre acordes: giro, cascada, carrerilla…','acompanar'],
+['Semitono','La distancia más pequeña del piano: de una tecla a la de al lado.','distancias'],
+['Séptima','Acorde de cuatro notas (1–3–5–7), como Do7 o Domaj7.','cuatro'],
+['Síncopa','Golpe fuera del pulso que se alarga por encima del pulso siguiente.','ritmo'],
+['Sostenido (♯)','Sube una nota un semitono: Do♯ es la tecla negra de encima de Do.','teclado'],
+['Subdominante','El IV grado, y su función: sale de casa.','grados'],
+['Suspendido (sus2, sus4)','Acorde con la segunda o la cuarta en lugar de la tercera. Suena a la espera.','triadas'],
+['Tempo','Velocidad del pulso, en pulsos por minuto.','ritmo'],
+['Tonalidad','Conjunto de notas de una escala con una de ellas como casa.','tonalidad'],
+['Tónica','La nota y el acorde de casa de una tonalidad: el I.','grados'],
+['Tono','Dos semitonos: de Do a Re.','distancias'],
+['Transportar','Llevar una canción a otra tonalidad moviendo todo la misma distancia.','tonalidad'],
+['Tresillo','Ritmo de 3+3+2 corcheas; también, tres notas en el espacio de dos.','ritmo'],
+['Tríada','Acorde de tres notas: fundamental, tercera y quinta.','triadas']
+];
+const TH={id:null};
+const fold=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function hcap(a,b){$('#hName').textContent=a;$('#hSub').textContent=b||''}
+function thTab(t){S.th.tab=t==='glo'?'glo':'cap';save();segSet('hTab',S.th.tab);$('#hCaps').hidden=S.th.tab!=='cap';$('#hGlo').hidden=S.th.tab!=='glo';if(S.th.tab==='glo')thGlo()}
+function thList(){const rd=S.th.read||{};$('#hCL').innerHTML=TEO.map((c,i)=>`<button class="tc" data-thc="${c.id}"><span class="tg">Capítulo ${i+1}</span><b>${esc(c.t)}</b><p>${esc(c.s)}</p><span>${rd[c.id]?'Leído ✓ · ':''}Se practica desde el nivel ${c.lv}</span></button>`).join('')}
+function thGlo(){const q=fold(($('#hQ').value||'').trim()),it=GLO.filter(g=>!q||fold(g[0]+' '+g[1]).includes(q));
+ $('#hGL').innerHTML=it.length?it.map(g=>{const c=TEO.find(x=>x.id===g[2]);return `<div class="gi"><b>${esc(g[0])}</b><p>${esc(g[1])}</p><button class="linkb" data-thc="${g[2]}">Capítulo: ${esc(c.t)}</button></div>`}).join(''):'<p class="legend">No hay ningún término con esas letras. Prueba con otra palabra o mira los capítulos.</p>'}
+function thOpen(id){
+ const i=TEO.findIndex(c=>c.id===id);stopAll();if(i<0){TH.id=null;S.th.cur=null;save();$('#hDet').hidden=true;$('#hList').hidden=false;thList();window.scrollTo(0,0);return}
+ const c=TEO[i];TH.id=id;S.th.cur=id;(S.th.read=S.th.read||{})[id]=1;save();
+ $('#hList').hidden=true;$('#hDet').hidden=false;$('#hNum').textContent='Capítulo '+(i+1)+' de '+TEO.length;$('#hTitle').textContent=c.t;$('#hLead').textContent=c.s;
+ $('#hBody').innerHTML=c.b.replace('%PLIST%',plistHTML());
+ const pv=TEO[i-1],nx=TEO[i+1];
+ $('#hNav').innerHTML=(pv?`<button class="tog" data-thc="${pv.id}">← ${esc(pv.t)}</button>`:'')+(nx?`<button class="btn" data-thc="${nx.id}">Siguiente: ${esc(nx.t)} →</button>`:'')+`<button class="tog" data-lvgo="L${c.lv}">Practicar en la ruta: nivel ${c.lv}</button>`;
+ stH.clear();stH.layer('tone',[]);hcap(c.t,'Pulsa los ejemplos para verlos y oírlos aquí.');window.scrollTo(0,0);
+}
+function thView(){S.th=S.th||{tab:'cap',cur:null,read:{}};thTab(S.th.tab);if(S.th.cur&&TEO.some(c=>c.id===S.th.cur))thOpen(S.th.cur);else{$('#hDet').hidden=true;$('#hList').hidden=false;thList()}}
+function thGo(id){S.th=S.th||{tab:'cap',read:{}};S.th.cur=id;S.th.tab='cap';save();if(S.tab==='teoria')thView();else go('teoria')}
 
 /* progreso, rachas y retos */
-const isDone=(r,i)=>{const cd=S.tr.cd||{},v=r.lessons[i];return !!((cd[r.id]||{})[i]||(v&&v.ref&&(cd[v.ref[0]]||{})[v.ref[1]]))};
+const isDone=(r,i)=>{const cd=S.tr.cd||{},ck=S.tr.ck||{},v=r.lessons[i];return !!((v&&v.k&&ck[v.k])||(cd[r.id]||{})[i]||(v&&v.ref&&(cd[v.ref[0]]||{})[v.ref[1]]))};
 const lvDone=r=>r.lessons.every((_,i)=>isDone(r,i));
 const nDone=r=>r.lessons.filter((_,i)=>isDone(r,i)).length;
-function markDone(r,i){const cd=S.tr.cd=S.tr.cd||{};(cd[r.id]=cd[r.id]||{})[i]=1;const v=r.lessons[i];if(v&&v.ref)(cd[v.ref[0]]=cd[v.ref[0]]||{})[v.ref[1]]=1;save()}
+function markDone(r,i){const cd=S.tr.cd=S.tr.cd||{};(cd[r.id]=cd[r.id]||{})[i]=1;const v=r.lessons[i];if(v&&v.k)(S.tr.ck=S.tr.ck||{})[v.k]=1;if(v&&v.ref)(cd[v.ref[0]]=cd[v.ref[0]]||{})[v.ref[1]]=1;save()}
 const chkKey=(g,l)=>g==='voice'?'voice':g+(l||'A');
 const chkBest=ck=>((S.sc2||{})[chkKey(ck.g,ck.lvl)]||{}).best||0;
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1585,10 +1902,9 @@ function markDay(){const t=dstr(new Date());S.days=S.days||[];if(!S.days.include
 function streak(){const s=new Set(S.days||[]),d=new Date();if(!s.has(dstr(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(dstr(d))){n++;d.setDate(d.getDate()-1)}return n}
 let TT=0;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(TT);TT=setTimeout(()=>{e.hidden=true},4200)}
 function nextStep(){
- const s=Math.max(0,RUTA.findIndex(r=>r.id===S.rt.last));
- for(let k=0;k<RUTA.length;k++){const r=RUTA[(s+k)%RUTA.length];
-  const i=r.lessons.findIndex((v,j)=>!isDone(r,j)&&kindOf(v)!=='reto');if(i>=0)return{r,i};
-  const j=r.lessons.findIndex((v,j2)=>!isDone(r,j2));if(j>=0)return{r,i:j}}
+ const first=r=>{const i=r.lessons.findIndex((v,j)=>!isDone(r,j)&&kindOf(v)!=='reto');return i>=0?i:r.lessons.findIndex((v,j)=>!isDone(r,j))};
+ const L=RUTA.find(r=>r.id===S.rt.last);if(L&&nDone(L)>0){const i=first(L);if(i>=0)return{r:L,i}}
+ for(const r of RUTA){const i=first(r);if(i>=0)return{r,i}}
  return null;
 }
 function sndUI(){
@@ -1614,7 +1930,7 @@ function ajInit(){
  let arm=null;
  $('#aReset').onclick=()=>{const b=$('#aReset');
   if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Pulsa otra vez para borrarlo todo';clearTimeout(arm);arm=setTimeout(()=>{b.classList.remove('armed');b.textContent='Borrar mi progreso'},5000);return}
-  clearTimeout(arm);Object.assign(S,{done:{},rt:{id:null,last:null},sc:{},sc2:{},days:[]});Object.assign(S.tr,{cd:{},cs:{},v:{}});S.mig2=1;save();ajView();toast('Progreso borrado. La ruta empieza de cero.')};
+  clearTimeout(arm);Object.assign(S,{done:{},rt:{id:null,last:null},sc:{},sc2:{},days:[]});Object.assign(S.tr,{cd:{},ck:{},cs:{},v:{}});S.mig2=1;save();ajView();toast('Progreso borrado. La ruta empieza de cero.')};
 }
 function rutaHome(){
  const tot=RUTA.reduce((a,r)=>a+r.lessons.length,0),dn=RUTA.reduce((a,r)=>a+nDone(r),0),lv=RUTA.filter(lvDone).length,st=streak(),nx=nextStep();
@@ -1623,8 +1939,8 @@ function rutaHome(){
  if(nx){const v=nx.r.lessons[nx.i];
   $('#rHero').innerHTML=`<small>${dn?'Sigue donde lo dejaste':'Empieza aquí'} · Nivel ${nx.r.n}, paso ${nx.i+1} de ${nx.r.lessons.length}</small><b>${esc(v.t)}</b><p>${esc(KIND[kindOf(v)])} · ${esc(nx.r.t)}</p><button data-go="${nx.r.id}|${nx.i}">${dn?'Continuar':'Empezar'}</button>`}
  else $('#rHero').innerHTML='<small>Ruta completada</small><b>Ya eres héroe</b><p>Repasa tu repertorio, inventa en el Jam y curiosea los trucos.</p>';
- $('#rList').innerHTML=RUTA.map(r=>{const n=r.lessons.length,d=nDone(r),cur=nx&&nx.r===r;
-  return `<button class="lc" data-lv="${r.id}"><span class="n">${r.n}</span><span><b>${esc(r.t)}</b><span class="s">Tocarás ${esc(r.pay)}.</span><i class="pb"><i style="width:${Math.round(d/n*100)}%"></i></i></span><span class="tag${d===n?' ok':cur?' go':''}">${d===n?'Hecho':cur?'Ahora':d+'/'+n}</span></button>`}).join('');
+ $('#rList').innerHTML=RUTA.map((r,ri)=>{const n=r.lessons.length,d=nDone(r),cur=nx&&nx.r===r;
+  return (ri===0||RUTA[ri-1].b!==r.b?`<h3 class="blq"><small>Bloque ${r.b+1} de ${BLQ.length}</small>${esc(BLQ[r.b].n)}<span>${esc(BLQ[r.b].d)}</span></h3>`:'')+`<button class="lc" data-lv="${r.id}"><span class="n">${r.n}</span><span><b>${esc(r.t)}</b><span class="s">Tocarás ${esc(r.pay)}.</span><i class="pb"><i style="width:${Math.round(d/n*100)}%"></i></i></span><span class="tag${d===n?' ok':cur?' go':''}">${d===n?'Hecho':cur?'Ahora':d+'/'+n}</span></button>`}).join('');
  const dr=RUTA.filter(r=>isDone(r,r.lessons.length-1)),nr=RUTA.find(r=>!isDone(r,r.lessons.length-1));
  $('#rRep').innerHTML=dr.map(r=>`<button data-go="${r.id}|${r.lessons.length-1}">${esc(r.rep)}</button>`).join('')+(nr?`<span>${dr.length?'Próxima':'Tu primera pieza'}: nivel ${nr.n} · ${esc(nr.rep)}</span>`:'');
  $('#rIntro').hidden=!!S.intro;
@@ -1751,7 +2067,7 @@ function pAnswer(i){
 /* ---------- arranque ---------- */
 function start(hot){
  const d=hot&&hot.J?hot:load(),D={tab:'ruta',done:{},rt:{id:null,last:null},sc2:{},days:[],J:null,X:{r:{l:0,a:0},q:'maj',inv:0,key:0,sev:false},P:{g:'build',lvl:'A'},sc:{},tr:{id:null,sp:1,play:'both',v:{},cs:{},cd:{}}};
- S=Object.assign(D,d||{});S.tr=Object.assign({id:null,sp:1,play:'both',v:{},cs:{},cd:{}},S.tr||{});S.X=Object.assign(D.X,S.X||{});S.P=Object.assign({g:'build',lvl:'A'},S.P||{});S.rt=Object.assign({id:null,last:null},S.rt||{});S.sc2=S.sc2||{};S.days=S.days||[];
+ S=Object.assign(D,d||{});S.tr=Object.assign({id:null,sp:1,play:'both',v:{},cs:{},cd:{}},S.tr||{});S.X=Object.assign(D.X,S.X||{});S.P=Object.assign({g:'build',lvl:'A'},S.P||{});S.rt=Object.assign({id:null,last:null},S.rt||{});S.sc2=S.sc2||{};S.days=S.days||[];S.th=Object.assign({tab:'cap',cur:null,read:{}},S.th||{});
  J=null;J=S.J=Object.assign(dflt('pop4'),S.J||{});if(!Array.isArray(J.fills))J.fills=[];
  document.body.dataset.kb=S.kbm==='split'?'split':'one';
  if(!kbMode.on){kbMode.on=1;document.addEventListener('click',e=>{if(e.target.closest('.kbsw'))kbMode(S.kbm==='split'?'one':'split')})}
@@ -1760,6 +2076,11 @@ function start(hot){
  $('#rHelp').onclick=()=>{S.intro=0;save();$('#rIntro').hidden=false;window.scrollTo(0,0)};
  $('#aHelp').onclick=()=>{S.intro=0;save();go('ruta')};
  stX=new Stage($('#stX'));
+ stH=new Stage($('#stH'),{chord:(S2,i)=>{const x=S2.ch[i];hcap(x.name,romD(x.rom)+' · compás '+(i+1)+' de '+S2.ch.length)},count:n=>{$('#hSub').textContent='Preparados… '+n},clear:()=>{}});
+ if(!thGo.on){thGo.on=1;document.addEventListener('click',e=>{const b=e.target.closest('[data-thc],[data-th],[data-lvgo]');if(!b)return;if(b.dataset.lvgo){S.rt.id=b.dataset.lvgo;save();go('ruta');return}thGo(b.dataset.thc||b.dataset.th)})}
+ $('#hTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='acordes'){go('acordes');return}S.th.cur=null;thTab(b.dataset.v);$('#hDet').hidden=true;$('#hList').hidden=false;thList()};
+ $('#xTab').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v==='acordes')return;S.th.tab=b.dataset.v;S.th.cur=null;save();go('teoria')};
+ $('#hBack').onclick=()=>thOpen(null);$('#hQ').oninput=thGlo;
  stJ=new Stage($('#stJ'),{chord:(S2,i)=>jShow(S2,i),beat:b=>jBeat(b),count:n=>{$('#jNow').textContent=String(n);$('#jRom').textContent='Preparados…';jBeat(n-1)},clear:()=>{jBeat(-1);if(!E.on||E.st!==stJ)setTimeout(jIdle,0)}});
  stP=new Stage($('#stP'));
  stT=new Stage($('#stT'),{chord:(S2,i)=>trCap(S2,i),count:n=>{$('#tSub').textContent='Preparados… '+n},clear:()=>{trBtns();setTimeout(()=>{if(TR.r&&TR.hasP&&!(E.on&&E.st===stT))trStep(TR.bar)},0)}});
@@ -1818,6 +2139,7 @@ function start(hot){
  window.addEventListener('hashchange',route);
 
  if(!S.mig2){S.mig2=1;const od=S.done||{};RUTA.forEach(r=>r.lessons.forEach((v,i)=>{if(v.old&&od[v.old])markDone(r,i)}))}
+ if(!S.mig3){S.mig3=1;const cd=S.tr.cd||{};S.tr.ck=S.tr.ck||{};Object.keys(K0).forEach(id=>K0[id].forEach((k,i)=>{if((cd[id]||{})[i])S.tr.ck[k]=1}));if(/^n\d+$/.test(S.rt.id||''))S.rt.id=null;if(/^n\d+$/.test(S.rt.last||''))S.rt.last=null;save()}
  renderX();jamUI();newQ(true);route();
 }
 const H=window.claude&&window.claude.hot;
