@@ -77,4 +77,7 @@ window.setInterval(() => {
 
 document.getElementById('app')!.replaceChildren();
 render(<App />, document.getElementById('app')!);
-if ('serviceWorker' in navigator && import.meta.env.PROD && location.protocol === 'https:' || location.hostname === 'localhost' && import.meta.env.PROD) navigator.serviceWorker?.register('sw.js').catch(() => { /* sin modo sin conexión */ });
+// En un marco aislado, el simple acceso a serviceWorker lanza un error: la app funciona igual sin él.
+try {
+  if (import.meta.env.PROD && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker?.register('sw.js').catch(() => { /* sin modo sin conexión */ });
+} catch { /* marco aislado */ }
