@@ -9,10 +9,13 @@ Una web para aprender piano **tocando**, pensada para quien ya conoce las notas 
 - **Ruta**: diez niveles cortos. En cada uno tocas, entiendes un poco de teoría, superas un reto y terminas con una pieza nueva para tu repertorio.
 - **Trucos**: patrones y adornos sueltos para repasar, y las **lecciones en vídeo** en las que se basa parte de la ruta, cada una con su versión para practicar paso a paso.
 - **Acordes**: explorador de acordes e inversiones sobre un teclado.
-- **Jam**: una máquina de acompañamiento con progresiones, patrones de mano izquierda y derecha, rellenos y tempo.
+- **Jam automática**: música de fondo que va pasando por estilos (balada, ambiente, lo-fi, rock, boogie, rumba, jazz…). Cada estilo cambia de patrones, rellenos y colores por partes, y la app explica en todo momento qué está tocando cada mano.
+- **Crea tu jam**: la máquina de acompañamiento para elegir progresión, tonalidad, patrones de cada mano, rellenos y tempo, con puntos de partida que ya suenan bien.
 - **Práctica**: juegos de oído y de construcción de acordes, con niveles y rachas.
 
-El progreso se guarda en el navegador (localStorage); no hay cuentas ni servidor.
+- **Ajustes**: sonido (piano de cola grabado, piano eléctrico o sintetizado), volumen, reverberación, teclado seguido o separado y borrar el progreso.
+
+El teclado muestra el pedal (cuándo pisarlo y cambiarlo) y el progreso se guarda en el navegador (localStorage); no hay cuentas ni servidor.
 
 ## Lecciones en vídeo
 
@@ -26,6 +29,10 @@ Las explicaciones de la app son propias. Estos son los vídeos que inspiraron pa
 
 ## Cómo funciona
 
-Es un único `index.html` sin dependencias ni proceso de compilación: HTML, CSS y JavaScript a mano, con un sintetizador de piano hecho con Web Audio. Para usarla en local basta con abrir el archivo en el navegador.
+Es un único `index.html` sin dependencias ni proceso de compilación: HTML, CSS y JavaScript a mano, con Web Audio. La carpeta `audio/` tiene 20 muestras de piano (una cada tres semitonos) que se cargan al sonar la primera nota. Para probarla en local, sírvela con un servidor (por ejemplo `python3 -m http.server`), porque el navegador no carga las muestras abriendo el archivo directamente; sin ellas suena el piano sintetizado.
+
+## Créditos
+
+- Piano de cola: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) de Alexander Holm, licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Muestras recortadas y convertidas a MP3 mono.
 
 La web se publica con GitHub Pages desde la rama `main`.
