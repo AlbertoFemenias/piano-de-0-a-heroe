@@ -38,7 +38,7 @@ select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border
 .kb{position:relative;height:clamp(84px,22vw,130px);border-top:5px solid #8e1426;border-radius:2px 2px 6px 6px;overflow:hidden}
 .kb.lh{height:clamp(64px,16vw,100px)}.cmp .kb{height:clamp(74px,19vw,118px)}.cmp .kb.lh{height:clamp(54px,13vw,88px)}
 .k{position:absolute;top:0;bottom:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.k.w{background:linear-gradient(#e9e4da,#fffdf8 18%);border-right:1px solid #2a2a2a;border-radius:0 0 4px 4px}.k.w i{z-index:3}.k.w.up i{bottom:calc(6px + 1.1em)}
+.k.w{background:linear-gradient(#e9e4da,#fffdf8 18%);border-right:1px solid #2a2a2a;border-radius:0 0 4px 4px}.k.w i{z-index:3}.k.w.up i{bottom:calc(6px + 1.1em)}.k.b.up i{bottom:calc(8px + 1.5em)}
 .k.b{bottom:38%;background:linear-gradient(#333,#0c0c0c);border-radius:0 0 3px 3px;z-index:2;box-shadow:0 2px 0 #000}
 .k i{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font:700 13px/1 Inter,system-ui,sans-serif;font-style:normal;color:#1b1513;white-space:nowrap;pointer-events:none}
 .k.b i{color:#fff;bottom:6px}.k.b i:not(:empty){font-size:11px;background:#0c0c0c;padding:1px 3px;border-radius:3px}.k.c0 i{color:#b2aaa1;font-weight:600}
@@ -105,6 +105,9 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 .lc{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;background:var(--panel);border:0;border-radius:14px;padding:14px 16px}
 .lc .n{font:700 30px/1 Fraunces,Georgia,serif;color:var(--felt)}.lc b{display:block}.lc .s{display:block;color:var(--mute);font-size:14px}
 .pb{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ok)}
+.intro{background:var(--panel);border-radius:18px;padding:16px 18px;margin:16px 0 8px}.intro h2{font:700 24px/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+.intro ol{margin:8px 0;padding-left:1.3em}.intro li{margin:8px 0}.intro .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 2px;vertical-align:0}
+.linkb{border:0;background:none;padding:8px 0;color:var(--felt);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}
 .rep{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.rep button{min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--ok);background:transparent;font-weight:700}
 .rep span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:99px;border:2px dashed var(--line);color:var(--mute);font-weight:600;font-size:14px}
 #rHome a,#v-trucos .legend a{color:var(--felt);font-weight:600}
@@ -118,14 +121,26 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 
 <section class="view on" id="v-ruta">
  <div class="wrap" id="rHome">
+  <div class="intro" id="rIntro" hidden>
+   <h2>Cómo funciona</h2>
+   <ol>
+    <li><b>Ten tu piano o teclado delante.</b> Vale cualquiera. La app suena y te enseña qué teclas tocar; tú lo tocas en tu instrumento. Si no tienes, puedes tocar las teclas de la pantalla.</li>
+    <li><b>Escucha primero, toca después.</b> En cada paso pulsa «Escuchar». Con «Tú: derecha» la app deja de tocar esa mano y la tocas tú, siguiendo las teclas con contorno.</li>
+    <li><b>Colores:</b> <span class="dot" style="background:var(--lh)"></span>azul, mano izquierda; <span class="dot" style="background:var(--rh)"></span>amarillo, mano derecha. Las notas se llaman Do, Re, Mi, Fa, Sol, La y Si.</li>
+    <li><b>A tu ritmo.</b> Cuando te salga, pulsa «¡Lo tengo!» y sigue. Tu progreso se guarda en este navegador.</li>
+   </ol>
+   <p class="legend">¿No oyes nada? Sube el volumen y, en el iPhone, quita el modo silencio.</p>
+   <button class="btn" id="rIntroOk">Entendido, vamos</button>
+  </div>
   <div class="hero" id="rHero"></div>
   <h2 class="sh">Tu ruta</h2>
   <p class="legend">Cada nivel mezcla cuatro tipos de paso: <b>toca</b> algo que suena bien, <b>entiende</b> por qué, supera un <b>reto</b> y termina con <b>tu pieza</b>.</p>
   <div class="lv" id="rList"></div>
   <h2 class="sh">Tu repertorio</h2>
-  <p class="legend">Lo que ya sabes tocar. Cada nivel añade una pieza; vuelve a ellas a menudo para no olvidarlas.</p>
+  <p class="legend">Las piezas que ya sabes tocar, una por nivel. Vuelve a ellas a menudo para no olvidarlas.</p>
   <div class="rep" id="rRep"></div>
-  <p class="legend">¿Quieres más? En <a href="#trucos">Trucos</a> tienes las lecciones en vídeo en las que se basa parte de la ruta, más patrones y adornos sueltos, y en el <a href="#jam">Jam</a> puedes tocar sobre cualquier progresión.</p>
+  <p class="legend">¿Quieres más? En <a href="#trucos">Trucos</a> tienes patrones y adornos sueltos para repasar o curiosear, y en el <a href="#jam">Jam</a> puedes escuchar estilos que cambian solos o crear una base para tocar encima.</p>
+  <p><button class="linkb" id="rHelp">¿Cómo funciona la app?</button></p>
  </div>
  <div id="rSlot"></div>
 </section>
@@ -156,11 +171,11 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 <section class="view" id="v-trucos">
  <div class="wrap" id="tList">
   <h2 class="tt" style="margin-top:20px">Trucos rápidos</h2>
-  <p>Tu biblioteca: las dos piezas de los vídeos, patrones que suenan bien desde el primer día y adornos para que tus acordes suenen a pianista. Todo aparece también en la <a href="#ruta">Ruta</a> en su momento; aquí lo tienes suelto para repasar o curiosear. Cada tarjeta indica desde qué nivel tiene sentido.</p>
-  <h3 class="tgh">Lecciones en vídeo</h3>
-  <p class="legend">Los vídeos en los que se basa parte de la app, con su versión para practicar aquí paso a paso. Las explicaciones de la app son propias, no copias de los vídeos.</p>
-  <div class="tl" id="tVids"></div>
+  <p>Patrones que suenan bien desde el primer día, adornos para que tus acordes suenen a pianista y dos piezas guiadas paso a paso. Todo aparece también en la <a href="#ruta">Ruta</a> en su momento; aquí lo tienes suelto para repasar o curiosear, y cada tarjeta indica desde qué nivel tiene sentido.</p>
   <div id="tCards"></div>
+  <h3 class="tgh">Para saber más: lecciones en vídeo</h3>
+  <p class="legend">Tres trucos de esta app se inspiran en estas lecciones de Birds Piano Academy, en inglés. Puedes verlas en YouTube o practicar aquí su versión paso a paso, con explicaciones propias.</p>
+  <div class="tl" id="tVids"></div>
  </div>
  <div id="tDet" class="tdet" hidden>
   <div class="wrap"><button class="back" id="tBack">← Todos los trucos</button><h2 class="tt" id="tTitle"></h2><p id="tHook"></p><p class="legend" id="tSrc"></p>
@@ -175,6 +190,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
   <div class="wrap">
    <div id="tPrac"><div class="f" id="tVW" hidden><span>Variante</span><div class="seg" id="tV"></div><p class="legend" id="tVd" style="margin:2px 0 0"></p></div>
    <div class="tp"><button class="play" id="tPlayB"></button><button class="tog" id="tPlayL">Tú: izquierda</button><button class="tog" id="tPlayR">Tú: derecha</button><button class="tog" id="tPlayN">Tú: las dos</button></div>
+   <p class="legend">«Escuchar»: la app toca las dos manos. «Tú: derecha»: la app solo toca la izquierda y tú tocas la derecha siguiendo las teclas con contorno (y al revés con «Tú: izquierda»).</p>
    <div class="f"><span>Velocidad</span><div class="seg" id="tSp"><button data-v="0.6">Lenta</button><button data-v="0.8">Media</button><button data-v="1">Normal</button></div></div>
    <h3>Paso a paso</h3>
    <p class="legend" id="tLeg">Cada compás tiene 4 tiempos; «2y» es la mitad entre el 2 y el 3, y las notas sin número van entre medias, más rápidas. «Re♯ → Mi» es una nota de adorno que resbala a la siguiente. Las teclas marcadas son todas las notas del compás.</p>
@@ -182,7 +198,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
    <div class="seqb" id="tSeq"></div>
    <div id="tHow"><h3>Cómo se toca</h3><ol id="tSteps"></ol></div>
    <h3 id="tMapH">Mapa de acordes</h3><p class="legend" id="tMapL"></p><div class="mapw"><table class="mapt" id="tMap"></table></div>
-   <div class="tp"><button class="btn" id="tJam">Llevar al Jam</button></div></div>
+   <div class="tp"><button class="btn" id="tJam">Abrir en el Jam</button></div></div>
    <div id="tWhyW"><h3>Por qué suena bien</h3><p id="tWhy"></p></div>
    <div id="tVarW"><h3>Variaciones</h3><ul id="tVars"></ul></div>
   </div>
@@ -192,7 +208,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 <style>
 .xi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 18px;margin:14px 0 4px}
 .xi small{display:block;color:var(--mute);font-size:13px;font-weight:600}.xi b{font-size:18px}
-#v-acordes h3,#v-practica h2,.vt{font-size:24px;margin:22px 0 10px}
+#v-acordes h3,#v-practica h2,.vt{font-size:24px;margin:22px 0 10px}.legend.vi{margin:-4px 0 12px}
 .g12{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .g12 button{min-height:52px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:700;line-height:1.1;padding:4px 2px}
 .g12 button.bk{background:#1b1b1b;color:#fff;border-color:#1b1b1b}.g12 button small{display:block;font-size:13px;font-weight:600;opacity:.8}
@@ -201,6 +217,8 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 </style>
 
 <section class="view" id="v-acordes"><div class="wrap">
+ <h2 class="vt">Acordes</h2>
+ <p class="legend vi">Elige una nota y un tipo de acorde para ver qué teclas lo forman y oírlo. Más abajo puedes cambiar la inversión o ver los siete acordes de una tonalidad.</p>
  <div class="cap"><b id="xName">Do</b><span id="xSub">mayor · estado fundamental</span></div>
  <div class="stage" id="stX"><span class="hl">Mano derecha</span><div class="kb rh"></div><span class="hl">Mano izquierda</span><div class="kb lh"></div></div>
  <div class="xi"><div><small>Notas del acorde</small><b id="xNotes"></b></div><div><small>Saltos en la derecha</small><b id="xForm"></b></div><div><small>Intervalos</small><span id="xIv"></span></div></div>
@@ -234,6 +252,8 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
 </style>
 
 <section class="view" id="v-jam"><div class="wrap">
+ <h2 class="vt">Jam</h2>
+ <p class="legend vi">En la <b>jam automática</b> suena música que va cambiando sola y ves qué hace cada mano; en <b>Crea tu jam</b> eliges acordes, ritmos y patrones y tocas tú encima.</p>
  <div class="seg jtab" id="jTab"><button data-v="auto">Jam automática</button><button data-v="make">Crea tu jam</button></div>
  <div class="jauto">
   <div class="strip presets" id="auSty"></div>
@@ -262,7 +282,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
   <ol class="aus" id="auSecs"></ol>
   <div class="f"><span>Al terminar un estilo</span><div class="seg" id="auCyc"><button data-v="1">Pasar al siguiente</button><button data-v="0">Repetir el mismo</button></div></div>
   <div class="tp"><button class="tog" id="auTake">Llevar esta parte a «Crea tu jam»</button></div>
-  <p class="legend">Música de fondo que va cambiando sola: cada estilo pasa por varias partes con otros patrones, rellenos y colores, y aquí ves en todo momento qué está tocando.</p>
+  <p class="legend">Cada estilo pasa por varias partes con otros patrones, rellenos y colores. Ponlo de fondo o toca encima.</p>
  </div>
  <div class="jmake">
  <p class="legend">Amarillo, derecha · azul, izquierda · con contorno, lo tocas tú · punto rojo, nota del acorde · punto gris, escala.</p>
@@ -314,6 +334,7 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
  <h2 class="vt">Práctica</h2>
  <div class="seg" id="pGame"><button data-v="build">Construye</button><button data-v="what">¿Qué acorde es?</button><button data-v="ear">Oído</button><button data-v="voice">Conducción</button></div>
  <div class="seg" id="pLvl"><button data-v="A">Básico</button><button data-v="B">Inversiones</button><button data-v="C">Avanzado</button></div>
+ <p class="legend" id="pDesc"></p>
  <div class="pc"><p class="pq" id="pQ">Cargando…</p><div class="po" id="pOpts"></div><p class="fb" id="pFb" aria-live="polite"></p></div>
  <div class="stage" id="stP"><span class="hl">Mano derecha · toca aquí</span><div class="kb rh"></div><span class="hl">Mano izquierda</span><div class="kb lh"></div></div>
  <div class="tp"><button class="btn" id="pCheck">Comprobar</button><button class="tog" id="pHear">Escuchar</button><button class="tog" id="pHint">Pista</button><button class="tog" id="pSol">Solución</button><button class="btn alt" id="pNext">Siguiente</button></div>
@@ -339,6 +360,8 @@ body:not([data-v=ruta]) .top,body.lvopen .top{display:none}#pgDays{display:block
  <p id="aProg"></p>
  <div class="tp"><button class="btn danger" id="aReset">Borrar mi progreso</button></div>
  <p class="legend">Se borran los pasos hechos, los retos, las rachas y los días de práctica. Tus ajustes y lo que tengas en el Jam se quedan.</p>
+ <h3>Ayuda</h3>
+ <p><button class="linkb" id="aHelp">Ver otra vez «Cómo funciona»</button></p>
  <h3>Créditos</h3>
  <p class="legend">Piano de cola: muestras del Salamander Grand Piano de Alexander Holm (licencia CC BY 3.0). Parte del contenido se inspira en lecciones de Birds Piano Academy. El código está en <a href="https://github.com/AlbertoFemenias/piano-de-0-a-heroe">GitHub</a>.</p>
 </div></section>
@@ -491,7 +514,7 @@ const RHP={
  sus2c:{n:'Relleno sus2 de la tónica, arriba',f:c=>{const t=above(c.S.T.pc,71),s2=sUp(c,t),f5=t+7;return [ev(0,.9,c.C,.62),ev(1,.9,c.C,.55)].concat([f5,s2,t,f5].map((m,k)=>ev(2+k*.5,2-k*.5,[m],.48)))}},
  turn:{n:'Giro en el tiempo 4',f:c=>{const C=c.C,f5=C[2];return [0,1,2].map(i=>ev(i,.9,C,i?.55:.62)).concat([f5,sUp(c,f5),f5,sDn(c,f5)].map((m,k)=>ev(3+k*.25,.25,[m],.5)))}},
  hop:{n:'Salto de octava',f:c=>{const C=c.C;return [0,1,2].map(i=>ev(i,.9,C,i?.55:.62)).concat([ev(3,.5,[C[0]+12],.6),ev(3.5,.5,[C[2]],.5)])}},
- bump:{n:'Bumps sus2 / sus4',f:c=>{const C=c.C,r=C[0],f5=C[2],x=c.i%2?sDn(c,f5):sUp(c,r);return [ev(0,4,[r,f5],.6),ev(0,.5,[x],.58),ev(.5,3.5,[C[1]],.52)]}},
+ bump:{n:'Apoyaturas sus2 / sus4',f:c=>{const C=c.C,r=C[0],f5=C[2],x=c.i%2?sDn(c,f5):sUp(c,r);return [ev(0,4,[r,f5],.6),ev(0,.5,[x],.58),ev(.5,3.5,[C[1]],.52)]}},
  cascsus:{n:'Cascada de sus2',f:c=>{const t=above(c.S.T.pc,59),s2=sUp(c,t),f5=t+7;return [ev(0,.9,c.C,.62),ev(1,.9,c.C,.55)].concat([f5+12,s2+12,t+12,f5,s2,t].map((m,k)=>ev(2+k/3,2-k/3,[m],.5-k*.02)))}},
  mix4:{n:'Rellenos variados',f:c=>RHP[['sus2f','turn','hop','cascsus'][c.i%4]].f(c)},
  tres0:{n:'Tres notas sin cambio (6 tiempos)',six:1,f:c=>{const a=above(c.S.T.pc,59),b=sUp(c,a),d=sUp(c,b);return [a,b,d].map((m,k)=>ev(2+k,4-k,[m],k?.5:.55))}},
@@ -753,7 +776,7 @@ KB.prototype.paint=function(){
  const lab=m=>m!=null&&s[m]&&s[m].t,wh=this.wh;
  for(const key in this.k){
   const m=+key,k=this.k[key],x=s[m],bl=BLK.includes(m%12),t=x&&x.t?x.t:(m%12===0&&!lab(m-1)&&!lab(m+2)?'Do':'');
-  const j=this.wi[m],up=!bl&&!!lab(m)&&j%2===1&&!!(lab(wh[j-1])||lab(wh[j+1]));
+  const j=this.wi[m],up=bl?(!!lab(m)&&(m%12===3||m%12===8)&&!!(lab(m-2)||lab(m+2))):(!!lab(m)&&j%2===1&&!!(lab(wh[j-1])||lab(wh[j+1])));
   const cls='k '+(bl?'b':'w')+(x?x.c:'')+(m%12===0&&!(x&&x.t)?' c0':'')+(up?' up':'');
   if(k.className!==cls)k.className=cls;const i=k.firstChild;if(i.textContent!==t)i.textContent=t;
  }
@@ -774,7 +797,7 @@ Stage.prototype.on=function(m,h,g,t){const x=this.act.get(m);if(x)x.n++;else thi
 Stage.prototype.off=function(m){const x=this.act.get(m);if(!x)return;if(--x.n<=0)this.act.delete(m);this.sync()};
 Stage.prototype.sync=function(){const a=[];this.act.forEach((x,m)=>a.push({m,c:(x.g?'g':'')+(x.h==='L'?'l':'r'),t:x.t}));this.layer('play',a)};
 Stage.prototype.clear=function(){this.act.clear();this.layer('play',[]);this.pedal('off');this.hook('clear')};
-Stage.prototype.pedal=function(m){const p=this.pd;if(!p)return;p.hidden=m==='off';p.className='pedb'+(m==='on'?' on':m==='hint'?' hint':'');p.querySelector('.ps').textContent=m==='hint'?'písalo y cámbialo al empezar cada acorde':m==='on'?'pisado':'';};
+Stage.prototype.pedal=function(m){const p=this.pd;if(!p)return;p.hidden=m==='off';p.className='pedb'+(m==='on'?' on':m==='hint'?' hint':'');p.querySelector('.ps').textContent=m==='hint'?'si tienes pedal, písalo y cámbialo al empezar cada acorde':m==='on'?'pisado':'';};
 Stage.prototype.pedLift=function(){const p=this.pd;if(!p||!p.classList.contains('on'))return;p.classList.add('up');p.querySelector('.ps').textContent='cambio';clearTimeout(this.pt);this.pt=setTimeout(()=>{p.classList.remove('up');p.querySelector('.ps').textContent='pisado'},180)};
 Stage.prototype.hook=function(n,a,b){if(this.h[n])this.h[n](a,b)};
 Stage.prototype.show=function(rh,lh,lab,cr,cl){this.layer('tone',rh.map(m=>({m,c:cr||'r',t:lab(m)})).concat(lh.map(m=>({m,c:cl||'l',t:lab(m)}))))};
@@ -896,7 +919,7 @@ const JPRE=[
  {id:'amb',n:'Ambiente',d:'Acordes abiertos que flotan',c:{prog:'epica',key:2,color:'amb',lh:'amb',rh:'drone',bpm:64}},
  {id:'lofi',n:'Lo-fi',d:'Séptimas rodadas, muy relajado',c:{prog:'royal',key:5,color:'tri',lh:'red',rh:'roll',bpm:72}},
  {id:'canon',n:'Canon',d:'Ocho acordes que bajan, en arpegio',c:{prog:'canon',key:2,color:'tri',lh:'balada',rh:'arpeg',bpm:66}},
- {id:'onda',n:'La onda',d:'Octavas en cascada, del vídeo',c:{prog:'custom',custom:'I iii IV vi V',key:0,color:'tri',lh:'ripL',rh:'ripR',bpm:66}},
+ {id:'onda',n:'La onda',d:'Una onda de octavas entre las dos manos',c:{prog:'custom',custom:'I iii IV vi V',key:0,color:'tri',lh:'ripL',rh:'ripR',bpm:66}},
  {id:'rock',n:'Rock',d:'Octavas y corcheas con energía',c:{prog:'rock',key:7,color:'tri',lh:'oct8',rh:'corch',bpm:126}},
  {id:'boogie',n:'Boogie-woogie',d:'Blues de 12 compases',c:{prog:'blues',key:0,color:'tri',lh:'boogie',rh:'b24',bpm:116}},
  {id:'rumba',n:'Rumba flamenca',d:'Cadencia andaluza con rasgueo',c:{prog:'andaluza',key:9,color:'tri',lh:'oct',rh:'rumba',bpm:100}},
@@ -930,7 +953,7 @@ const AUTO=[
   sx('C','balada','arpeg',1,'Las dos manos arpegian, como en las versiones de boda.'),
   sx('D','alberti','cima',1,'Bajo Alberti clásico y la melodía en la nota de arriba.'),
   sx('E','amb','arpeg',1,'Arpegios abiertos y una cascada al final de cada grupo de cuatro.',{fl:['casc']})]},
- {id:'onda',n:'La onda',d:'Octavas en cascada, del vídeo',base:{prog:'custom',custom:'I iii IV vi V',key:0,color:'tri',bpm:66,bars:2,bassLo:36,bassHi:47},end:'I',secs:[
+ {id:'onda',n:'La onda',d:'Una onda de octavas entre las dos manos',base:{prog:'custom',custom:'I iii IV vi V',key:0,color:'tri',bpm:66,bars:2,bassLo:36,bassHi:47},end:'I',secs:[
   sx('Forma','ripLb','ripRb',1,'Primero la forma sin onda: fundamental en octava abajo y la tercera en octava arriba.'),
   sx('Manos pequeñas','ripL2','ripR2',1,'La onda con la versión sin octavas: fundamental y quinta, fundamental y tercera.'),
   sx('La onda','ripL','ripR',2,'Cuatro ondas por compás de abajo arriba, siempre con la misma forma.'),
@@ -964,7 +987,7 @@ function auStart(id){AU.gap=false;if(id){S.ja.id=id;save()}const st=auPrep();$('
  auPlan(st);play(AU.cfg,stJ,{loops:1,onstop:nat=>{auBtns();AU.gap=!!nat;if(nat)setTimeout(()=>{if(E.on||S.tab!=='jam'||S.jt!=='auto')return;if(S.ja.cyc!==false){const k=AUTO.indexOf(auSty());S.ja.id=AUTO[(k+1)%AUTO.length].id;save()}auStart()},1500)}});auBtns()}
 function auPlan(st){const T=AU.S.T;$('#auName').textContent=st.n;$('#auMeta').textContent=nm(T)+(AU.S.min?' menor':' mayor')+' · '+st.base.bpm+' pulsos por minuto · '+st.d;
  $('#auSecs').innerHTML=st.secs.map((x,i)=>`<li data-s="${i}"><b>${esc(x.lab)}</b> <small>· izquierda: ${esc(LHP[x.lh].n)} · derecha: ${esc(x.rh==='none'?'descansa':RHP[x.rh].n)}${x.fl?' · relleno: '+esc(x.fl.map(f=>FILLN[f]).join(', ')):''} · ${x.n} ${x.n>1?'vueltas':'vuelta'}</small></li>`).join('')+'<li data-s="'+st.secs.length+'"><b>Final</b> <small>· acorde largo</small></li>'}
-function auSet(id,v){const e=$('#'+id);if(e.textContent!==v){e.textContent=v;if(!RMO.matches){e.classList.remove('chg');void e.offsetWidth;e.classList.add('chg')}}}
+function auSet(id,v){const e=$('#'+id);if(e.textContent!==v){e.textContent=v;if(!RMO.matches&&E.on){e.classList.remove('chg');void e.offsetWidth;e.classList.add('chg')}}}
 function auShow(S2,i){
  const st=auSty(),x=S2.ch[i],sc=st.secs[x.si]||null,cfg=AU.cfg,lh=x.pl||cfg.lh,rh=x.pr||cfg.rh,F=x.fl||[],fin=x.sec==='Final';
  auSet('auSec',fin?'Final':(x.sec+' · parte '+(x.si+1)+' de '+st.secs.length));
@@ -1060,7 +1083,7 @@ function jIdle(){if(E.on&&E.st===stJ)return;if(S.jt!=='make'){auIdle();return}if
 /* trucos */
 const TRK=[
  {id:'curso1',grp:'cur',t:'Tu primera pieza ambiental',tag:'Paso a paso',
-  hook:'De dos notas en la izquierda a una pieza ambiental completa de unos dos minutos, con las técnicas del primer vídeo. Nueve pasos.',
+  hook:'De dos notas en la izquierda a una pieza ambiental completa de unos dos minutos, en nueve pasos.',
   src:{t:'Learn This Relaxing Ambient Piano Pattern in 8 Minutes',a:'Birds Piano Academy',u:'https://www.youtube.com/watch?v=PC7SJbtTyOA'},
   cfg:{custom:'i5 bVI5 iv5 V5',key:2,min:1,meter:6,lh:'r5',rh:'tres',voic:'root',bpm:88},
   why:'La izquierda solo toca fundamental y quinta, un sonido abierto sobre el que encaja cualquier nota de Re menor. Por eso puedes construir la pieza capa a capa sin miedo a equivocarte.',
@@ -1075,7 +1098,7 @@ const TRK=[
    {t:'Inventa tu melodía',lh:'r5',rh:'imp5',play:'L',sp:.8,txt:'La app toca la izquierda y tú improvisas con cinco notas, una por dedo y sin mover la mano: <b>Re, Mi, Fa, Sol y La</b>, más el Do♯ sobre La. Escucha antes el ejemplo de la app, que cambia cada vez. Juega sobre todo con el ritmo.',goal:'Tres vueltas improvisando sin parar, aunque repitas notas.'},
    {t:'Tu pieza completa',play:'L',sp:1,end:'i',arr:[{lab:'Intro',rh:'none',n:1},{lab:'A',rh:'tres',n:2},{lab:'B',rh:'q5',n:1},{lab:'C',rh:'ter',n:1},{lab:'D',rh:'imp5',n:1},{lab:'A',rh:'tres',n:1}],txt:'Todo junto en una pieza de unos dos minutos: <b>Intro</b> solo con la izquierda → <b>A</b> tres notas (dos vueltas) → <b>B</b> quintas que laten → <b>C</b> terceras → <b>D</b> tu improvisación → <b>A</b> otra vez → acorde final de Rem. Escúchala entera y luego tócala con la app en la izquierda.',goal:'La pieza entera con «Tú: derecha». Cuando te salga, con «Tú: las dos». Ya tienes una pieza para tocar a quien quieras.'}]},
  {id:'curso2',grp:'cur',t:'Do–Lam–Fa–Sol con adornos',tag:'Paso a paso',
-  hook:'Cuatro acordes básicos convertidos, paso a paso, en un acompañamiento lleno de rellenos, con las técnicas del segundo vídeo. Diez pasos.',
+  hook:'Cuatro acordes básicos convertidos, paso a paso, en un acompañamiento lleno de rellenos, en diez pasos.',
   src:{t:'How to Add Fills, Runs and Embellishments to Chords',a:'Birds Piano Academy',u:'https://www.youtube.com/watch?v=Gcht0ISD2mw'},
   cfg:{custom:'I vi IV V',key:0,voic:'root',lh:'red',rh:'bloque',bpm:76},
   why:'Cada relleno usa notas del propio acorde o de la tonalidad de Do, así que nunca chocan: solo añaden movimiento entre un acorde y otro. Aprendiéndolos de uno en uno sobre la misma base, al final los mezclas sin pensar.',
@@ -1087,22 +1110,22 @@ const TRK=[
    {t:'Relleno sus2 (rápido)',rh:'sus2r',play:'L',sp:.6,txt:'El mismo relleno al doble de velocidad y con dos notas más: <b>Sol, Re, Do, Sol, Re, Do</b>. Usa el pedal para que suene unido.',goal:'Dos vueltas en Lenta y luego en Media.'},
    {t:'Giro en el tiempo 4',rh:'turn',play:'L',sp:.6,txt:'Acorde en los tiempos 1, 2 y 3. En el 4, desde la 5ª del acorde: sube un paso, vuelve, baja un paso y cae en el acorde siguiente. En Do: <b>Sol, La, Sol, Fa</b> → Lam.',goal:'Dos vueltas sin perder el tiempo.'},
    {t:'Salto de octava',rh:'hop',play:'L',sp:.8,txt:'Acorde en 1, 2 y 3. En el 4, salta a la fundamental una octava más arriba y baja a la 5ª: en Do, <b>Do agudo y Sol</b>. Da un impulso rítmico al cambio.',goal:'Dos vueltas sin retrasarte en el salto.'},
-   {t:'Bumps sus2 / sus4',rh:'bump',play:'L',sp:.8,txt:'Empieza el acorde suspendido y resbala a la 3ª sin repetir las otras notas. En Do y Fa, desde la 2ª: <b>Re→Mi</b> y Sol→La. En Lam y Sol, desde la 4ª: <b>Re→Do</b> y Do→Si.',goal:'Dos vueltas. Después, úsalo solo de vez en cuando.'},
+   {t:'Apoyaturas sus2 / sus4',rh:'bump',play:'L',sp:.8,txt:'Una apoyatura es una nota de fuera del acorde que se apoya en el tiempo y resbala a la de dentro. Aquí empiezas el acorde suspendido y resbalas a la 3ª sin repetir las otras notas. En Do y Fa, desde la 2ª: <b>Re→Mi</b> y Sol→La. En Lam y Sol, desde la 4ª: <b>Re→Do</b> y Do→Si.',goal:'Dos vueltas. Después, úsalo solo de vez en cuando.'},
    {t:'Cascada de sus2',rh:'cascsus',play:'L',sp:.6,txt:'Desde el tiempo 3, Dosus2 bajando dos octavas: <b>Sol, Re, Do, Sol, Re, Do</b>. Dedos 3, 2 y 1, y pasa el 3 por encima para seguir bajando. Vale para los cuatro acordes.',goal:'Primero la cascada sola, muy lenta; luego dos vueltas con la app.'},
-   {t:'Tu pieza completa',play:'L',sp:1,end:'I',arr:[{lab:'Base',rh:'bloque',n:1},{lab:'Sus2',rh:'sus2f',n:1},{lab:'Giro',rh:'turn',n:1},{lab:'Salto',rh:'hop',n:1},{lab:'Bumps',rh:'bump',n:1},{lab:'Cascada',rh:'cascsus',n:1},{lab:'Mezcla',rh:'mix4',n:1}],txt:'Una vuelta de cada técnica, en este orden: <b>base → sus2 → giro → salto de octava → bumps → cascada → todo mezclado</b>, y acorde final de Do. Unos noventa segundos de música con solo cuatro acordes.',goal:'Tócala entera con «Tú: derecha» y después con las dos manos.'}]},
- {id:'vid1',t:'Ambiente en Re menor',tag:'Del vídeo',lvl:'Muy fácil · 10 min',
-  hook:'Izquierda en quintas y solo tres notas en la derecha, en compás de 6: el patrón ambiental de la lección que me pasaste, con sus variantes.',
+   {t:'Tu pieza completa',play:'L',sp:1,end:'I',arr:[{lab:'Base',rh:'bloque',n:1},{lab:'Sus2',rh:'sus2f',n:1},{lab:'Giro',rh:'turn',n:1},{lab:'Salto',rh:'hop',n:1},{lab:'Apoyaturas',rh:'bump',n:1},{lab:'Cascada',rh:'cascsus',n:1},{lab:'Mezcla',rh:'mix4',n:1}],txt:'Una vuelta de cada técnica, en este orden: <b>base → sus2 → giro → salto de octava → apoyaturas → cascada → todo mezclado</b>, y acorde final de Do. Unos noventa segundos de música con solo cuatro acordes.',goal:'Tócala entera con «Tú: derecha» y después con las dos manos.'}]},
+ {id:'vid1',t:'Ambiente en Re menor',tag:'Ambiente',lvl:'Muy fácil · 10 min',
+  hook:'Izquierda en quintas y solo tres notas en la derecha, en compás de 6: un patrón ambiental muy agradecido, con cinco variantes.',
   src:{t:'Learn This Relaxing Ambient Piano Pattern in 8 Minutes',a:'Birds Piano Academy',u:'https://www.youtube.com/watch?v=PC7SJbtTyOA'},
   cfg:{custom:'i5 bVI5 iv5 V5',key:2,min:1,meter:6,lh:'r5',rh:'tres',voic:'root',bpm:88},
   vs:[{n:'Tres notas',rh:'tres',d:'Re, Mi y Fa en los tiempos 3, 4 y 5. Sobre La cambia el Fa: Re, Do♯ y Mi.'},
    {n:'Quintas que laten',rh:'q5',d:'La derecha alterna Re y La en corcheas todo el rato; sobre La pasa a Do♯ y La.'},
    {n:'Terceras',rh:'ter',d:'Las tres notas a dos voces: Re+Fa, Mi+Sol, Fa+La. Sobre La: Do♯+Mi, Mi+Sol, Do♯+Mi.'},
    {n:'Improvisa con 5 notas',rh:'imp5',d:'Melodías inventadas solo con Re, Mi, Fa, Sol y La (y Do♯ sobre La). Cambia cada vez.'},
-   {n:'Todo junto',rh:'mix6',d:'Una variante distinta en cada acorde, mezclando como al final del vídeo.'}],
-  steps:['<b>Acordes:</b> Re – Si♭ – Sol – La, en Re menor. La izquierda solo toca fundamental y quinta, sin la 3ª: Re+La, Si♭+Fa, Sol+Re y La+Mi (por eso se escriben Re5, Si♭5…).','<b>Izquierda:</b> separa las dos notas: fundamental en el tiempo 1 y quinta en el 2, y déjalas sonar.','<b>Cuenta 6 tiempos por compás</b>, como en el vídeo: 1 2 3 4 5 6.','<b>Derecha:</b> sigue subiendo desde la izquierda con Re, Mi y Fa, junto al Do central, en los tiempos 3, 4 y 5. Son las tres primeras notas de Re menor y valen para todos los acordes.','<b>Sobre La</b> el Fa choca un poco: termina en Mi, que es nota del acorde, y mete el Do♯, la única tecla negra, porque ese La es mayor.','<b>Pedal:</b> pisado, cambiándolo con cada acorde.'],
+   {n:'Todo junto',rh:'mix6',d:'Una variante distinta en cada acorde, mezclándolas todas.'}],
+  steps:['<b>Acordes:</b> Re – Si♭ – Sol – La, en Re menor. La izquierda solo toca fundamental y quinta, sin la 3ª: Re+La, Si♭+Fa, Sol+Re y La+Mi (por eso se escriben Re5, Si♭5…).','<b>Izquierda:</b> separa las dos notas: fundamental en el tiempo 1 y quinta en el 2, y déjalas sonar.','<b>Cuenta 6 tiempos por compás</b>: 1 2 3 4 5 6.','<b>Derecha:</b> sigue subiendo desde la izquierda con Re, Mi y Fa, junto al Do central, en los tiempos 3, 4 y 5. Son las tres primeras notas de Re menor y valen para todos los acordes.','<b>Sobre La</b> el Fa choca un poco: termina en Mi, que es nota del acorde, y mete el Do♯, la única tecla negra, porque ese La es mayor.','<b>Pedal:</b> pisado, cambiándolo con cada acorde.'],
   why:'Al tocar solo fundamental y quinta, la izquierda deja un sonido abierto y neutro, y cualquier nota de la escala de Re menor encaja encima. El Do♯ del La mayor crea el tirón que te devuelve a Re.',
   vars:['Toca las quintas de la derecha una octava más arriba: suena más etéreo.','Mezcla variantes compás a compás: no hay reglas fijas.','Quédate en la zona Re–La y juega sobre todo con el ritmo.']},
- {id:'vid3',t:'La onda: suena a años de piano',tag:'Del vídeo',lvl:'Fácil → medio · 15 min',
+ {id:'vid3',t:'La onda: suena a años de piano',tag:'Arpegio',lvl:'Fácil → medio · 15 min',
   hook:'Octavas repartidas entre las dos manos y una onda de 16 notas por compás: suena difícil y es una sola forma que se desplaza por las teclas blancas.',
   src:{t:'Play This & People Will Think You\'ve Been Playing for Years',a:'Birds Piano Academy',u:'https://www.youtube.com/watch?v=vqYyMB7LCQ4'},
   cfg:{custom:'I iii IV vi V',key:0,bars:2,lh:'ripL',rh:'ripR',bpm:60,bassLo:36,bassHi:47},
@@ -1113,7 +1136,7 @@ const TRK=[
    {n:'Una octava más arriba',cfg:{custom:'I iii IV V',key:0,bars:2,lh:'ripL',rh:'ripR',bpm:60,bassLo:48,bassHi:59},d:'Todo una octava más arriba, aquí con Do – Mim – Fa – Sol: suena más brillante y luminoso.'},
    {n:'Acordes de paso',cfg:{custom:'I iii IV vi V',key:0,bars:2,lh:'ripL',rh:'ripR',bpm:60,bassLo:36,bassHi:47,fills:['pass'],every:true},d:'En el último tiempo antes de cambiar, la misma forma sobre la tecla blanca de al lado del acorde siguiente: Do → Re → Mim, Fa → Sol → Lam.'},
    {n:'Improvisa cada 2 tiempos',cfg:{custom:'I ii iii IV V IV iii ii',key:0,bars:.5,lh:'ripL',rh:'ripR',bpm:60,bassLo:36,bassHi:47},d:'Sin progresión fija: la forma se mueve por pasos, un acorde cada dos tiempos. Después muévete tú por las teclas blancas a tu gusto.'}],
-  steps:['<b>Solo teclas blancas</b>, en Do mayor. La forma de las manos no cambia nunca: la desplazas siguiendo a la izquierda.','<b>Izquierda:</b> la fundamental en octava, meñique abajo y pulgar arriba. <b>Derecha:</b> salta una tecla blanca desde el pulgar izquierdo; esa nota es la 3ª del acorde. Tócala con el pulgar y su octava con el meñique.','<b>La onda:</b> de abajo arriba, nota a nota y muy regular, cuatro veces por compás. Empieza en velocidad Lenta.','<b>Progresión del vídeo:</b> Do – Mim – Fa – Lam – Sol, dos compases cada acorde.','<b>Pedal:</b> pisado, cambiándolo con cada acorde.'],
+  steps:['<b>Solo teclas blancas</b>, en Do mayor. La forma de las manos no cambia nunca: la desplazas siguiendo a la izquierda.','<b>Izquierda:</b> la fundamental en octava, meñique abajo y pulgar arriba. <b>Derecha:</b> salta una tecla blanca desde el pulgar izquierdo; esa nota es la 3ª del acorde. Tócala con el pulgar y su octava con el meñique.','<b>La onda:</b> de abajo arriba, nota a nota y muy regular, cuatro veces por compás. Empieza en velocidad Lenta.','<b>Progresión:</b> Do – Mim – Fa – Lam – Sol, dos compases cada acorde.','<b>Pedal:</b> pisado, cambiándolo con cada acorde.'],
   why:'Las cuatro notas son solo la fundamental y la tercera repartidas en tres octavas, así que suenan amplias y sin ninguna disonancia. La repetición regular crea un efecto hipnótico, como de agua.',
   vars:['Prueba otros tempos: lento suena a meditación; rápido, a banda sonora.','Muévete cada dos tiempos en vez de cada dos compases.','Explora otras zonas del piano: cuanto más agudo, más luminoso.']},
  {id:'quieta',t:'La mano quieta',tag:'Ambiente',lvl:'Muy fácil · 5 min',
@@ -1175,9 +1198,9 @@ const TRK=[
   cfg:{custom:'I IV iv I',key:0,lh:'red',rh:'redonda',bpm:60},
   steps:['<b>Derecha:</b> acordes largos y cercanos (mira el mapa). Entre Fa y Fam solo cambia una nota: La baja a La♭.','<b>Izquierda:</b> la fundamental con su octava, larga: Do, Fa, Fa y Do.','<b>Úsalo para terminar</b> cualquier canción en Do: justo antes del último acorde, toca Fa y después Fam.'],
   why:'Fam es un acorde prestado de Do menor. Ese La♭ inesperado da un toque nostálgico justo antes de volver a casa.',
-  vars:['En Sol: Do → Dom → Sol.','Alarga el Fam, con calma, antes de resolver.','Combínalo con la mano quieta del primer truco.']},
- {id:'vid2',grp:'ado',t:'Rellenos sus2, giros y cascadas',tag:'Del vídeo',lvl:'Fácil → reto · 20 min',
-  hook:'Do – Lam – Fa – Sol con los adornos de la lección que me pasaste: rellenos sus2, giro, salto de octava, bumps y una cascada.',
+  vars:['En Sol: Do → Dom → Sol.','Alarga el Fam, con calma, antes de resolver.','Combínalo con «La mano quieta».']},
+ {id:'vid2',grp:'ado',t:'Rellenos sus2, giros y cascadas',tag:'Adornos',lvl:'Fácil → reto · 20 min',
+  hook:'Do – Lam – Fa – Sol con los adornos que hacen sonar a pianista: rellenos sus2, giro, salto de octava, apoyaturas y una cascada.',
   src:{t:'How to Add Fills, Runs and Embellishments to Chords',a:'Birds Piano Academy',u:'https://www.youtube.com/watch?v=Gcht0ISD2mw'},
   cfg:{custom:'I vi IV V',key:0,voic:'root',lh:'red',rh:'sus2f',bpm:76},
   vs:[{n:'Base en negras',rh:'bloque',d:'Los cuatro acordes en estado fundamental, uno en cada tiempo. Domina esto antes de añadir rellenos.'},
@@ -1186,12 +1209,12 @@ const TRK=[
    {n:'Sus2 de Do, arriba',rh:'sus2c',d:'Acordes en el centro y el relleno de Dosus2 una octava más arriba, igual en los cuatro acordes: une toda la progresión como una melodía.'},
    {n:'Giro en el tiempo 4',rh:'turn',d:'Desde la 5ª del acorde: sube, vuelve, baja y cae en el siguiente acorde. En Do: Sol, La, Sol, Fa.'},
    {n:'Salto de octava',rh:'hop',d:'Acorde en los tiempos 1, 2 y 3; en el 4 salta a la fundamental una octava más arriba y baja a la 5ª.'},
-   {n:'Bumps sus2 / sus4',rh:'bump',d:'Empieza el acorde como sus2 (o sus4) y resbala a la 3ª sin repetir las otras notas. Es sutil: úsalo de vez en cuando.'},
+   {n:'Apoyaturas sus2 / sus4',rh:'bump',d:'Empieza el acorde como sus2 (o sus4) y resbala a la 3ª sin repetir las otras notas. Es sutil: úsalo de vez en cuando.'},
    {n:'Cascada de sus2',rh:'cascsus',d:'Desde el tiempo 3, Dosus2 bajando dos octavas: Sol, Re, Do, Sol, Re, Do. Vale para los cuatro acordes. Practícala muy lento.'},
    {n:'Todo junto',rh:'mix4',d:'Un relleno distinto en cada acorde: sus2, giro, salto de octava y cascada.'}],
-  steps:['<b>Acordes:</b> Do – Lam – Fa – Sol, en estado fundamental junto al Do central. Izquierda: la fundamental con su octava, larga.','<b>Elige una variante</b>: cada una es un capítulo de la lección. Escúchala y mírala en el paso a paso.','<b>Sus2</b> es cambiar la 3ª por la 2ª: Do–Re–Sol en vez de Do–Mi–Sol. En cualquier acorde mayor, la 2ª está dos semitonos por encima de la fundamental, y la 4ª del sus4, dos semitonos por debajo de la 5ª.','<b>Pedal:</b> pisado, cambiándolo con cada acorde, para que el relleno suene unido.','<b>Empieza en velocidad lenta</b>, sobre todo con la cascada (dedos en Do: 3 en Sol, 2 en Re, 1 en Do, y pasa el 3 por encima para seguir bajando).'],
+  steps:['<b>Acordes:</b> Do – Lam – Fa – Sol, en estado fundamental junto al Do central. Izquierda: la fundamental con su octava, larga.','<b>Elige una variante</b>: cada una añade un adorno distinto. Escúchala y mírala en el paso a paso.','<b>Sus2</b> es cambiar la 3ª por la 2ª: Do–Re–Sol en vez de Do–Mi–Sol. En cualquier acorde mayor, la 2ª está dos semitonos por encima de la fundamental, y la 4ª del sus4, dos semitonos por debajo de la 5ª.','<b>Pedal:</b> pisado, cambiándolo con cada acorde, para que el relleno suene unido.','<b>Empieza en velocidad lenta</b>, sobre todo con la cascada (dedos en Do: 3 en Sol, 2 en Re, 1 en Do, y pasa el 3 por encima para seguir bajando).'],
   why:'Los rellenos usan notas del propio acorde o de la tonalidad, así que no chocan: solo añaden movimiento entre un acorde y otro. Como todo está en Do, el mismo relleno de Dosus2 sirve para los cuatro acordes y suena como una melodía que vuelve.',
-  vars:['No repitas siempre el mismo relleno: mézclalos.','Los bumps, de vez en cuando; en todos los acordes pierden la gracia.','Toca la base en el Jam con «Solo izquierda» y prueba los rellenos tú encima.']},
+  vars:['No repitas siempre el mismo relleno: mézclalos.','Las apoyaturas, de vez en cuando; en todos los acordes pierden la gracia.','Toca la base en el Jam con «Solo izquierda» y prueba los rellenos tú encima.']},
  {id:'rodar',grp:'ado',t:'Rodar el acorde',tag:'Adornos',lvl:'Muy fácil · 5 min',
   hook:'El adorno más fácil: en vez de tocar el acorde de golpe, déjalo caer de abajo arriba, como un arpa.',
   cfg:{custom:'I V vi IV',key:0,lh:'uno',rh:'roll',bpm:72},
@@ -1263,7 +1286,8 @@ function seqText(evs,h,x,S2,M){
 }
 function stripHi(s,i){if(!s)return;[...s.children].forEach((c,k)=>c.classList.toggle('on',k===i));const c=s.children[i];if(c&&s.offsetParent)s.scrollTo({left:Math.max(0,c.offsetLeft-s.clientWidth/2+c.clientWidth/2),behavior:RMO.matches?'auto':'smooth'})}
 function mapHi(i){const t=$('#tMap');if(!t)return;t.querySelectorAll('tr[data-i]').forEach(r=>{const a=+r.dataset.i,b=r.dataset.to!=null?+r.dataset.to:a;r.classList.toggle('on',i>=a&&i<=b)})}
-function trCap(S2,i){const x=S2.ch[i],n=S2.ch.length,pl=E.on&&E.st===stT;stripHi($('#tProg'),i);mapHi(i);$('#tName').textContent=x.name;$('#tSub').textContent=(x.sec?x.sec+' · ':'')+romD(x.rom)+' · compás '+(i+1)+' de '+n+(pl&&!E.max?' · vuelta '+(E.loops+1):'');$('#tBar').textContent='Compás '+(i+1)+' de '+n;TR.bar=i}
+const showRom=()=>!(TR.ctx==='ruta'&&TR.r&&TR.r.n<3);
+function trCap(S2,i){const x=S2.ch[i],n=S2.ch.length,pl=E.on&&E.st===stT;stripHi($('#tProg'),i);mapHi(i);$('#tName').textContent=x.name;$('#tSub').textContent=(x.sec?x.sec+' · ':'')+(showRom()?romD(x.rom)+' · ':'')+'compás '+(i+1)+' de '+n+(pl&&!E.max?' · vuelta '+(E.loops+1):'');$('#tBar').textContent='Compás '+(i+1)+' de '+n;TR.bar=i}
 function trStep(i,ghost){
  if(!TR.r)return;const S2=TR.S,n=S2.ch.length;i=md(i,n);TR.bar=i;
  const cfg=trCfg(),x=S2.ch[i],evs=gen(S2,i,cfg),LM={};evs.forEach(e=>e.L&&Object.assign(LM,e.L));const lb=m=>LM[m]||labFor(m,x,S2),uq=h=>[...new Set(evs.filter(e=>e.h===h).flatMap(e=>e.n))].sort((a,b)=>a-b);
@@ -1271,7 +1295,7 @@ function trStep(i,ghost){
  stT.layer('tone',uq('R').map(m=>({m,c:ghost?'gr':'r',t:lb(m)})).concat(uq('L').map(m=>({m,c:ghost?'gl':'l',t:lb(m)}))));
  trCap(S2,i);
  stT.pedal(usesPed(cfg)?'hint':'off');
- $('#tSeq').innerHTML=[['R','Derecha'],['L','Izquierda']].map(([h,l])=>`<p><b>${l}:</b> ${esc(seqText(evs,h,x,S2,cfg.meter))}</p>`).join('')+(usesPed(cfg)?'<p><b>Pedal:</b> písalo en el 1 y, al llegar el siguiente acorde, levántalo y vuelve a pisarlo.</p>':'<p><b>Pedal:</b> sin pedal, para que el ritmo suene seco.</p>')+(/impro|imp5|mix6/.test(cfg.rh)?'<p class="legend">La derecha es un ejemplo improvisado: cambia cada vez.</p>':'');
+ $('#tSeq').innerHTML=[['R','Derecha'],['L','Izquierda']].map(([h,l])=>`<p><b>${l}:</b> ${esc(seqText(evs,h,x,S2,cfg.meter))}</p>`).join('')+(usesPed(cfg)?'<p><b>Pedal</b> (si tienes): písalo en el 1 y, al llegar el siguiente acorde, levántalo y vuelve a pisarlo.</p>':'<p><b>Pedal:</b> sin pedal, para que el ritmo suene seco.</p>')+(/impro|imp5|mix6/.test(cfg.rh)?'<p class="legend">La derecha es un ejemplo improvisado: cambia cada vez.</p>':'');
 }
 function trBtns(){
  const on=E.on&&E.st===stT,cv=TR.r&&TR.r.lessons?trVar():null;{const g=$('#tCGo');if(g&&!(cv&&(cv.check||cv.jam)))g.textContent=on?'Parar':'Practicar este paso'}
@@ -1292,7 +1316,7 @@ function trRender(){
   $('#tBack').textContent=TR.ctx==='ruta'?'← Tu ruta':'← Todos los trucos';
   $('#tTitle').textContent=(r.n?'Nivel '+r.n+' · ':'')+r.t;
   $('#tHook').innerHTML=esc(r.hook)+(r.pay?' <b>Al final tocarás '+esc(r.pay)+'.</b>':'');
-  $('#tSrc').innerHTML=src?`Basado en la lección <a href="${esc(src.u)}">«${esc(src.t)}»</a> de ${esc(src.a)}.`:'';$('#tSrc').hidden=!src;
+  $('#tSrc').innerHTML=src?`Inspirado en la lección en vídeo <a href="${esc(src.u)}">«${esc(src.t)}»</a> de ${esc(src.a)} (en inglés).`:'';$('#tSrc').hidden=!src;
   $('#tCW').hidden=!L;$('#tCardW').hidden=!L;$('#tHow').hidden=!!L||!(r.steps&&r.steps.length);$('#tVarW').hidden=!!L||!(r.vars&&r.vars.length);
   if(L){const ci=L.indexOf(v),last=ci===L.length-1,all=lvDone(r),dn=isDone(r,ci),k=kindOf(v),ck=v.check,PN={L:'Tú: derecha',R:'Tú: izquierda',none:'Tú: las dos',both:'Escuchar'};
    $('#tCS').innerHTML=L.map((x,i)=>{const d=isDone(r,i);return `<button data-i="${i}" class="${i===ci?'on':''}${d?' ok':''}" aria-label="Paso ${i+1}: ${esc(x.t)}">${d?'✓':i+1}</button>`}).join('');
@@ -1312,7 +1336,8 @@ function trRender(){
   $('#tWhy').textContent=r.why||'';$('#tWhyW').hidden=!r.why;$('#tVars').innerHTML=(r.vars||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   const nm2=(evs,h,x)=>{const LM={};evs.forEach(e=>e.L&&Object.assign(LM,e.L));return nmList([...new Set(evs.filter(e=>e.h===h).flatMap(e=>e.n))].sort((a,b)=>a-b),m=>LM[m]||labFor(m,x,TR.S),' – ')||'—'};
   const DL='<span class="dot" style="background:var(--lh)"></span>',DR='<span class="dot" style="background:var(--rh)"></span>';
-  $('#tProg').innerHTML=hasP?TR.S.ch.map((x,i)=>`<button class="chip${cfg.arr&&x.sec&&(!i||TR.S.ch[i-1].sec!==x.sec)?' sec':''}" data-i="${i}"${cfg.arr&&x.sec?` title="${esc(x.sec)}"`:''}><b>${esc(x.name)}</b><small>${esc(romD(x.rom))}</small></button>`).join(''):'';
+  const one=TR.S.ch.length<2,sr=showRom();$('#tMapH').hidden=$('#tMapL').hidden=$('#tMap').parentNode.hidden=one;
+  $('#tProg').innerHTML=hasP&&!one?TR.S.ch.map((x,i)=>`<button class="chip${cfg.arr&&x.sec&&(!i||TR.S.ch[i-1].sec!==x.sec)?' sec':''}" data-i="${i}"${cfg.arr&&x.sec?` title="${esc(x.sec)}"`:''}><b>${esc(x.name)}</b>${sr?`<small>${esc(romD(x.rom))}</small>`:''}</button>`).join(''):'';
   if(cfg.arr){
    const secs=[];TR.S.ch.forEach((x,i)=>{const l=secs[secs.length-1];if(l&&l.lab===x.sec)l.to=i;else secs.push({lab:x.sec,from:i,to:i,pr:x.pr,pl:x.pl})});
    $('#tMapH').textContent='Estructura de la pieza';$('#tMapL').textContent='Las partes de la pieza en orden y qué hace cada mano. Toca una fila para ir a su primer compás.';
@@ -1321,7 +1346,7 @@ function trRender(){
   }else{
    $('#tMapH').textContent='Mapa de acordes';$('#tMapL').textContent='Las teclas que toca cada mano en cada compás, de grave a agudo. Toca una fila para verla y oírla en el teclado.';
    const imp=cfg.rh==='impro'?'teclas negras, improvisando':/imp5|mix6/.test(cfg.rh)?'Re, Mi, Fa, Sol y La, improvisando':'';
-   $('#tMap').innerHTML=`<thead><tr><th>Compás</th><th>Acorde</th><th>${DL}Izquierda</th><th>${DR}Derecha</th></tr></thead><tbody>`+TR.S.ch.map((x,i)=>{const evs=gen(TR.S,i,cfg);return `<tr data-i="${i}"><td>${i+1}</td><td><b>${esc(x.name)}</b><small>${esc(romD(x.rom))}</small></td><td>${esc(nm2(evs,'L',x))}</td><td>${esc(imp||nm2(evs,'R',x))}</td></tr>`}).join('')+'</tbody>';
+   $('#tMap').innerHTML=`<thead><tr><th>Compás</th><th>Acorde</th><th>${DL}Izquierda</th><th>${DR}Derecha</th></tr></thead><tbody>`+TR.S.ch.map((x,i)=>{const evs=gen(TR.S,i,cfg);return `<tr data-i="${i}"><td>${i+1}</td><td><b>${esc(x.name)}</b>${sr?`<small>${esc(romD(x.rom))}</small>`:''}</td><td>${esc(nm2(evs,'L',x))}</td><td>${esc(imp||nm2(evs,'R',x))}</td></tr>`}).join('')+'</tbody>';
   }
   if(hasP)trStep(TR.bar<TR.S.ch.length?TR.bar:0);else{stT.act.clear();stT.sync();stT.layer('tone',[]);rcap(v.t,'Pulsa los botones del paso para verlos y oírlos aquí.')}
  }
@@ -1367,7 +1392,7 @@ const RUTA=[
    txt:'La app toca un acorde y tú decides si es mayor o menor. Fíate de la sensación: el mayor suena luminoso; el menor, más triste.',
    goal:'5 aciertos seguidos en el juego Oído, nivel Básico.'},
   {kind:'reto',t:'Construye acordes',check:{g:'build',lvl:'A',n:5},
-   txt:'Ahora con los dedos: la app te pide un acorde y tú lo marcas en el teclado de la derecha. Para el mayor cuenta 4 semitonos y luego 3; para el menor, 3 y luego 4.',
+   txt:'Ahora con los dedos: la app te pide un acorde y tú lo marcas pulsando sus teclas en el teclado de la pantalla. Para el mayor cuenta 4 semitonos y luego 3; para el menor, 3 y luego 4.',
    goal:'5 aciertos seguidos en el juego Construye, nivel Básico.'},
   {kind:'pieza',t:'Improvisa con las dos manos',cfg:Object.assign({},tcf('negras'),{rh:'none'}),play:'none',sp:.8,
    txt:'Tu primera pieza. Con la izquierda, <b>Fa♯ y Do♯ a la vez</b> (meñique y pulgar), una vez por compás. Con la derecha, teclas negras a tu gusto. Dos ideas: repite una frase corta de tres notas cambiándole el final, y termina tus frases en Fa♯, que suena a «casa».',
@@ -1540,10 +1565,10 @@ const RUTA=[
 const TLV={vid3:5,negras:1,quieta:2,vid1:2,curso1:2,balada:5,abierto:5,cine:5,rio:7,lofi:8,rock:6,rumba:10,final:10,vid2:9,curso2:6,rodar:8,trem:9,bord:9,carr:9,gracia:9,cascada:9,cromatico:9,sus43:9,mezcla:9};
 const VIDS=[
  {u:'https://www.youtube.com/watch?v=PC7SJbtTyOA',t:'Learn This Relaxing Ambient Piano Pattern in 8 Minutes',d:'Un patrón ambiental en Re menor: izquierda en quintas, tres notas en la derecha, quintas que laten, terceras e improvisación con cinco notas.',app:'curso1',where:'En la Ruta: niveles 2 y 7.'},
- {u:'https://www.youtube.com/watch?v=Gcht0ISD2mw',t:'How to Add Fills, Runs and Embellishments to Chords',d:'Rellenos sobre Do–Lam–Fa–Sol: sus2, giros, salto de octava, bumps sus2 y sus4, y una cascada.',app:'curso2',where:'En la Ruta: niveles 6 y 9.'},
+ {u:'https://www.youtube.com/watch?v=Gcht0ISD2mw',t:'How to Add Fills, Runs and Embellishments to Chords',d:'Rellenos sobre Do–Lam–Fa–Sol: sus2, giros, salto de octava, apoyaturas y una cascada.',app:'curso2',where:'En la Ruta: niveles 6 y 9.'},
  {u:'https://www.youtube.com/watch?v=vqYyMB7LCQ4',t:'Play This & People Will Think You\'ve Been Playing for Years',d:'Una onda de octavas y terceras repartida entre las dos manos sobre acordes de teclas blancas, con versión para manos pequeñas, acordes de paso e improvisación.',app:'vid3',where:'En Trucos, desde el nivel 5.'}
 ];
-function vidCards(){$('#tVids').innerHTML=VIDS.map(v=>`<div class="vc"><span class="tg">Birds Piano Academy</span><b>${esc(v.t)}</b><p>${esc(v.d)}</p><small>${esc(v.where)}</small><div class="tp"><button class="btn" data-tr="${v.app}">Practicar en la app</button><a class="btn alt" href="${esc(v.u)}" target="_blank" rel="noopener">Ver en YouTube</a></div></div>`).join('')}
+function vidCards(){$('#tVids').innerHTML=VIDS.map(v=>`<div class="vc"><span class="tg">Vídeo en inglés</span><b>${esc((C_(v.app)||{t:v.t}).t)}</b><p>${esc(v.d)}</p><small>Lección original: «${esc(v.t)}», de Birds Piano Academy. ${esc(v.where)}</small><div class="tp"><button class="btn" data-tr="${v.app}">Practicar aquí</button><a class="btn alt" href="${esc(v.u)}" target="_blank" rel="noopener">Ver en YouTube</a></div></div>`).join('')}
 let PL_=null;
 function plistHTML(){if(PL_)return PL_;return PL_='<div class="plist">'+PROGS.filter(p=>p.id!=='custom').map(p=>{const S2=build(dflt(p.id));
  return `<div class="pr"><div class="prh"><b>${esc(p.n)}</b><span class="rn">${esc(p.r.split(' ').map(romD).join(' – '))}</span></div><div class="prc">${esc(S2.ch.map(x=>x.name).join(' – '))} <small>en ${esc(nm(S2.T))}${p.min?' menor':' mayor'}</small></div><p>${esc(p.d)}${p.ej?' <small>Suena en '+esc(p.ej)+'.</small>':''}</p><div class="exs"><button class="ex" data-ex="d:${p.id}">Escuchar</button><button class="ex" data-ex="j:${p.id}">Al Jam</button></div></div>`}).join('')+'</div>'}
@@ -1600,7 +1625,9 @@ function rutaHome(){
  else $('#rHero').innerHTML='<small>Ruta completada</small><b>Ya eres héroe</b><p>Repasa tu repertorio, inventa en el Jam y curiosea los trucos.</p>';
  $('#rList').innerHTML=RUTA.map(r=>{const n=r.lessons.length,d=nDone(r),cur=nx&&nx.r===r;
   return `<button class="lc" data-lv="${r.id}"><span class="n">${r.n}</span><span><b>${esc(r.t)}</b><span class="s">Tocarás ${esc(r.pay)}.</span><i class="pb"><i style="width:${Math.round(d/n*100)}%"></i></i></span><span class="tag${d===n?' ok':cur?' go':''}">${d===n?'Hecho':cur?'Ahora':d+'/'+n}</span></button>`}).join('');
- $('#rRep').innerHTML=RUTA.map(r=>{const i=r.lessons.length-1;return isDone(r,i)?`<button data-go="${r.id}|${i}">${esc(r.rep)}</button>`:`<span>Nivel ${r.n} · ${esc(r.rep)}</span>`}).join('');
+ const dr=RUTA.filter(r=>isDone(r,r.lessons.length-1)),nr=RUTA.find(r=>!isDone(r,r.lessons.length-1));
+ $('#rRep').innerHTML=dr.map(r=>`<button data-go="${r.id}|${r.lessons.length-1}">${esc(r.rep)}</button>`).join('')+(nr?`<span>${dr.length?'Próxima':'Tu primera pieza'}: nivel ${nr.n} · ${esc(nr.rep)}</span>`:'');
+ $('#rIntro').hidden=!!S.intro;
 }
 function lvOpen(id,i){
  const r=RUTA.find(x=>x.id===id);if(!r)return;stopAll();S.rt.id=id;S.rt.last=id;S.tr.cs=S.tr.cs||{};
@@ -1639,6 +1666,7 @@ function selShow(){stP.layer('sel',[...P.sel].map(m=>({m,c:'sel',t:defName(m)}))
 function newQ(silent){
  const g=S.P.g,lvl=S.P.lvl;
  segSet('pGame',g);segSet('pLvl',lvl);$('#pLvl').hidden=g==='voice';
+ $('#pDesc').textContent={build:'La app te pide un acorde y tú lo formas pulsando sus teclas.',what:'La app marca unas teclas y tú eliges qué acorde es.',ear:'La app toca un acorde sin enseñarlo y tú adivinas de qué tipo es.',voice:'Pasa de un acorde al siguiente moviendo la mano lo mínimo, como un pianista: toca el acorde nuevo cerca del que está en azul.'}[g]+(g==='voice'?'':' '+{A:'Básico: acordes mayores y menores.',B:'Inversiones: también en otras posiciones.',C:'Avanzado: más tipos, como séptimas.'}[lvl]);
  P.sel.clear();P.tried=false;P.ans=false;P.opts=[];
  ['sel','fb','tone'].forEach(n=>stP.layer(n,[]));fb('');$('#pOpts').innerHTML='';
  if(g==='build'){
@@ -1728,6 +1756,9 @@ function start(hot){
  document.body.dataset.kb=S.kbm==='split'?'split':'one';
  if(!kbMode.on){kbMode.on=1;document.addEventListener('click',e=>{if(e.target.closest('.kbsw'))kbMode(S.kbm==='split'?'one':'split')})}
  ajInit();
+ $('#rIntroOk').onclick=()=>{S.intro=1;save();$('#rIntro').hidden=true;const g=$('#rHero [data-go]');if(g)g.click();else window.scrollTo(0,0)};
+ $('#rHelp').onclick=()=>{S.intro=0;save();$('#rIntro').hidden=false;window.scrollTo(0,0)};
+ $('#aHelp').onclick=()=>{S.intro=0;save();go('ruta')};
  stX=new Stage($('#stX'));
  stJ=new Stage($('#stJ'),{chord:(S2,i)=>jShow(S2,i),beat:b=>jBeat(b),count:n=>{$('#jNow').textContent=String(n);$('#jRom').textContent='Preparados…';jBeat(n-1)},clear:()=>{jBeat(-1);if(!E.on||E.st!==stJ)setTimeout(jIdle,0)}});
  stP=new Stage($('#stP'));
