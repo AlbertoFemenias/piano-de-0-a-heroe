@@ -1,0 +1,343 @@
+[
+ {
+  "id": "balada",
+  "name": "Balada pop",
+  "desc": "I–V–vi–IV que va creciendo",
+  "music": {
+   "prog": "pop4",
+   "key": 0,
+   "color": "pop",
+   "bpm": 72,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "Intro", "lh": "red", "rh": "redonda", "n": 1, "t": "Acordes largos en las dos manos para presentar la progresión.", "co": "tri"},
+    {
+     "lab": "A",
+     "lh": "balada",
+     "rh": "redonda",
+     "n": 2,
+     "t": "La izquierda arpegia fundamental, quinta y octava; la derecha sostiene el acorde con color pop."
+    },
+    {
+     "lab": "B",
+     "lh": "balada",
+     "rh": "arpeg",
+     "n": 2,
+     "t": "La derecha también arpegia. Al final de cada vuelta, una cascada baja hacia el siguiente acorde.",
+     "fl": ["casc"]
+    },
+    {
+     "lab": "C",
+     "lh": "amb",
+     "rh": "cima",
+     "n": 2,
+     "t": "La izquierda se abre (1–5–9) y la derecha canta la nota de arriba de cada acorde. El último compás de cada vuelta hace sus4 → 3.",
+     "fl": ["sus"]
+    },
+    {
+     "lab": "D",
+     "lh": "oct",
+     "rh": "sinc",
+     "n": 2,
+     "t": "Sube la energía: octavas pulsadas, síncopa pop y un bajo cromático que lleva al siguiente acorde.",
+     "fl": ["crom"]
+    },
+    {"lab": "Coda", "lh": "red", "rh": "redonda", "n": 1, "t": "Vuelve la calma con acordes largos antes del final."}
+   ],
+   "end": "I",
+   "drums": "balada"
+  }
+ },
+ {
+  "id": "amb",
+  "name": "Ambiente",
+  "desc": "Acordes abiertos que flotan",
+  "music": {
+   "prog": "epica",
+   "key": 2,
+   "color": "amb",
+   "bpm": 64,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "Intro", "lh": "uno", "rh": "drone", "n": 1, "t": "Una sola nota grave y la derecha quieta sobre la tónica: un colchón de sonido."},
+    {
+     "lab": "A",
+     "lh": "amb",
+     "rh": "drone",
+     "n": 2,
+     "t": "Arpegio abierto 1–5–9 en la izquierda; la derecha no se mueve y cada acorde la colorea distinto."
+    },
+    {"lab": "B", "lh": "amb", "rh": "arpeg", "n": 2, "t": "La derecha empieza a arpegiar acordes con novena añadida."},
+    {"lab": "C", "lh": "quinta", "rh": "cascsus", "n": 2, "t": "Quintas largas abajo y cascadas de sus2 arriba, como gotas."},
+    {"lab": "Coda", "lh": "red", "rh": "redonda", "n": 1, "t": "Acordes largos para cerrar."}
+   ],
+   "end": "I"
+  }
+ },
+ {
+  "id": "lofi",
+  "name": "Lo-fi",
+  "desc": "Séptimas rodadas, muy relajado",
+  "music": {
+   "prog": "royal",
+   "key": 5,
+   "color": "tri",
+   "bpm": 72,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "A", "lh": "red", "rh": "roll", "n": 2, "t": "Notas largas abajo y acordes de séptima rodados, como un guitarrista perezoso."},
+    {
+     "lab": "B",
+     "lh": "balada",
+     "rh": "roll",
+     "n": 2,
+     "t": "La izquierda arpegia y aparecen notas de adorno que resbalan al acorde.",
+     "fl": ["grace"]
+    },
+    {"lab": "C", "lh": "red", "rh": "cima", "n": 2, "t": "Melodía en la nota de arriba y un vecino góspel al final de cada vuelta.", "fl": ["gosp"]},
+    {"lab": "D", "lh": "balada", "rh": "sinc", "n": 2, "t": "Algo más de ritmo con la síncopa pop, sin perder la calma."}
+   ],
+   "end": "Imaj7",
+   "drums": "lofi",
+   "swing": 0.18
+  }
+ },
+ {
+  "id": "canon",
+  "name": "Canon",
+  "desc": "Ocho acordes que bajan, en arpegio",
+  "music": {
+   "prog": "canon",
+   "key": 2,
+   "color": "tri",
+   "bpm": 66,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "A", "lh": "red", "rh": "redonda", "n": 1, "t": "Los ocho acordes del Canon, largos: escucha cómo baja el bajo."},
+    {"lab": "B", "lh": "balada", "rh": "redonda", "n": 1, "t": "Arpegio en la izquierda y acordes sostenidos."},
+    {"lab": "C", "lh": "balada", "rh": "arpeg", "n": 1, "t": "Las dos manos arpegian, como en las versiones de boda."},
+    {"lab": "D", "lh": "alberti", "rh": "cima", "n": 1, "t": "Bajo Alberti clásico y la melodía en la nota de arriba."},
+    {"lab": "E", "lh": "amb", "rh": "arpeg", "n": 1, "t": "Arpegios abiertos y una cascada al final de cada grupo de cuatro.", "fl": ["casc"]}
+   ],
+   "end": "I"
+  }
+ },
+ {
+  "id": "onda",
+  "name": "La onda",
+  "desc": "Una onda de octavas entre las dos manos",
+  "music": {
+   "prog": "custom",
+   "custom": "I iii IV vi V",
+   "key": 0,
+   "color": "tri",
+   "bpm": 66,
+   "bars": 2,
+   "bassLo": 36,
+   "bassHi": 47,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {
+     "lab": "Forma",
+     "lh": "ripLb",
+     "rh": "ripRb",
+     "n": 1,
+     "t": "Primero la forma sin onda: fundamental en octava abajo y la tercera en octava arriba."
+    },
+    {
+     "lab": "Manos pequeñas",
+     "lh": "ripL2",
+     "rh": "ripR2",
+     "n": 1,
+     "t": "La onda con la versión sin octavas: fundamental y quinta, fundamental y tercera."
+    },
+    {"lab": "La onda", "lh": "ripL", "rh": "ripR", "n": 2, "t": "Cuatro ondas por compás de abajo arriba, siempre con la misma forma."},
+    {
+     "lab": "De paso",
+     "lh": "ripL",
+     "rh": "ripR",
+     "n": 1,
+     "t": "En el último tiempo de cada acorde, la forma sobre la tecla de al lado del siguiente.",
+     "fl": ["pass"],
+     "ev": true
+    }
+   ],
+   "end": "I"
+  }
+ },
+ {
+  "id": "rock",
+  "name": "Rock",
+  "desc": "Octavas y corcheas con energía",
+  "music": {
+   "prog": "rock",
+   "key": 7,
+   "color": "tri",
+   "bpm": 124,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "Intro", "lh": "oct", "rh": "bloque", "n": 1, "t": "Octavas y acordes en negras para marcar el pulso."},
+    {"lab": "A", "lh": "oct8", "rh": "corch", "n": 2, "t": "Octavas en corcheas y acordes en corcheas: el motor del rock."},
+    {"lab": "B", "lh": "rock56", "rh": "corch", "n": 2, "t": "El bajo 5–6 del rock and roll y un cromático para cambiar de acorde.", "fl": ["crom"]},
+    {"lab": "C", "lh": "tresillo", "rh": "sinc", "n": 2, "t": "Tresillo 3+3+2 abajo y síncopa arriba: más bailable."}
+   ],
+   "end": "I",
+   "drums": "rock"
+  }
+ },
+ {
+  "id": "boogie",
+  "name": "Boogie-woogie",
+  "desc": "Blues de 12 compases",
+  "music": {
+   "prog": "blues",
+   "key": 0,
+   "color": "tri",
+   "bpm": 112,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "Motor", "lh": "boogie", "rh": "none", "n": 1, "t": "Solo la izquierda: el patrón de boogie que no para."},
+    {"lab": "A", "lh": "boogie", "rh": "b24", "n": 1, "t": "La derecha golpea en el 2 y el 4, como una batería."},
+    {"lab": "B", "lh": "boogie", "rh": "cont", "n": 1, "t": "Acordes a contratiempo, entre los golpes de la izquierda."},
+    {"lab": "C", "lh": "walk", "rh": "sinc", "n": 1, "t": "Bajo caminante y síncopa: el blues se vuelve más jazzero."}
+   ],
+   "end": "I7",
+   "swing": 0.33,
+   "drums": "shuffle"
+  }
+ },
+ {
+  "id": "rumba",
+  "name": "Rumba flamenca",
+  "desc": "Cadencia andaluza con rasgueo",
+  "music": {
+   "prog": "andaluza",
+   "key": 9,
+   "color": "tri",
+   "bpm": 100,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "A", "lh": "oct", "rh": "rumba", "n": 2, "t": "Octavas y el rasgueo de rumba en la derecha: fuerte en el 1, el «2y» y el 4."},
+    {"lab": "B", "lh": "tresillo", "rh": "rumba", "n": 2, "t": "El bajo pasa a tresillo y empuja más."},
+    {"lab": "C", "lh": "oct", "rh": "sinc", "n": 2, "t": "Síncopa y notas de adorno que resbalan al acorde.", "fl": ["grace"]}
+   ],
+   "end": "i",
+   "drums": "rumba"
+  }
+ },
+ {
+  "id": "bossa",
+  "name": "Bossa nova",
+  "desc": "Séptimas suaves con el balanceo de Brasil",
+  "music": {
+   "custom": "Imaj7 vi7 ii7 V7",
+   "key": 5,
+   "color": "tri",
+   "bpm": 112,
+   "voic": "smooth",
+   "lh": "bossaL",
+   "rh": "bossaR",
+   "drums": "bossa",
+   "end": "Imaj7",
+   "arr": [
+    {"lab": "A", "lh": "red", "rh": "redonda", "n": 1, "t": "Cuatro acordes de séptima, largos, para oír el color."},
+    {
+     "lab": "B",
+     "lh": "bossaL",
+     "rh": "redonda",
+     "n": 2,
+     "t": "Entra el bajo de bossa: fundamental y quinta, con un empujón justo antes de cada tiempo fuerte."
+    },
+    {"lab": "C", "lh": "bossaL", "rh": "bossaR", "n": 3, "t": "La derecha juega a contratiempo sobre el bajo. Ninguna de las dos manos corre."},
+    {
+     "lab": "D",
+     "lh": "bossaL",
+     "rh": "cima",
+     "n": 2,
+     "t": "Una melodía en la nota de arriba y una nota de adorno al final de cada vuelta.",
+     "fl": ["grace"]
+    }
+   ]
+  }
+ },
+ {
+  "id": "vals",
+  "name": "Vals",
+  "desc": "Compás de tres, elegante y nostálgico",
+  "music": {
+   "custom": "I vi ii V I iii IV V",
+   "key": 7,
+   "color": "tri",
+   "bpm": 112,
+   "meter": 3,
+   "voic": "smooth",
+   "lh": "valsL",
+   "rh": "valsR",
+   "drums": "vals",
+   "end": "I",
+   "arr": [
+    {"lab": "A", "lh": "valsL", "rh": "none", "n": 1, "t": "Solo la izquierda: bajo en el 1 y acorde en el 2 y el 3. Un, dos, tres."},
+    {"lab": "B", "lh": "valsL", "rh": "valsR", "n": 2, "t": "La derecha canta la nota de arriba del acorde y deja un eco debajo."},
+    {"lab": "C", "lh": "valsL", "rh": "valsR", "n": 2, "t": "Lo mismo con séptimas: el vals se vuelve de película.", "co": "sept"}
+   ]
+  }
+ },
+ {
+  "id": "gospel",
+  "name": "Góspel",
+  "desc": "Acordes que se mueven en bloque, con alma",
+  "music": {
+   "custom": "I I7/3 IV iv I/5 V7 I V7",
+   "key": 5,
+   "color": "tri",
+   "bpm": 76,
+   "voic": "smooth",
+   "lh": "oct",
+   "rh": "gospelR",
+   "drums": "balada",
+   "swing": 0.25,
+   "end": "I",
+   "arr": [
+    {"lab": "A", "lh": "red", "rh": "redonda", "n": 1, "t": "La progresión, larga: el bajo sube paso a paso hasta el cuarto grado."},
+    {"lab": "B", "lh": "oct", "rh": "gospelR", "n": 2, "t": "El acorde entero sube un paso y vuelve: es el gesto más típico del góspel."},
+    {
+     "lab": "C",
+     "lh": "oct",
+     "rh": "gospelR",
+     "n": 2,
+     "t": "Se suma un vecino góspel al final de cada vuelta y un bajo cromático.",
+     "fl": ["gosp", "crom"]
+    }
+   ]
+  }
+ },
+ {
+  "id": "jazz",
+  "name": "Jazz suave",
+  "desc": "ii–V–I con bajo caminante",
+  "music": {
+   "prog": "jazz",
+   "key": 5,
+   "color": "tri",
+   "bpm": 96,
+   "lh": "red",
+   "rh": "redonda",
+   "arr": [
+    {"lab": "A", "lh": "red", "rh": "redonda", "n": 2, "t": "Los tres acordes de la cadencia de jazz, largos, para oír cómo resuelven."},
+    {"lab": "B", "lh": "walk", "rh": "sinc", "n": 2, "t": "Bajo caminante en negras y acordes sincopados."},
+    {"lab": "C", "lh": "walk", "rh": "cont", "n": 2, "t": "Acordes a contratiempo y un vecino góspel al final.", "fl": ["gosp"]}
+   ],
+   "end": "Imaj7",
+   "swing": 0.33,
+   "drums": "jazz"
+  }
+ }
+]

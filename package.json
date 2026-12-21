@@ -1,0 +1,30 @@
+{
+  "name": "piano-de-0-a-heroe",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build && node scripts/sw.mjs",
+    "preview": "vite preview --port 4173",
+    "e2e": "node e2e/run.mjs"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.10.3",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

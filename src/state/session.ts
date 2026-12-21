@@ -1,0 +1,61 @@
+/** La sesión de hoy: qué tocar, en qué orden y por qué. Función pura del estado. */
+import { ALL_STEPS, LEVELS, pieceOf, type GameId, type GameLevel, type StepRef } from '../content';
+import type { AppState } from './store';
+
+export interface SessionItem {
+  id: string; role: 'warmup' | 'new' | 'train' | 'free'; title: string; reason: string; minutes: number; route: string;
+}
+
+export const nextStep = (s: AppState): StepRef | null => {
+  // Si alguien ha empezado un nivel más adelante, se sigue desde ahí antes de rellenar huecos.
+  const last = s.last ? ALL_STEPS.findIndex(x => x.step.id === s.last) : -1;
+  return ALL_STEPS.slice(last + 1).find(x => !s.done[x.step.id]) || ALL_STEPS.find(x => !s.done[x.step.id]) || null;
+};
+export const levelDone = (s: AppState, n: number) => LEVELS[n - 1].steps.every(x => s.done[x.id]);
+/** Nivel alcanzado: el del siguiente paso, o el último si ya está todo. */
+export const currentLevel = (s: AppState) => nextStep(s)?.level.n ?? LEVELS.length;
+export const repertoire = (s: AppState) => LEVELS.filter(l => s.done[pieceOf(l).id]);
+
+/** El juego que toca según el nivel, rotando de un día a otro. */
+export function gameFor(level: number, day: string): { game: GameId; level: GameLevel } {
+  const menu: { game: GameId; level: GameLevel }[] = [{ game: 'ritmo', level: level >= 9 ? 'B' : 'A' }];
+  if (level >= 3) menu.push({ game: 'oido', level: level >= 14 ? 'C' : 'A' }, { game: 'construye', level: level >= 14 ? 'C' : level >= 8 ? 'B' : 'A' });
+  if (level >= 7) menu.push({ game: 'nombra', level: level >= 8 ? 'B' : 'A' });
+  if (level >= 8) menu.push({ game: 'conduccion', level: 'A' });
+  if (level >= 7) menu.push({ game: 'progresiones', level: level >= 16 ? 'B' : 'A' });
+  const n = Number(day.replace(/-/g, '')) % 9973;
+  return menu[n % menu.length];
+}
+
+export const GAME_TITLES: Record<GameId, string> = {
+  construye: 'Construye', nombra: '¿Qué acorde es?', oido: 'Oído', progresiones: 'Progresiones', conduccion: 'Conducción', ritmo: 'Ritmo'
+};
+
+export function sessionFor(s: AppState, day: string): SessionItem[] {
+  const out: SessionItem[] = [], level = currentLevel(s), doneToday = s.session.date === day ? s.session.ids : [];
+  const pieces = repertoire(s).filter(l => l.n < level || levelDone(s, l.n));
+  if (pieces.length) {
+    // La pieza que lleva más tiempo sin tocarse. Lo tocado hoy no la cambia por otra a media sesión.
+    const kept = pieces.find(l => doneToday.includes('warm-' + pieceOf(l).id));
+    const l = kept || [...pieces].sort((a, b) => (s.pieces[pieceOf(a).id] || '').localeCompare(s.pieces[pieceOf(b).id] || '') || a.n - b.n)[0];
+    out.push({ id: 'warm-' + pieceOf(l).id, role: 'warmup', title: l.piece, reason: 'Para calentar, una pieza que ya sabes', minutes: 3, route: 'pieza-' + pieceOf(l).id });
+  }
+  const fresh = ALL_STEPS.filter(x => doneToday.includes(x.step.id)).map(x => x);
+  const want = s.goal >= 25 ? 3 : s.goal >= 15 ? 2 : 1, next: StepRef[] = [...fresh];
+  let probe: AppState = s;
+  while (next.length < want) {
+    const n = nextStep(probe);
+    if (!n) break;
+    next.push(n);
+    probe = { ...probe, done: { ...probe.done, [n.step.id]: day }, last: n.step.id };
+  }
+  for (const n of next.slice(0, Math.max(want, fresh.length))) out.push({
+    id: n.step.id, role: 'new', title: n.step.title, reason: `Nivel ${n.level.n}, paso ${n.index + 1} de ${n.level.steps.length}`, minutes: n.step.kind === 'learn' || n.step.kind === 'listen' ? 3 : 5, route: 'paso-' + n.step.id
+  });
+  if (level >= 2 && s.goal >= 10) {
+    const g = gameFor(level, day);
+    out.push({ id: 'train-' + g.game, role: 'train', title: GAME_TITLES[g.game], reason: 'Una ronda corta con lo que más te cuesta', minutes: 2, route: `juego-${g.game}-${g.level}` });
+  }
+  if (level >= 4 && s.goal >= 15) out.push({ id: 'free', role: 'free', title: 'Toca por gusto', reason: 'Improvisa encima de la jam: aquí no hay notas malas', minutes: 5, route: 'jam' });
+  return out;
+}

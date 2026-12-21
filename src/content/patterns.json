@@ -1,0 +1,585 @@
+[
+ {
+  "id": "vid1",
+  "title": "Ambiente en Re menor",
+  "tag": "Ambiente",
+  "difficulty": "Muy fácil",
+  "minutes": 10,
+  "level": 4,
+  "hook": "Izquierda en quintas y solo tres notas en la derecha, en compás de 6: un patrón ambiental muy agradecido, con cinco variantes.",
+  "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "tres", "voic": "root", "bpm": 88},
+  "steps": [
+   "**Acordes:** Re – Si♭ – Sol – La, en Re menor. La izquierda solo toca fundamental y quinta, sin la 3.ª: Re+La, Si♭+Fa, Sol+Re y La+Mi (por eso se escriben Re5, Si♭5…).",
+   "**Izquierda:** separa las dos notas: fundamental en el tiempo 1 y quinta en el 2, y déjalas sonar.",
+   "**Cuenta 6 tiempos por compás**: 1 2 3 4 5 6.",
+   "**Derecha:** sigue subiendo desde la izquierda con Re, Mi y Fa, junto al Do central, en los tiempos 3, 4 y 5. Son las tres primeras notas de Re menor y valen para todos los acordes.",
+   "**Sobre La** el Fa choca un poco: termina en Mi, que es nota del acorde, y mete el Do♯, la única tecla negra, porque ese La es mayor.",
+   "**Pedal:** pisado, cambiándolo con cada acorde."
+  ],
+  "why": "Al tocar solo fundamental y quinta, la izquierda deja un sonido abierto y neutro, y cualquier nota de la escala de Re menor encaja encima. El Do♯ del La mayor crea el tirón que te devuelve a Re.",
+  "ideas": [
+   "Toca las quintas de la derecha una octava más arriba: suena más etéreo.",
+   "Mezcla variantes compás a compás: no hay reglas fijas.",
+   "Quédate en la zona Re–La y juega sobre todo con el ritmo."
+  ],
+  "source": {
+   "title": "Learn This Relaxing Ambient Piano Pattern in 8 Minutes",
+   "author": "Birds Piano Academy",
+   "url": "https://www.youtube.com/watch?v=PC7SJbtTyOA"
+  },
+  "variants": [
+   {
+    "name": "Tres notas",
+    "note": "Re, Mi y Fa en los tiempos 3, 4 y 5. Sobre La cambia el Fa: Re, Do♯ y Mi.",
+    "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "tres", "voic": "root", "bpm": 88}
+   },
+   {
+    "name": "Quintas que laten",
+    "note": "La derecha alterna Re y La en corcheas todo el rato; sobre La pasa a Do♯ y La.",
+    "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "q5", "voic": "root", "bpm": 88}
+   },
+   {
+    "name": "Terceras",
+    "note": "Las tres notas a dos voces: Re+Fa, Mi+Sol, Fa+La. Sobre La: Do♯+Mi, Mi+Sol, Do♯+Mi.",
+    "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "ter", "voic": "root", "bpm": 88}
+   },
+   {
+    "name": "Improvisa con 5 notas",
+    "note": "Melodías inventadas solo con Re, Mi, Fa, Sol y La (y Do♯ sobre La). Cambia cada vez.",
+    "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "imp5", "voic": "root", "bpm": 88}
+   },
+   {
+    "name": "Todo junto",
+    "note": "Una variante distinta en cada acorde, mezclándolas todas.",
+    "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "mix6", "voic": "root", "bpm": 88}
+   }
+  ]
+ },
+ {
+  "id": "vid3",
+  "title": "La onda: suena a años de piano",
+  "tag": "Arpegio",
+  "difficulty": "Fácil a medio",
+  "minutes": 15,
+  "level": 8,
+  "hook": "Octavas repartidas entre las dos manos y una onda de 16 notas por compás: suena difícil y es una sola forma que se desplaza por las teclas blancas.",
+  "music": {"custom": "I iii IV vi V", "key": 0, "bars": 2, "lh": "ripL", "rh": "ripR", "bpm": 60, "bassLo": 36, "bassHi": 47},
+  "steps": [
+   "**Solo teclas blancas**, en Do mayor. La forma de las manos no cambia nunca: la desplazas siguiendo a la izquierda.",
+   "**Izquierda:** la fundamental en octava, meñique abajo y pulgar arriba. **Derecha:** salta una tecla blanca desde el pulgar izquierdo; esa nota es la 3.ª del acorde. Tócala con el pulgar y su octava con el meñique.",
+   "**La onda:** de abajo arriba, nota a nota y muy regular, cuatro veces por compás. Empieza en velocidad Lenta.",
+   "**Progresión:** Do – Mim – Fa – Lam – Sol, dos compases cada acorde.",
+   "**Pedal:** pisado, cambiándolo con cada acorde."
+  ],
+  "why": "Las cuatro notas son solo la fundamental y la tercera repartidas en tres octavas, así que suenan amplias y sin ninguna disonancia. La repetición regular crea un efecto hipnótico, como de agua.",
+  "ideas": [
+   "Prueba otros tempos: lento suena a meditación; rápido, a banda sonora.",
+   "Muévete cada dos tiempos en vez de cada dos compases.",
+   "Explora otras zonas del piano: cuanto más agudo, más luminoso."
+  ],
+  "source": {
+   "title": "Play This & People Will Think You've Been Playing for Years",
+   "author": "Birds Piano Academy",
+   "url": "https://www.youtube.com/watch?v=vqYyMB7LCQ4"
+  },
+  "variants": [
+   {
+    "name": "La forma de las manos",
+    "note": "Primero sin onda: la izquierda toca la fundamental en octava y la derecha la 3.ª del acorde en octava, con los dos pulgares a una 3.ª de distancia. En Do: Do y Do abajo, Mi y Mi arriba.",
+    "music": {"custom": "I iii IV vi V", "key": 0, "bars": 2, "lh": "ripLb", "rh": "ripRb", "bpm": 60, "bassLo": 36, "bassHi": 47}
+   },
+   {
+    "name": "La onda",
+    "note": "De abajo arriba y muy regular: meñique izquierdo, pulgar izquierdo, pulgar derecho y meñique derecho. Cuatro ondas por compás; cuenta «1, 2, 3, 4» cada vez que cae el meñique izquierdo.",
+    "music": {"custom": "I iii IV vi V", "key": 0, "bars": 2, "lh": "ripL", "rh": "ripR", "bpm": 60, "bassLo": 36, "bassHi": 47}
+   },
+   {
+    "name": "Manos pequeñas",
+    "note": "Si no llegas a la octava: la izquierda toca fundamental y quinta, y la derecha fundamental y tercera, con la misma onda. En Do: Do, Sol, Do, Mi.",
+    "music": {"custom": "I iii IV vi V", "key": 0, "bars": 2, "lh": "ripL2", "rh": "ripR2", "bpm": 60, "bassLo": 36, "bassHi": 47}
+   },
+   {
+    "name": "Con I–V–vi–IV",
+    "note": "El mismo patrón sobre los cuatro acordes del pop: Do, Sol, Lam y Fa.",
+    "music": {"custom": "I V vi IV", "key": 0, "bars": 2, "lh": "ripL", "rh": "ripR", "bpm": 60, "bassLo": 36, "bassHi": 47}
+   },
+   {
+    "name": "Una octava más arriba",
+    "note": "Todo una octava más arriba, aquí con Do – Mim – Fa – Sol: suena más brillante y luminoso.",
+    "music": {"custom": "I iii IV V", "key": 0, "bars": 2, "lh": "ripL", "rh": "ripR", "bpm": 60, "bassLo": 48, "bassHi": 59}
+   },
+   {
+    "name": "Acordes de paso",
+    "note": "En el último tiempo antes de cambiar, la misma forma sobre la tecla blanca de al lado del acorde siguiente: Do → Re → Mim, Fa → Sol → Lam.",
+    "music": {
+     "custom": "I iii IV vi V",
+     "key": 0,
+     "bars": 2,
+     "lh": "ripL",
+     "rh": "ripR",
+     "bpm": 60,
+     "bassLo": 36,
+     "bassHi": 47,
+     "fills": ["pass"],
+     "every": true
+    }
+   },
+   {
+    "name": "Improvisa cada 2 tiempos",
+    "note": "Sin progresión fija: la forma se mueve por pasos, un acorde cada dos tiempos. Después muévete tú por las teclas blancas a tu gusto.",
+    "music": {"custom": "I ii iii IV V IV iii ii", "key": 0, "bars": 0.5, "lh": "ripL", "rh": "ripR", "bpm": 60, "bassLo": 36, "bassHi": 47}
+   }
+  ]
+ },
+ {
+  "id": "quieta",
+  "title": "La mano quieta",
+  "tag": "Ambiente",
+  "difficulty": "Muy fácil",
+  "minutes": 5,
+  "level": 2,
+  "hook": "La derecha no se mueve en toda la pieza y aun así suena a banda sonora.",
+  "music": {"custom": "vi IV I V", "key": 0, "lh": "quinta", "rh": "drone", "bpm": 64},
+  "steps": [
+   "**Izquierda:** dos notas a la vez, la fundamental y su quinta (meñique y pulgar): La+Mi, Fa+Do, Do+Sol y Sol+Re. Un acorde por compás, cuatro tiempos lentos.",
+   "**Derecha:** pon la mano sobre Sol, Do y Re y no la muevas nunca. Tócalas una a una: Sol, Do, Re, Do.",
+   "**Pedal:** pisado todo el rato; levántalo y vuelve a pisarlo cada vez que cambie la izquierda."
+  ],
+  "why": "Sol, Do y Re son notas de la tonalidad que encajan con los cuatro acordes. Cada acorde de la izquierda las tiñe de otro color: sobre Lam suenan melancólicas, sobre Fa luminosas y sobre Sol en suspenso.",
+  "ideas": [
+   "Cambia el orden de la derecha: Re–Do–Sol–Do.",
+   "Toca la derecha una octava más arriba para que suene a caja de música.",
+   "Cada cuatro compases, deja dos tiempos de silencio en la derecha."
+  ]
+ },
+ {
+  "id": "abierto",
+  "title": "Arpegio abierto 1–5–9",
+  "tag": "Ambiente",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 8,
+  "hook": "El patrón de izquierda del piano ambiental y el lo-fi: abierto, con eco y sin esfuerzo.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "amb", "rh": "cima", "bpm": 72},
+  "steps": [
+   "**Izquierda:** fundamental, quinta, novena (la nota justo encima de la octava) y vuelta a la quinta. En Do: Do–Sol–Re–Sol, dos veces por compás. Dedos 5–2–1–2.",
+   "**Mueve esa misma forma** a cada acorde: Sol–Re–La–Re, La–Mi–Si–Mi y Fa–Do–Sol–Do. La forma de la mano no cambia nunca.",
+   "**Derecha:** una nota larga por compás, la más aguda del acorde, y otra corta al final. Es una melodía que casi no se mueve: mírala en el rollo.",
+   "**Pedal:** pisado, cambiándolo con cada acorde. Si no llegas a la novena, con el pedal puedes mover la mano sin que se corte el sonido."
+  ],
+  "why": "La novena añade una nota de color (como un sus2) que hace que el acorde suene abierto y moderno, ni alegre ni triste del todo. Y como la forma de la mano siempre es la misma, solo tienes que trasladarla.",
+  "ideas": [
+   "Prueba la misma izquierda con vi–IV–I–V, empezando en Lam.",
+   "Cambia la derecha por notas sueltas de la pentatónica de Do: Do, Re, Mi, Sol y La.",
+   "Toca la izquierda en negras en vez de corcheas: todavía más calma."
+  ]
+ },
+ {
+  "id": "cine",
+  "title": "Octavas que laten",
+  "tag": "Cine",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 8,
+  "hook": "Corcheas en octavas abajo y acordes largos arriba: sonido de tráiler de cine.",
+  "music": {"custom": "vi IV I V", "key": 0, "lh": "oct8", "rh": "redonda", "color": "amb", "bpm": 92},
+  "steps": [
+   "**Izquierda:** la octava de la fundamental (meñique y pulgar), repetida en corcheas: ocho golpes por compás, con acento en el 1 y en el «2y». La, Fa, Do y Sol.",
+   "**Derecha:** un acorde largo por compás, en la inversión más cercana y con la 9.ª añadida. Las notas exactas están en el rollo.",
+   "**Dinámica:** empieza muy suave y sube el volumen en cada vuelta. En el cine todo es crescendo."
+  ],
+  "why": "La repetición rápida de la izquierda crea tensión y movimiento; los acordes largos con 9.ª suenan grandes y abiertos encima.",
+  "ideas": [
+   "Primera vuelta solo con la izquierda; añade la derecha en la segunda.",
+   "En la última vuelta, toca la derecha una octava más arriba.",
+   "Para terminar, quédate en Fa y después en Do con un acorde largo."
+  ]
+ },
+ {
+  "id": "balada",
+  "title": "Balada pop de 4 acordes",
+  "tag": "Pop",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 8,
+  "hook": "I–V–vi–IV con la izquierda 1–5–8 y la derecha casi quieta: acompañas cientos de canciones.",
+  "music": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76},
+  "steps": [
+   "**Izquierda:** fundamental, quinta, octava y vuelta a la quinta, en corcheas (dedos 5–2–1–2): Do–Sol–Do–Sol, dos veces por compás.",
+   "**Derecha:** acordes largos usando la inversión más cercana. Mira el rollo: la mano casi no se desplaza.",
+   "**Pedal:** cámbialo con cada acorde."
+  ],
+  "why": "La izquierda lleva el ritmo y el bajo; la derecha, gracias a las inversiones, se queda en la misma zona y los acordes suenan unidos.",
+  "ideas": [
+   "Derecha en negras en bloque para más energía.",
+   "Empieza en Lam (vi–IV–I–V) para la versión épica.",
+   "Canta o tararea encima: es la base de muchísimas canciones."
+  ]
+ },
+ {
+  "id": "rio",
+  "title": "El río: arpegio a dos manos",
+  "tag": "Clásico",
+  "difficulty": "Medio",
+  "minutes": 15,
+  "level": 12,
+  "hook": "Una ola de notas que sube de la izquierda a la derecha: suena difícil y es repetir una forma.",
+  "music": {"custom": "I vi IV V", "key": 0, "lh": "rioL", "rh": "rio", "bpm": 72},
+  "steps": [
+   "**Izquierda:** fundamental, quinta y octava subiendo (dedos 5–2–1). En Do: Do–Sol–Do.",
+   "**Derecha:** sigue subiendo con tercera, quinta y octava, y baja dos notas: Mi–Sol–Do–Sol–Mi (dedos 1–2–5–2–1).",
+   "**Todo seguido** y en corcheas, sin hueco entre las manos: Do–Sol–Do | Mi–Sol–Do–Sol–Mi.",
+   "**Pedal:** pisado todo el compás."
+  ],
+  "why": "Las dos manos tocan el mismo acorde repartido en tres octavas, y el pedal lo junta todo en un solo sonido grande.",
+  "ideas": ["Prueba con vi–IV–I–V.", "Más lento y con más pedal suena a música de piano relajante.", "Empieza en Lam y termina en Do para cerrar."]
+ },
+ {
+  "id": "lofi",
+  "title": "Lo-fi: la forma que baja",
+  "tag": "Lo-fi",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 13,
+  "hook": "Cuatro acordes de séptima con la misma forma de mano, bajando una tecla blanca cada vez.",
+  "music": {"custom": "IVmaj7 iii7 ii7 Imaj7", "key": 0, "lh": "uno", "rh": "roll", "voic": "root", "bpm": 72},
+  "steps": [
+   "**Derecha:** cuatro notas saltando una tecla blanca entre cada una (dedos 1–2–3–5): Fa–La–Do–Mi.",
+   "**Baja la forma entera** una tecla blanca en cada compás: Mi–Sol–Si–Re, Re–Fa–La–Do y Do–Mi–Sol–Si.",
+   "**Izquierda:** solo la nota de abajo de cada forma, larga: Fa, Mi, Re y Do.",
+   "**Ritmo:** arpegia la derecha muy rápido de abajo arriba (acorde rodado) y repítelo un poco antes del tiempo 3, con pereza. Toque suave."
+  ],
+  "why": "Saltar una tecla blanca entre notas construye acordes de séptima. En las teclas blancas, la misma forma se convierte sola en maj7 o m7: Famaj7, Mim7, Rem7 y Domaj7.",
+  "ideas": ["Sube en vez de bajar, con la misma forma.", "Quita la nota de arriba y tendrás tríadas.", "Prueba la forma empezando en La: Lam7."]
+ },
+ {
+  "id": "rock",
+  "title": "Rock and roll: la izquierda 5–6",
+  "tag": "Rock",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 10,
+  "hook": "La izquierda del rock and roll de los 50: solo se mueve el pulgar.",
+  "music": {"prog": "blues", "key": 0, "lh": "rock56", "rh": "b24", "bpm": 120, "swing": 0.33},
+  "steps": [
+   "**Izquierda:** meñique fijo en la fundamental y pulgar alternando quinta y sexta, en corcheas: Do+Sol, Do+Sol, Do+La, Do+La.",
+   "**Mueve la forma** a Fa (Fa+Do y Fa+Re) y a Sol (Sol+Re y Sol+Mi), siguiendo el blues de 12 compases del rollo.",
+   "**Derecha:** acordes cortos en los tiempos 2 y 4, como el golpe de caja de la batería."
+  ],
+  "why": "La sexta que aparece y desaparece da el balanceo del rock and roll sin cambiar de acorde.",
+  "ideas": [
+   "Añade la ♭7: Do+Sol, Do+La, Do+Si♭, Do+La.",
+   "Derecha en corcheas para más energía.",
+   "En la derecha, resbala de Re♯ a Mi sobre Do: la nota de adorno del blues."
+  ]
+ },
+ {
+  "id": "rumba",
+  "title": "Rumba con la andaluza",
+  "tag": "Flamenco",
+  "difficulty": "Medio",
+  "minutes": 15,
+  "level": 16,
+  "hook": "Lam – Sol – Fa – Mi con ritmo de rumba: el sonido más español del piano.",
+  "music": {"prog": "andaluza", "key": 9, "lh": "oct", "rh": "rumba", "bpm": 104},
+  "steps": [
+   "**Izquierda:** octavas que bajan como una escalera: La, Sol, Fa y Mi, en los tiempos 1 y 3.",
+   "**Derecha:** los acordes en inversiones cercanas (mira el rollo) con ritmo de rumba: ocho golpes por compás, fuertes en el 1, en el «2y» y en el 4, y suaves los demás.",
+   "**Ojo con el Mi:** es mayor y lleva Sol♯, la única tecla negra.",
+   "**Cuenta en voz alta:** UNO y dos Y tres y CUA-tro y."
+  ],
+  "why": "Es la cadencia andaluza: cuatro acordes que bajan por grados y acaban en un Mi mayor que pide volver a La.",
+  "ideas": [
+   "Improvisa arriba con La–Si–Do–Re–Mi–Fa–Sol♯ sobre el Mi.",
+   "Prueba más rápido, con la izquierda en corcheas.",
+   "Termina la última vuelta en Lam con un acorde largo."
+  ]
+ },
+ {
+  "id": "negras",
+  "title": "Solo teclas negras",
+  "tag": "Improvisar",
+  "difficulty": "Muy fácil",
+  "minutes": 5,
+  "level": 1,
+  "hook": "Con la izquierda fija en dos notas, cualquier tecla negra de la derecha suena bien.",
+  "music": {"custom": "I", "key": 6, "lh": "quinta", "rh": "impro", "bpm": 80},
+  "steps": [
+   "**Izquierda:** Fa♯ y Do♯ a la vez (meñique y pulgar), largas, una vez por compás. No cambian nunca.",
+   "**Derecha:** toca solo teclas negras, en el orden que quieras. Empieza con notas largas y luego mezcla rápidas y lentas.",
+   "**Pulsa «Escuchar»** y la app improvisa un ejemplo distinto cada vez. Luego elige «Derecha» en «Yo toco» y toca tú encima."
+  ],
+  "why": "Las cinco teclas negras forman la pentatónica de Fa♯ mayor: cinco notas sin ningún semitono entre ellas, así que no hay choques.",
+  "ideas": [
+   "Termina tus frases en Fa♯: suena a casa.",
+   "Repite una idea corta de tres notas y cámbiale el final.",
+   "Para un aire más triste, termina las frases en Re♯."
+  ]
+ },
+ {
+  "id": "final",
+  "title": "El final que emociona",
+  "tag": "Cine",
+  "difficulty": "Muy fácil",
+  "minutes": 5,
+  "level": 16,
+  "hook": "Fa → Fam → Do: un solo dedo baja un semitono y se te pone la piel de gallina.",
+  "music": {"custom": "I IV iv I", "key": 0, "lh": "red", "rh": "redonda", "bpm": 60},
+  "steps": [
+   "**Derecha:** acordes largos y cercanos (mira el rollo). Entre Fa y Fam solo cambia una nota: La baja a La♭.",
+   "**Izquierda:** la fundamental con su octava, larga: Do, Fa, Fa y Do.",
+   "**Úsalo para terminar** cualquier canción en Do: justo antes del último acorde, toca Fa y después Fam."
+  ],
+  "why": "Fam es un acorde prestado de Do menor. Ese La♭ inesperado da un toque nostálgico justo antes de volver a casa.",
+  "ideas": ["En Sol: Do → Dom → Sol.", "Alarga el Fam, con calma, antes de resolver.", "Combínalo con «La mano quieta»."]
+ },
+ {
+  "id": "vid2",
+  "title": "Rellenos sus2, giros y cascadas",
+  "tag": "Adornos",
+  "difficulty": "Fácil a reto",
+  "minutes": 20,
+  "level": 14,
+  "hook": "Do – Lam – Fa – Sol con los adornos que hacen sonar a pianista: rellenos sus2, giro, salto de octava, apoyaturas y una cascada.",
+  "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2f", "bpm": 76},
+  "steps": [
+   "**Acordes:** Do – Lam – Fa – Sol, en estado fundamental junto al Do central. Izquierda: la fundamental con su octava, larga.",
+   "**Elige una variante**: cada una añade un adorno distinto. Escúchala y mírala en el paso a paso.",
+   "**Sus2** es cambiar la 3.ª por la 2.ª: Do–Re–Sol en vez de Do–Mi–Sol. En cualquier acorde mayor, la 2.ª está dos semitonos por encima de la fundamental, y la 4.ª del sus4, dos semitonos por debajo de la 5.ª.",
+   "**Pedal:** pisado, cambiándolo con cada acorde, para que el relleno suene unido.",
+   "**Empieza en velocidad lenta**, sobre todo con la cascada (dedos en Do: 3 en Sol, 2 en Re, 1 en Do, y pasa el 3 por encima para seguir bajando)."
+  ],
+  "why": "Los rellenos usan notas del propio acorde o de la tonalidad, así que no chocan: solo añaden movimiento entre un acorde y otro. Como todo está en Do, el mismo relleno de Dosus2 sirve para los cuatro acordes y suena como una melodía que vuelve.",
+  "ideas": [
+   "No repitas siempre el mismo relleno: mézclalos.",
+   "Las apoyaturas, de vez en cuando; en todos los acordes pierden la gracia.",
+   "Toca la base en el Jam con la derecha en «Yo toco» y prueba los rellenos tú encima."
+  ],
+  "source": {
+   "title": "How to Add Fills, Runs and Embellishments to Chords",
+   "author": "Birds Piano Academy",
+   "url": "https://www.youtube.com/watch?v=Gcht0ISD2mw"
+  },
+  "variants": [
+   {
+    "name": "Base en negras",
+    "note": "Los cuatro acordes en estado fundamental, uno en cada tiempo. Domina esto antes de añadir rellenos.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76}
+   },
+   {
+    "name": "Relleno sus2 fácil",
+    "note": "Tiempos 1 y 2: el acorde. En el 3 y el 4, el sus2 del acorde partido: arriba, medio, abajo y vuelta arriba (en Do: Sol, Re, Do, Sol).",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2f", "bpm": 76}
+   },
+   {
+    "name": "Relleno sus2 rápido",
+    "note": "El mismo relleno al doble de velocidad y con dos notas más: Sol, Re, Do, Sol, Re, Do.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2r", "bpm": 76}
+   },
+   {
+    "name": "Sus2 de Do, arriba",
+    "note": "Acordes en el centro y el relleno de Dosus2 una octava más arriba, igual en los cuatro acordes: une toda la progresión como una melodía.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2c", "bpm": 76}
+   },
+   {
+    "name": "Giro en el tiempo 4",
+    "note": "Desde la 5.ª del acorde: sube, vuelve, baja y cae en el siguiente acorde. En Do: Sol, La, Sol, Fa.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "turn", "bpm": 76}
+   },
+   {
+    "name": "Salto de octava",
+    "note": "Acorde en los tiempos 1, 2 y 3; en el 4 salta a la fundamental una octava más arriba y baja a la 5.ª.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "hop", "bpm": 76}
+   },
+   {
+    "name": "Apoyaturas sus2 / sus4",
+    "note": "Empieza el acorde como sus2 (o sus4) y resbala a la 3.ª sin repetir las otras notas. Es sutil: úsalo de vez en cuando.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bump", "bpm": 76}
+   },
+   {
+    "name": "Cascada de sus2",
+    "note": "Desde el tiempo 3, Dosus2 bajando dos octavas: Sol, Re, Do, Sol, Re, Do. Vale para los cuatro acordes. Practícala muy lento.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "cascsus", "bpm": 76}
+   },
+   {
+    "name": "Todo junto",
+    "note": "Un relleno distinto en cada acorde: sus2, giro, salto de octava y cascada.",
+    "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "mix4", "bpm": 76}
+   }
+  ]
+ },
+ {
+  "id": "rodar",
+  "title": "Rodar el acorde",
+  "tag": "Adornos",
+  "difficulty": "Muy fácil",
+  "minutes": 5,
+  "level": 13,
+  "hook": "El adorno más fácil: en vez de tocar el acorde de golpe, déjalo caer de abajo arriba, como un arpa.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "uno", "rh": "roll", "bpm": 72},
+  "steps": [
+   "**Derecha:** toca las notas del acorde casi a la vez, pero de abajo arriba y muy rápido, sin soltar ninguna. Repítelo un poco antes del tiempo 3.",
+   "**Izquierda:** solo la fundamental, larga.",
+   "**Pedal:** cámbialo con cada acorde."
+  ],
+  "why": "Separar un poco las notas hace que el acorde suene más suave y expresivo; es lo primero que hacen los pianistas en baladas y lo-fi.",
+  "ideas": [
+   "Rueda también la izquierda: fundamental y octava, separadas.",
+   "Rueda de arriba abajo para otro efecto.",
+   "Rueda solo el primer acorde de cada vuelta."
+  ]
+ },
+ {
+  "id": "trem",
+  "title": "Trémolo",
+  "tag": "Adornos",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 14,
+  "hook": "Alterna rápido dos notas del acorde para que el sonido no se apague: dramático y fácil.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "red", "rh": "trem", "bpm": 70},
+  "steps": [
+   "**Derecha:** toca el acorde en el tiempo 1 y mantenlo dos tiempos.",
+   "**En los tiempos 3 y 4** alterna rápido la nota de abajo y la de arriba del acorde (dedos 1 y 5): en Do, Mi–Do–Mi–Do. Las notas exactas de cada compás están en el paso a paso.",
+   "**Muñeca suelta:** el movimiento sale de girar la muñeca, no de apretar los dedos.",
+   "**Izquierda:** la fundamental con su octava, larga."
+  ],
+  "why": "El piano no puede mantener una nota creciendo como un violín. El trémolo mantiene el sonido vivo y crea tensión justo antes de cambiar de acorde.",
+  "ideas": [
+   "Empieza suave y crece hasta el siguiente acorde.",
+   "Trémolo de octavas en la izquierda para un final épico.",
+   "Más lento, en corcheas, si aún no te sale rápido."
+  ]
+ },
+ {
+  "id": "bord",
+  "title": "Bordadura en la nota de arriba",
+  "tag": "Adornos",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 14,
+  "hook": "La nota más aguda del acorde sube un paso, vuelve, baja un paso y vuelve: una melodía instantánea.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "uno", "rh": "bord", "bpm": 72},
+  "steps": [
+   "**Derecha:** mantén las notas de abajo del acorde con el pulgar y el índice.",
+   "**Con los dedos de arriba** toca la nota más aguda (dos tiempos), la tecla blanca de encima, otra vez la aguda, la de debajo y vuelta. En Do: Do – Re – Do – Si – Do.",
+   "**En Do todo son teclas blancas:** las vecinas siempre son la tecla blanca de al lado.",
+   "**Izquierda:** la fundamental, larga."
+  ],
+  "why": "Las notas vecinas, llamadas bordaduras, adornan una nota sin cambiar la armonía: el oído entiende que sales un momento y vuelves a casa.",
+  "ideas": [
+   "Solo la vecina de arriba: Do–Re–Do.",
+   "Hazlo en tresillos para un aire más clásico.",
+   "Adorna la nota de abajo con el pulgar en lugar de la de arriba."
+  ]
+ },
+ {
+  "id": "carr",
+  "title": "Carrerilla hacia el siguiente acorde",
+  "tag": "Adornos",
+  "difficulty": "Medio",
+  "minutes": 15,
+  "level": 14,
+  "hook": "Cuatro notas rápidas de la escala que suben y caen justo en la nota de arriba del siguiente acorde.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "red", "rh": "carr", "bpm": 66},
+  "steps": [
+   "**Derecha:** acorde largo durante tres tiempos.",
+   "**En el tiempo 4**, cuatro notas rápidas de la escala de Do (semicorcheas), subiendo hasta la nota de arriba del siguiente acorde, que suena en el tiempo 1.",
+   "**Truco para encontrarlas:** mira en el rollo dónde tienes que llegar y cuenta cuatro teclas blancas hacia abajo desde ahí. Esa es tu primera nota.",
+   "**Izquierda:** la fundamental con su octava, larga."
+  ],
+  "why": "Una carrerilla une dos acordes y crea expectativa: el oído adivina a dónde vas y disfruta llegando.",
+  "ideas": ["Carrerilla bajando en lugar de subiendo.", "Usa solo notas de la pentatónica (sin Fa ni Si).", "Hazla solo al final de cada vuelta."]
+ },
+ {
+  "id": "gracia",
+  "title": "Nota de adorno en cada acorde",
+  "tag": "Adornos",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 14,
+  "hook": "Resbala desde la tecla de al lado hasta la tercera del acorde: el sabor del blues, el soul y el góspel.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "redonda", "fills": ["grace"], "every": true, "bpm": 76},
+  "steps": [
+   "**Derecha:** justo antes de cada acorde, toca rapidísimo la tecla que está debajo de la 3.ª y resbala a la 3.ª mientras tocas el resto del acorde.",
+   "**En Do:** Re♯ → Mi. En Sol: La♯ → Si. En Lam: Si → Do. En Fa: Sol♯ → La.",
+   "**Suelta la nota de adorno** casi a la vez que la tocas: es un roce, no una nota más.",
+   "**Izquierda:** octavas en los tiempos 1 y 3."
+  ],
+  "why": "Es un roce de medio segundo con la nota vecina: da sabor sin ensuciar el acorde. Entre la 3.ª menor y la mayor está la «blue note» del blues.",
+  "ideas": ["Solo en el primer acorde de cada vuelta.", "Pruébalo sobre el blues en el Jam.", "Resbala también con el pulgar de la izquierda."]
+ },
+ {
+  "id": "cascada",
+  "title": "Cascada al final de la frase",
+  "tag": "Adornos",
+  "difficulty": "Medio",
+  "minutes": 15,
+  "level": 14,
+  "hook": "Al terminar cada vuelta, un arpegio rápido que desemboca en el primer acorde.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "balada", "rh": "redonda", "fills": ["casc"], "bpm": 72},
+  "steps": [
+   "**Toca la progresión normal**: izquierda en 1–5–8 y derecha en acordes largos.",
+   "**En el último tiempo de la vuelta** (el 4 de Fa) sube rápido por las notas del acorde: Fa–La con la izquierda y Do–Fa–La–Do con la derecha, seis notas en un tiempo.",
+   "**Aterriza** en el Do del principio y vuelve a empezar."
+  ],
+  "why": "Marca el final de la frase y da impulso para empezar otra vuelta. Usada solo al final, suena a pianista; en cada compás, sonaría a exceso.",
+  "ideas": [
+   "Cascada bajando en vez de subiendo.",
+   "Más lenta: en corcheas, ocupando dos tiempos.",
+   "En el Jam, actívala en «Rellenos» al final de cada frase."
+  ]
+ },
+ {
+  "id": "cromatico",
+  "title": "Bajo que se acerca por semitonos",
+  "tag": "Adornos",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 14,
+  "hook": "En el último tiempo, la izquierda toca la tecla de al lado del siguiente bajo: el acorde llega solo.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "redonda", "fills": ["crom"], "every": true, "bpm": 76},
+  "steps": [
+   "**Izquierda:** octavas en los tiempos 1 y 3.",
+   "**En el tiempo 4**, en lugar de repetir, toca una sola nota a un semitono del siguiente bajo: de Do vas a Sol pasando por La♭, de Sol a La por Sol♯, de La a Fa por Sol♭ y de Fa a Do por Si.",
+   "**Derecha:** acordes largos en inversiones cercanas (mira el rollo)."
+  ],
+  "why": "La nota a un semitono crea un pequeño tirón que el oído quiere resolver: así el cambio de acorde se siente inevitable.",
+  "ideas": ["Acércate siempre desde abajo.", "Usa dos notas de paso (tiempos 4 y 4y).", "Combínalo con el bajo caminante en el Jam."]
+ },
+ {
+  "id": "sus43",
+  "title": "Suspensión 4 → 3",
+  "tag": "Adornos",
+  "difficulty": "Fácil",
+  "minutes": 10,
+  "level": 14,
+  "hook": "Cada acorde empieza con una nota «en el aire» que luego se resuelve: suena a himno y a pop de estadio.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "bloque", "fills": ["sus"], "every": true, "bpm": 80},
+  "steps": [
+   "**Derecha:** durante los tiempos 1 y 2 cambia la 3.ª del acorde por la nota de encima (la 4.ª).",
+   "**En el tiempo 3** vuelve a la 3.ª. En Do: Fa → Mi. En Sol: Do → Si. En Lam: Re → Do. En Fa: Si♭ → La.",
+   "**Izquierda:** octavas en los tiempos 1 y 3."
+  ],
+  "why": "Sin 3.ª, el acorde no es ni mayor ni menor y queda en suspenso; al bajar a la 3.ª, el oído siente que llega.",
+  "ideas": ["Solo en el último acorde de cada vuelta.", "Resuelve antes, en el tiempo 2.", "Prueba sus2: la nota de debajo de la 3.ª, que sube."]
+ },
+ {
+  "id": "mezcla",
+  "title": "Todo junto: acompañar con adornos",
+  "tag": "Adornos",
+  "difficulty": "Reto",
+  "minutes": 20,
+  "level": 15,
+  "hook": "Notas de adorno, carrerillas y bajo cromático a la vez: así suena un pianista acompañando.",
+  "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "carr", "fills": ["grace", "crom"], "every": true, "bpm": 66},
+  "steps": [
+   "**Aprende antes los trucos sueltos:** aquí solo se combinan.",
+   "**Derecha:** nota de adorno al empezar cada acorde y carrerilla en el tiempo 4.",
+   "**Izquierda:** octavas en 1 y 3, y la nota cromática en el 4.",
+   "**Empieza en velocidad lenta** y usa «Paso a paso» compás a compás."
+  ],
+  "why": "Cada adorno es sencillo; juntos llenan los huecos entre acordes y convierten cuatro acordes en una interpretación.",
+  "ideas": ["Quita la carrerilla en dos de cada cuatro compases: menos es más.", "Pásalo a Sol mayor en el Jam.", "Añade la cascada al final de la vuelta."]
+ }
+]

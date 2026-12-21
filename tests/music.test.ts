@@ -1,0 +1,75 @@
+import { describe, expect, test } from 'vitest';
+import { chordName, chordTones, inversionName, nearestVoicing, noteName, parseRoman, spellInKey, tonic, toneName, movement } from '../src/music/theory';
+import { buildSequence, hasFill, keyRange, notesOf, swingTime } from '../src/music/sequence';
+import { LEFT, RIGHT } from '../src/music/patterns';
+import { PROGRESSIONS } from '../src/music/progressions';
+import { GROOVES, grooveHits } from '../src/audio/drums';
+
+const names = (roman: string, pc: number, min = false) => roman.split(' ').map(t => chordName(parseRoman(t, tonic(pc, min))!)).join(' ');
+
+describe('teoría', () => {
+  test('escribe cada nota como toca en su tonalidad', () => {
+    expect(toneName(spellInKey(10, tonic(5)))).toBe('Si♭');
+    expect(toneName(spellInKey(6, tonic(7)))).toBe('Fa♯');
+    expect(noteName(70)).toBe('Si♭');
+  });
+  test('grados a acordes', () => {
+    expect(names('I V vi IV', 0)).toBe('Do Sol Lam Fa');
+    expect(names('I V vi IV', 7)).toBe('Sol Re Mim Do');
+    expect(names('i bVII bVI V', 9, true)).toBe('Lam Sol Fa Mi');
+    expect(names('ii7 V7 Imaj7', 5)).toBe('Solm7 Do7 Famaj7');
+    expect(names('I V/3 bVII', 0)).toBe('Do Sol/Si Si♭');
+    expect(parseRoman('H7', tonic(0))).toBeNull();
+  });
+  test('inversiones y movimiento mínimo', () => {
+    const fa = chordTones(parseRoman('IV', tonic(0))!);
+    const v = nearestVoicing(fa.map(t => t.pc), [60, 64, 67]);
+    expect(v).toEqual([60, 65, 69]);
+    expect(inversionName(v, fa)).toBe('2.ª inversión');
+    expect(movement([60, 64, 67], v)).toBe(3);
+  });
+});
+
+describe('secuencias', () => {
+  test('todos los patrones dan notas dentro del teclado y sin duraciones raras', () => {
+    for (const [lh] of Object.entries(LEFT)) for (const [rh] of Object.entries(RIGHT)) for (const meter of [3, 4, 6]) {
+      const cfg = { custom: 'I vi IV V7', key: 11, lh, rh, bpm: 80, meter, fills: ['crom', 'casc'] as never };
+      const seq = buildSequence(cfg);
+      expect(seq.length).toBe(4 * meter);
+      for (const n of notesOf(seq, cfg)) {
+        expect(n.m, lh + rh).toBeGreaterThanOrEqual(28); expect(n.m, lh + rh).toBeLessThanOrEqual(103);
+        expect(n.d).toBeGreaterThan(0); expect(n.t).toBeGreaterThanOrEqual(0); expect(n.t).toBeLessThan(seq.length);
+        expect(n.t + n.d, `${lh} ${rh} ${meter}`).toBeLessThanOrEqual(seq.length + .06);
+      }
+    }
+  });
+  test('la misma semilla repite la improvisación y otra la cambia', () => {
+    const cfg = { prog: 'pop4', key: 0, lh: 'balada', rh: 'impro', bpm: 76 }, s = buildSequence(cfg);
+    const k = (n: number) => notesOf(s, cfg, n).map(x => x.m).join();
+    expect(k(3)).toBe(k(3)); expect(k(3)).not.toBe(k(4));
+  });
+  test('los rellenos caen al final de cada vuelta', () => {
+    const s = buildSequence({ prog: 'jazz', key: 0, lh: 'red', rh: 'redonda', bpm: 80, fills: ['gosp'] });
+    expect(s.chords.map((_, i) => hasFill(s, i))).toEqual([false, false, true]);
+  });
+  test('un arreglo termina en su acorde final', () => {
+    const s = buildSequence({ prog: 'pop4', key: 0, lh: 'red', rh: 'redonda', bpm: 80, end: 'I', arr: [{ lab: 'A', lh: 'red', rh: 'arpeg', n: 2 }] });
+    expect(s.chords.length).toBe(9); expect(s.ends).toBe(true); expect(s.chords[8].sec).toBe('Final');
+  });
+  test('todas las progresiones se leen enteras', () => {
+    for (const p of PROGRESSIONS) expect(buildSequence({ prog: p.id, key: p.k, lh: p.lh, rh: p.rh, bpm: p.bpm }).chords.length).toBe(p.r.split(' ').length);
+  });
+  test('swing', () => {
+    expect(swingTime(1.5, 0)).toBe(1.5); expect(swingTime(1.5, 1 / 3)).toBeCloseTo(1.667, 2); expect(swingTime(2, 1 / 3)).toBe(2);
+  });
+  test('rango del teclado', () => {
+    const [lo, hi] = keyRange([{ m: 62 }, { m: 65 }]);
+    expect(lo).toBeLessThanOrEqual(62); expect(hi - lo + 1).toBeGreaterThanOrEqual(24);
+  });
+  test('los ritmos de batería tienen la longitud de su compás', () => {
+    for (const [id, g] of Object.entries(GROOVES)) {
+      for (const row of Object.values(g.rows)) expect(row!.length, id).toBe(g.meter * 4);
+      expect(grooveHits(id, g.meter).length).toBeGreaterThan(0); expect(grooveHits(id, 5)).toEqual([]);
+    }
+  });
+});
