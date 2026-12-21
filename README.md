@@ -1,51 +1,59 @@
-# Piano de 0 a héroe 🎹
+# Piano de 0 a héroe
 
-Una web para aprender piano **tocando**, pensada para quien ya conoce las notas y algunos acordes y quiere divertirse improvisando: progresiones, inversiones, patrones de acompañamiento, rellenos y adornos. Todo con nomenclatura española (Do, Re, Mi…).
+App web en español para aprender piano tocando, sin partituras: una ruta de 17 niveles, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
 
-**Pruébala:** https://albertofemenias.github.io/piano-de-0-a-heroe/
+No necesita cuentas ni servidor. El progreso se guarda en el navegador, funciona sin conexión y se puede instalar.
 
-## Qué tiene
+> Esta es la versión 2, rehecha desde cero. El prototipo está en el historial de `main` (`bc88c9d`).
 
-- **Ruta**: diecisiete niveles cortos en cuatro bloques (los cimientos; acordes como un pianista; estilo, blues e improvisación; suena a pianista). Cada nivel introduce una sola idea nueva: tocas, entiendes por qué, superas un reto y terminas con una pieza nueva para tu repertorio.
-- **Trucos**: patrones y adornos sueltos para repasar, y las **lecciones en vídeo** en las que se basa parte de la ruta, cada una con su versión para practicar paso a paso.
-- **Teoría**: doce capítulos para leer en orden (del teclado y las distancias hasta las progresiones, el acompañamiento y la improvisación), con ejemplos que suenan sobre un teclado; un glosario de unos cincuenta términos con buscador; y el explorador de acordes e inversiones. Cada paso de la ruta enlaza con su capítulo.
-- **Jam automática**: música de fondo que va pasando por estilos (balada, ambiente, lo-fi, rock, boogie, rumba, jazz…). Cada estilo cambia de patrones, rellenos y colores por partes, y la app explica en todo momento qué está tocando cada mano.
-- **Crea tu jam**: la máquina de acompañamiento para elegir progresión, tonalidad, patrones de cada mano, rellenos y tempo, con puntos de partida que ya suenan bien.
-- **Práctica**: juegos de oído y de construcción de acordes, con niveles y rachas.
-- **Ajustes**: sonido (piano de cola grabado, piano eléctrico o sintetizado), volumen, reverberación, teclado seguido o separado, teclado MIDI, y borrar o pasar tu progreso a otro dispositivo.
+## Empezar
 
-Además:
+```sh
+npm install
+npm run dev        # desarrollo
+npm test           # pruebas de música, contenido y estado
+npm run build      # comprueba tipos, compila en dist/ y genera el modo sin conexión
+npm run preview    # sirve dist/ en http://localhost:4173
+npm run e2e        # recorre la app entera en Chrome (con preview en marcha)
+```
 
-- **Teclado MIDI**: conecta tu piano digital por USB (probado pensando en un Casio CT-S1) y verás en morado lo que tocas; en Práctica, tocas el acorde y se comprueba solo. También puedes hacer que lo que toca la app suene en tu teclado. Funciona en Chrome y Edge (ordenador y Android); en iPhone no hay Web MIDI.
-- **Teclado del ordenador**: sin piano a mano, A S D F… son las teclas blancas y W E T Y U las negras.
-- **Instalable y sin conexión**: se puede añadir a la pantalla de inicio y, tras la primera visita, funciona sin red.
+`dist/` es un sitio estático con rutas relativas: vale para GitHub Pages, un dominio propio o una subcarpeta.
 
-El teclado muestra el pedal (cuándo pisarlo y cambiarlo) y el progreso se guarda en el navegador (localStorage); no hay cuentas ni servidor. Para seguir en otro dispositivo, Ajustes da un código que se copia en uno y se pega en el otro.
+## Cómo está hecho
 
-## Lecciones en vídeo
+TypeScript, Preact con signals y Vite. En producción solo viajan Preact y el código de la app.
 
-Las explicaciones de la app son propias. Estos son los vídeos que inspiraron parte del contenido, todos de [Birds Piano Academy](https://www.youtube.com/@BirdsPianoAcademy):
+| Carpeta | Qué hay |
+|---|---|
+| `src/music` | Teoría, patrones, progresiones y secuencias. Funciones puras, sin DOM ni audio. |
+| `src/audio` | Piano por muestras en dos intensidades, piano eléctrico, batería, y el reproductor. |
+| `src/content` | Los textos y la música en JSON, con sus tipos. Aquí se edita la ruta. |
+| `src/state` | Progreso, sesión de hoy, lógica de los juegos y repaso espaciado. |
+| `src/ui` | Escenario (rollo y teclado), controles, textos y navegación. |
+| `src/views` | Las pantallas. |
+| `tests`, `e2e` | Pruebas unitarias y de extremo a extremo. |
 
-| Vídeo | En la app |
-| --- | --- |
-| [Learn This Relaxing Ambient Piano Pattern in 8 Minutes](https://www.youtube.com/watch?v=PC7SJbtTyOA) | Curso «Tu primera pieza ambiental» (niveles 4 y 12) |
-| [How to Add Fills, Runs and Embellishments to Chords](https://www.youtube.com/watch?v=Gcht0ISD2mw) | Curso «Do–Lam–Fa–Sol con adornos» (niveles 3, 14 y 15) |
-| [Play This & People Will Think You've Been Playing for Years](https://www.youtube.com/watch?v=vqYyMB7LCQ4) | Truco «La onda» (desde el nivel 8) |
+### Reglas que conviene respetar
 
-## Cómo funciona
+- **El `id` de cada paso no se cambia nunca**: es la clave con la que cada persona guarda su progreso.
+- **El último paso de un nivel es una pieza**: es lo que entra en el repertorio. Una prueba lo comprueba.
+- **Nada se usa antes de explicarse.** Los números romanos no se ven hasta el nivel 6.
+- El estado se guarda en `localStorage`, en `piano-heroe.v2`. `normalize()` completa los campos que falten y `fromLegacy()` trae el progreso del prototipo.
 
-Es un único `index.html` sin dependencias ni proceso de compilación: HTML, CSS y JavaScript a mano, con Web Audio y Web MIDI. Junto a él:
+### El reproductor
 
-- `audio/`: 20 muestras de piano (una cada tres semitonos) que se cargan al sonar la primera nota.
-- `fonts/`: Fraunces e Inter, servidas desde aquí (sin Google Fonts).
-- `img/`, `manifest.webmanifest` y `sw.js`: iconos, instalación y funcionamiento sin conexión. Si cambias fuentes, iconos o muestras, sube `VERSION` en `sw.js`.
-- `spec.md` y `spec/contenido.json`: la especificación completa del producto y todo su contenido exportado, por si quieres rehacerla o ampliarla.
+Las notas de una vuelta se calculan de una vez, con una semilla, y de ahí beben el sonido y el dibujo. `tick()` programa el audio con antelación en el reloj de Web Audio; `position()` descuenta la latencia de salida para que la nota llegue al teclado cuando se oye.
 
-Para probarla en local, sírvela con un servidor (por ejemplo `python3 -m http.server`), porque el navegador no carga las muestras abriendo el archivo directamente; sin ellas suena el piano sintetizado.
+### El juego de ritmo
+
+`checkRhythm()` resta el retraso constante entre golpes y patrón (el del altavoz y la pantalla) y mide solo la regularidad.
+
+## Publicar en GitHub Pages
+
+`.github/workflows/pages.yml` prueba, compila y publica cada cambio en `main`. Antes de fusionar esta rama hay que elegir **Settings → Pages → Source: GitHub Actions**; con la publicación directa desde la rama, la web se vería vacía.
 
 ## Créditos
 
-- Fuentes: [Fraunces](https://github.com/undercasetype/Fraunces) e [Inter](https://rsms.me/inter/), licencia SIL Open Font License 1.1.
-- Piano de cola: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) de Alexander Holm, licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Muestras recortadas y convertidas a MP3 mono.
-
-La web se publica con GitHub Pages desde la rama `main`.
+- Piano: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3), de Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recortado y recodificado.
+- Letra: [Gabarito](https://github.com/naipefoundry/gabarito) y [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), licencia OFL.
+- Varios patrones y las piezas de los niveles 3, 4, 12, 14 y 15 parten de lecciones de Birds Piano Academy, enlazadas en la Biblioteca.

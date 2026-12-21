@@ -25,7 +25,7 @@ export function setSound(o: { instrument?: Instrument; volume?: number; reverb?:
   if (o.volume != null) volume = o.volume;
   if (o.reverb != null) reverb = o.reverb;
   if (ctx) {
-    master.gain.setTargetAtTime(volume * volume * 1.1, ctx.currentTime, .03);
+    master.gain.setTargetAtTime(volume * volume * .98, ctx.currentTime, .03);
     wet.gain.setTargetAtTime(reverb, ctx.currentTime, .05);
   }
 }
@@ -131,7 +131,7 @@ function sampled(m: number, t: number, d: number, v: number, felt: boolean): Voi
   lp.Q.value = .3;
   // Los agudos de un piano real suenan más débiles y cortos que los graves.
   const register = m > 72 ? 1 - (m - 72) * .011 : m < 48 ? .92 : 1;
-  const peak = Math.pow(v, 1.5) * .62 * register * (felt ? 1.25 : 1);
+  const peak = Math.pow(v, 1.5) * .62 * register * (felt ? 1.12 : 1);
   g.gain.setValueAtTime(felt ? 0 : peak, t);
   if (felt) g.gain.linearRampToValueAtTime(peak, t + .014);
   const rel = m > 88 ? .8 : .16 + (72 - Math.min(72, m)) * .004;
@@ -146,7 +146,7 @@ function sampled(m: number, t: number, d: number, v: number, felt: boolean): Voi
 
 function electric(m: number, t: number, d: number, v: number): Voice {
   const c = ctx!, f = hz(m), out = c.createGain(), nodes: OscillatorNode[] = [];
-  const level = Math.pow(v, 1.4) * .26 * (m > 72 ? 1 - (m - 72) * .012 : 1), life = Math.max(.6, 3.2 - (m - 48) * .035);
+  const level = Math.pow(v, 1.4) * .17 * (m > 72 ? 1 - (m - 72) * .012 : 1), life = Math.max(.6, 3.2 - (m - 48) * .035);
   out.gain.setValueAtTime(0, t);
   out.gain.linearRampToValueAtTime(level, t + .004);
   out.gain.setTargetAtTime(level * .12, t + .01, life);
