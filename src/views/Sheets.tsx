@@ -56,6 +56,9 @@ function Mini({ notes, bass }: { notes: number[]; bass: number }) {
   </svg>;
 }
 
+/** Columnas en papel: las menos posibles, para que los dibujos salgan grandes. */
+const cols = (w: Way[]) => `--n:${w.length === 4 ? 2 : w.length > 6 ? 4 : 3}`;
+
 /* ---------- la chuleta ---------- */
 type Now = { id: string; player: Player } | null;
 export function SheetView({ id }: { id: string }) {
@@ -84,6 +87,8 @@ function SheetBody({ sheet }: { sheet: Sheet }) {
   const known = sheet.plan.filter((p, i) => i === 0 || knows(lessonOf(p))), all = full.value || known.length === sheet.plan.length || known.length < 2;
   const plan = all ? sheet.plan : known, planCfg = useMemo<MusicConfig>(() => ({ ...base, arr: plan, end: sheet.end }), [base, plan.length]);
   const pi = live?.id === 'plan' ? live.player.seq.chords[Math.max(0, live.player.chord.value)].si : -1;
+  // En papel, cada acorde sale una sola vez, con el orden escrito encima.
+  const shape = seq.chords.map(c => c.name), forms = new Set(shape).size;
   let lap = 1;
   const min = seq.min, prev = /^(paso|pieza|patron)-/.test(previous.route) ? previous.route : '';
   return <article class="page wide sheet">
@@ -100,14 +105,15 @@ function SheetBody({ sheet }: { sheet: Sheet }) {
     <nav class="index noprint" aria-label="Partes de la chuleta">{[['acordes', 'Acordes'], ['basico', 'Básico'], ...(sheet.more.length ? [['otros', 'Otros']] : []), ['adornos', 'Adornos'], ['turnos', 'Turnarlos']].map(([k, t]) => <button key={k} onClick={() => document.getElementById('ch-' + k)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })}>{t}</button>)}</nav>
 
     <section id="ch-acordes"><h2>Los acordes</h2>
+      {forms < seq.chords.length && <p class="order print">{range(Math.ceil(seq.chords.length / 4)).map(i => <span key={i}>{seq.chords.slice(i * 4, i * 4 + 4).map(c => c.name).join('  ')}</span>)}</p>}
       <p class="noprint mute">Pulsa uno para ver debajo cómo se toca cada patrón en ese acorde.</p>
-      <ol class="acc">{seq.chords.map((c, i) => <li key={i}><button aria-pressed={cur === i} onClick={() => { if (!live) sel.value = i }}>
+      <ol class="acc" style={`--n:${forms > 4 ? 6 : 4}`}>{seq.chords.map((c, i) => <li key={i} data-rep={shape.indexOf(shape[i]) < i}><button aria-pressed={cur === i} onClick={() => { if (!live) sel.value = i }}>
         <b>{c.name}</b><small>{romanText(c.c.tok)}</small><Mini notes={c.rh} bass={c.B} />
         <span><i class="r" />{c.rh.map((m, j) => <span key={m} class="nf">{toneName(c.tn.find(t => t.pc === mod(m, 12))!)}{settings.value.fingers && <sup>{handShape(c.rh, 'R')?.[j]}</sup>} </span>)}</span><span><i class="l" />{noteName(c.B) === c.name ? c.name : toneName(c.tn.find(t => t.pc === mod(c.B, 12)) || tonic(c.B))}</span><small>{inversionName(c.rh, c.tn)}</small></button></li>)}</ol></section>
 
-    <section id="ch-basico"><h2>Lo básico</h2><p>Con esto ya acompañas la canción entera.</p><div class="ways">{sheet.basics.map((w, i) => card(w, 'b' + i))}</div></section>
-    {sheet.more.length > 0 && <section id="ch-otros"><h2>Otros patrones</h2><p>Los mismos acordes con otra energía. Cambia una sola mano cada vez.</p><div class="ways">{sheet.more.map((w, i) => card(w, 'm' + i))}</div></section>}
-    <section id="ch-adornos"><h2>Adornos</h2><p>Van encima de cualquier patrón. Con uno por vuelta sobra: si están en todas partes, dejan de oírse.</p><div class="ways">{sheet.extras.map((w, i) => card(w, 'e' + i))}</div></section>
+    <section id="ch-basico"><h2>Lo básico</h2><p>Con esto ya acompañas la canción entera.</p><div class="ways" style={cols(sheet.basics)}>{sheet.basics.map((w, i) => card(w, 'b' + i))}</div></section>
+    {sheet.more.length > 0 && <section id="ch-otros"><h2>Otros patrones</h2><p>Los mismos acordes con otra energía. Cambia una sola mano cada vez.</p><div class="ways" style={cols(sheet.more)}>{sheet.more.map((w, i) => card(w, 'm' + i))}</div></section>}
+    <section id="ch-adornos" class="back"><h2>Adornos</h2><p>Van encima de cualquier patrón. Con uno por vuelta sobra: si están en todas partes, dejan de oírse.</p><div class="ways" style={cols(sheet.extras)}>{sheet.extras.map((w, i) => card(w, 'e' + i))}</div></section>
 
     <section class="plan" id="ch-turnos"><h2>Cómo turnarlos</h2>
       <p>{all ? 'De menos a más y vuelta a la calma. Úsalo de guía y luego cambia el orden a tu gusto.' : `Este plan usa lo que ya sabes. La versión completa añade ${sheet.plan.length - known.length} ${sheet.plan.length - known.length === 1 ? 'parte' : 'partes'} que verás más adelante.`}</p>
@@ -128,7 +134,7 @@ function WayCard({ w, cfg, chord, on, onPlay }: { w: Way; cfg: MusicConfig; chor
   // Un adorno solo aparece donde toca: se enseña en ese acorde, no en el elegido.
   const at = w.fill && !on ? seq.chords.findIndex((_, i) => hasFill(seq, i) && (w.fill !== 'crom' || seq.chords[i].B !== seq.chords[(i + 1) % seq.chords.length].B)) : chord, i = at < 0 ? seq.chords.length - 1 : at;
   return <div class="way" data-known={knows(l)} data-on={!!on}>
-    <header><button class="play noprint" aria-label={on ? 'Parar' : `Escuchar: ${wayName(w)}`} data-on={!!on} onClick={() => onPlay(c)}><Icon n={on ? 'stop' : 'play'} s={18} /></button><div><h3>{wayName(w)}</h3><Tag l={l} /></div></header>
+    <header><button class="play noprint" aria-label={on ? 'Parar' : `Escuchar: ${wayName(w)}`} data-on={!!on} onClick={() => onPlay(c)}><Icon n={on ? 'stop' : 'play'} s={18} /></button><div><h3>{wayName(w).replaceAll('–', '\u2060–\u2060')}</h3><Tag l={l} /></div></header>
     <Bar cfg={c} chord={i} tail={!!w.fill && !['grace', 'sus'].includes(w.fill)} player={on} />
     <p class="on">En {seq.chords[Math.min(i, seq.chords.length - 1)].name}{w.fill ? ', al final de la vuelta' : ''}</p>
     <p>{w.tip}</p>
@@ -150,7 +156,10 @@ export function SheetList() {
 
 const DEG = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], DEGM = ['i', 'ii°', 'bIII', 'iv', 'V', 'bVI', 'bVII'];
 function General() {
-  const min = useSignal(false) as Signal<boolean>, D = min.value ? DEGM : DEG;
+  const min = useSignal(false) as Signal<boolean>;
+  // En pantalla se ve un modo; en papel salen los dos, uno al lado del otro.
+  const family = (m: boolean) => <div class={m === min.value ? '' : 'print'}><h3 class="print">{m ? 'Menores' : 'Mayores'}</h3><div class="scroll"><table class="fam"><thead><tr>{(m ? DEGM : DEG).map(d => <th key={d}>{romanText(d)}</th>)}</tr></thead><tbody>{range(12).map(i => <tr key={i}>{(m ? DEGM : DEG).map(d => <td key={d}>{chordName(parseRoman(d, tonic(i * 7, m))!)}</td>)}</tr>)}</tbody></table></div>
+    <p>Mayúscula es mayor; minúscula, menor. {m ? 'El V se toca mayor para que tire hacia casa.' : 'I, IV y V son mayores; ii, iii y vi, menores.'}</p></div>;
   const q: [string, string][] = [['maj', '4 + 3'], ['min', '3 + 4'], ['dim', '3 + 3'], ['aug', '4 + 4'], ['sus2', '2 + 5'], ['sus4', '5 + 2'], ['dom7', '4 + 3 + 3'], ['maj7', '4 + 3 + 4'], ['m7', '3 + 4 + 3']];
   return <article class="page wide sheet">
     <a class="up noprint" href="#chuletas"><Icon n="back" s={18} /> Todas las chuletas</a>
@@ -159,9 +168,8 @@ function General() {
     <section><h2>Cómo se forma cada acorde</h2><p>Cuenta semitonos (teclas seguidas, blancas y negras) desde la nota de abajo.</p>
       <div class="scroll"><table><thead><tr><th>Tipo</th><th>Semitonos</th><th>Se escribe</th><th>Desde Do</th></tr></thead><tbody>{q.map(([k, s]) => <tr key={k}><td>{QUALITIES[k].n.charAt(0).toUpperCase() + QUALITIES[k].n.slice(1)}</td><td>{s}</td><td>Do{QUALITIES[k].s}</td><td>{QUALITIES[k].iv.map(v => k === 'aug' && v === 8 ? 'Sol♯' : k === 'dim' && v === 6 ? 'Sol♭' : noteName(60 + v)).join(' ')}</td></tr>)}</tbody></table></div></section>
     <section><h2>Las tres posiciones</h2><ul class="items"><li><span><b>Fundamental:</b> Do Mi Sol. La nota que da nombre, abajo. Dedos 1-3-5; con la izquierda, 5-3-1.</span></li><li><span><b>1.ª inversión:</b> Mi Sol Do. La de abajo sube una octava. Con la derecha, dedos 1-2-5.</span></li><li><span><b>2.ª inversión:</b> Sol Do Mi. Otra vez lo mismo. Dedos 1-3-5.</span></li></ul><p>Para enlazar acordes: deja quietas las notas que se repiten y mueve el resto a la tecla más cercana.</p></section>
-    <section><h2>Los siete acordes de cada tonalidad</h2>
+    <section class="back"><h2>Los siete acordes de cada tonalidad</h2>
       <div class="seg noprint" role="group" aria-label="Modo" style="justify-self:start"><button aria-pressed={!min.value} onClick={() => { min.value = false }}>Mayores</button><button aria-pressed={min.value} onClick={() => { min.value = true }}>Menores</button></div>
-      <div class="scroll"><table class="fam"><thead><tr>{D.map(d => <th key={d}>{romanText(d)}</th>)}</tr></thead><tbody>{range(12).map(i => <tr key={i}>{D.map(d => <td key={d}>{chordName(parseRoman(d, tonic(i * 7, min.value))!)}</td>)}</tr>)}</tbody></table></div>
-      <p>Mayúscula es mayor; minúscula, menor. {min.value ? 'El V se toca mayor para que tire hacia casa.' : 'I, IV y V son mayores; ii, iii y vi, menores.'}</p></section>
+      <div class="modes">{family(false)}{family(true)}</div></section>
   </article>;
 }

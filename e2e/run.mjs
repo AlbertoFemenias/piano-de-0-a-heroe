@@ -81,7 +81,11 @@ for (const c of ['pop', 'anos50', 'epica', 'ambiente', 'rock', 'blues', 'lofi', 
 await go('chuleta-pop'); await p.select('.tools select', '7'); await wait(100); ok((await p.$$eval('.acc b', e => e.map(x => x.textContent).join(' '))) === 'Sol Re Mim Do', 'chuleta en otra tonalidad');
 ok(await p.$('.know') && await p.$('.learn'), 'lo que sabes y lo que falta'); await p.click('.learn'); await wait(100); ok(await p.$('.read h1'), 'enlace a la lección');
 await go('paso-balada158'); await click('Chuleta:'); ok((await text('h1')) === 'Los cuatro acordes del pop', 'del paso a su chuleta'); await click('Volver a lo que tocabas'); ok((await text('.read h1')) === 'Tu balada 1–5–8', 'y vuelta');
-await go('chuleta-general'); ok((await p.$$('.fam tbody tr')).length === 12, 'chuleta general');
+// Impresas, dos caras de A4 como mucho.
+for (const id of await (async () => { await go('chuletas'); return p.$$eval('.sheets a', e => e.map(x => x.getAttribute('href').slice(1))) })()) {
+  await go(id); await wait(150); const pages = Buffer.from(await p.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page\b/g)?.length; ok(pages === 2, `${id} se imprime en ${pages} caras`);
+}
+await go('chuleta-general'); ok((await p.$$('.modes>:not(.print) tbody tr')).length === 12, 'chuleta general');
 await go('glosario'); await p.type('#q, .search input', 'sincopa'); await wait(100); ok((await p.$$('.gloss dt')).length >= 1 && (await p.$$('.gloss dt')).length < 6, 'glosario sin acentos');
 await go('acordes'); await click('Mi♭'); await click('maj7'); ok((await text('.caption b')) === 'Mi♭maj7', 'explorador');
 
