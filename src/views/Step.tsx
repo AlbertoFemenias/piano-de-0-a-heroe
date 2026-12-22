@@ -110,6 +110,8 @@ function StepBody({ data }: { data: StepRef }) {
       {step.jam && <p><button class="btn alt" onClick={() => go('crear')}>Abrir el Jam para crear</button></p>}
       {!step.quiz && <div class="next"><button class="btn go" onClick={complete}><Icon n="check" /> {done && !bpm ? 'Siguiente paso' : bpm ? `Lo tengo a ${bpm} ppm` : 'Lo tengo'}</button>
         {before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}</div>}
+      {step.quiz && <div class="next quiet">{before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}
+        {following && <a class="prev" href={'#paso-' + following.id}>{done ? 'Siguiente paso' : 'Saltar por ahora'}</a>}</div>}
     </div>
     {step.quiz ? <div class="field quizfield"><Game game={step.quiz.game} level={step.quiz.level} target={{ kind: 'streak', n: step.quiz.n, stepId: step.id }} onPass={complete} /></div>
       : player ? <div class="field"><Performance player={player} romans={romans} /></div>

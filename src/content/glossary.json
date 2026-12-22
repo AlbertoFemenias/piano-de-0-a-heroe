@@ -54,5 +54,6 @@
  {"term": "Tono", "def": "Dos semitonos: de Do a Re.", "chapter": "distancias"},
  {"term": "Transportar", "def": "Llevar una canción a otra tonalidad moviendo todo la misma distancia.", "chapter": "tonalidad"},
  {"term": "Tresillo", "def": "Ritmo de 3+3+2 corcheas; también, tres notas en el espacio de dos.", "chapter": "ritmo"},
- {"term": "Tríada", "def": "Acorde de tres notas: fundamental, tercera y quinta.", "chapter": "triadas"}
+ {"term": "Tríada", "def": "Acorde de tres notas: fundamental, tercera y quinta.", "chapter": "triadas"},
+ {"term": "Swing", "def": "Tocar las dos corcheas de cada pulso desiguales: larga la primera y corta la segunda. Es el balanceo del blues y del jazz.", "chapter": "ritmo"}
 ]

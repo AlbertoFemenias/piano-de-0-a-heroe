@@ -115,10 +115,74 @@
   ]
  },
  {
+  "id": "ritmo",
+  "title": "El ritmo: pulso, compás y figuras",
+  "summary": "Contar, medir cuánto dura cada nota y entender la síncopa y el contratiempo.",
+  "level": 2,
+  "body": [
+   {
+    "p": "El **pulso** es el latido regular de la música: lo que marcas con el pie sin pensar. Su velocidad es el **tempo**, que se mide en pulsos por minuto: 60 es un pulso por segundo."
+   },
+   {"h": "Compases"},
+   {
+    "p": "Los pulsos se agrupan en **compases**. El más común es el de **4** (4/4): cuentas 1 2 3 4 y el **1** es el tiempo fuerte, donde suelen cambiar los acordes. El de **3** (3/4) es el del vals, y el de **6** (6/8) se siente como dos grupos de tres: 1 2 3 4 5 6, con apoyo en el 1 y un poco en el 4."
+   },
+   {
+    "ex": [
+     {
+      "l": "Compás de 4, con metrónomo",
+      "k": "music",
+      "cfg": {"key": 0, "lh": "red", "rh": "bloque", "bpm": 80, "custom": "I vi IV V"},
+      "metro": true
+     },
+     {"l": "Compás de 6", "k": "music", "cfg": {"key": 2, "lh": "r5", "rh": "tres", "bpm": 84, "custom": "i5 bVI5 iv5 V5", "min": true, "meter": 6}}
+    ]
+   },
+   {"h": "Cuánto dura cada nota"},
+   {
+    "table": {
+     "head": ["Figura", "Dura"],
+     "rows": [["Redonda", "4 pulsos"], ["Blanca", "2 pulsos"], ["Negra", "1 pulso"], ["Corchea", "½ pulso"], ["Semicorchea", "¼ de pulso"]]
+    }
+   },
+   {
+    "p": "Un **puntillo** junto a una figura le suma la mitad: una blanca con puntillo dura 3 pulsos. Cada figura tiene su **silencio**, que dura lo mismo pero sin sonar."
+   },
+   {"h": "Contar corcheas"},
+   {
+    "p": "Dos corcheas caben en un pulso. Se cuentan **«1 y 2 y 3 y 4 y»**: el número cae en el pulso y la «y» justo en medio. Contar en voz alta mientras tocas es el truco que más rápido arregla el ritmo."
+   },
+   {
+    "ex": [
+     {"l": "Negras", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone", "bpm": 72, "custom": "vi IV I V"}, "metro": true},
+     {"l": "Corcheas", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone8", "bpm": 72, "custom": "vi IV I V"}, "metro": true}
+    ]
+   },
+   {"h": "Síncopa y contratiempo"},
+   {
+    "p": "Una **síncopa** es un golpe que cae fuera del pulso, en una «y», y se alarga por encima del pulso siguiente: da el empuje del pop. El **contratiempo** es tocar solo en las «y», entre los pulsos: el sonido del ska y del reggae."
+   },
+   {
+    "ex": [
+     {"l": "Síncopa pop", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "sinc", "bpm": 88}},
+     {"l": "Contratiempo", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "cont", "bpm": 100}}
+    ]
+   },
+   {"h": "El swing"},
+   {"p": "En el blues y el jazz, las dos corcheas de cada pulso no duran igual: la primera es larga y la segunda, corta (_tuum-ta, tuum-ta_). Eso es el **swing**. Se aprende escuchando, más que contando."},
+   {"ex": [{"l": "Blues con swing", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}}]},
+   {"h": "El tresillo"},
+   {
+    "p": "En el pop y en la música latina, el **tresillo** reparte las ocho corcheas del compás en 3+3+2: tres golpes, en el 1, en el «2y» y en el 4. Ojo: en teoría musical «tresillo» también significa tres notas iguales en el espacio de dos."
+   },
+   {"ex": [{"l": "Tresillo 3+3+2", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]}
+  ]
+ },
+ {
   "id": "distancias",
   "title": "Distancias: semitonos, tonos e intervalos",
   "summary": "Cómo se mide la distancia entre dos notas y cómo suena cada distancia.",
-  "level": 1,
+  "level": 3,
   "body": [
    {"p": "En el piano todo se mide en **semitonos**: de una tecla a la de al lado, contando también las negras. Dos semitonos forman un **tono**."},
    {
@@ -177,64 +241,60 @@
   ]
  },
  {
-  "id": "ritmo",
-  "title": "El ritmo: pulso, compás y figuras",
-  "summary": "Contar, medir cuánto dura cada nota y entender la síncopa y el contratiempo.",
-  "level": 2,
+  "id": "triadas",
+  "title": "Acordes de tres notas",
+  "summary": "Cómo construir cualquier acorde mayor, menor, disminuido o aumentado, y cómo se escribe.",
+  "level": 3,
   "body": [
    {
-    "p": "El **pulso** es el latido regular de la música: lo que marcas con el pie sin pensar. Su velocidad es el **tempo**, que se mide en pulsos por minuto: 60 es un pulso por segundo."
+    "p": "Un **acorde** son varias notas a la vez. El básico, la **tríada**, se construye apilando terceras: una nota sí y otra no. Sus notas se llaman **fundamental** (la que le da nombre), **tercera** y **quinta**."
    },
-   {"h": "Compases"},
-   {
-    "p": "Los pulsos se agrupan en **compases**. El más común es el de **4** (4/4): cuentas 1 2 3 4 y el **1** es el tiempo fuerte, donde suelen cambiar los acordes. El de **3** (3/4) es el del vals, y el de **6** (6/8) se siente como dos grupos de tres: 1 2 3 4 5 6, con apoyo en el 1 y un poco en el 4."
-   },
-   {
-    "ex": [
-     {
-      "l": "Compás de 4, con metrónomo",
-      "k": "music",
-      "cfg": {"key": 0, "lh": "red", "rh": "bloque", "bpm": 80, "custom": "I vi IV V"},
-      "metro": true
-     },
-     {"l": "Compás de 6", "k": "music", "cfg": {"key": 2, "lh": "r5", "rh": "tres", "bpm": 84, "custom": "i5 bVI5 iv5 V5", "min": true, "meter": 6}}
-    ]
-   },
-   {"h": "Cuánto dura cada nota"},
+   {"h": "Los cuatro tipos"},
    {
     "table": {
-     "head": ["Figura", "Dura"],
-     "rows": [["Redonda", "4 pulsos"], ["Blanca", "2 pulsos"], ["Negra", "1 pulso"], ["Corchea", "½ pulso"], ["Semicorchea", "¼ de pulso"]]
+     "head": ["Tipo", "Semitonos", "Ejemplo", "Se escribe"],
+     "rows": [
+      ["Mayor", "4 + 3", "Do–Mi–Sol", "Do (C)"],
+      ["Menor", "3 + 4", "Do–Mi♭–Sol", "Dom (Cm)"],
+      ["Disminuido", "3 + 3", "Do–Mi♭–Sol♭", "Do° (Cdim)"],
+      ["Aumentado", "4 + 4", "Do–Mi–Sol♯", "Do+ (Caug)"]
+     ]
     }
    },
    {
-    "p": "Un **puntillo** junto a una figura le suma la mitad: una blanca con puntillo dura 3 pulsos. Cada figura tiene su **silencio**, que dura lo mismo pero sin sonar."
+    "ex": [
+     {"l": "Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0},
+     {"l": "Dom", "k": "chord", "root": [0, 0], "q": "min", "inv": 0},
+     {"l": "Do°", "k": "chord", "root": [0, 0], "q": "dim", "inv": 0},
+     {"l": "Do+", "k": "chord", "root": [0, 0], "q": "aug", "inv": 0}
+    ]
    },
-   {"h": "Contar corcheas"},
    {
-    "p": "Dos corcheas caben en un pulso. Se cuentan **«1 y 2 y 3 y 4 y»**: el número cae en el pulso y la «y» justo en medio. Contar en voz alta mientras tocas es el truco que más rápido arregla el ritmo."
+    "p": "El mayor suena luminoso; el menor, más triste; el disminuido, tenso, y el aumentado, misterioso. Para pasar de mayor a menor basta con **bajar la tercera un semitono**."
+   },
+   {"h": "Sacar cualquier acorde"},
+   {
+    "p": "Pon el pulgar en la fundamental, cuenta 4 semitonos para la tercera y 3 más para la quinta. Unos mayores son solo teclas blancas (Do, Fa, Sol), otros llevan una negra en medio (Re, Mi, La) y otros más."
    },
    {
     "ex": [
-     {"l": "Negras", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone", "bpm": 72, "custom": "vi IV I V"}, "metro": true},
-     {"l": "Corcheas", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone8", "bpm": 72, "custom": "vi IV I V"}, "metro": true}
+     {"l": "Re", "k": "chord", "root": [1, 0], "q": "maj", "inv": 0},
+     {"l": "Mi", "k": "chord", "root": [2, 0], "q": "maj", "inv": 0},
+     {"l": "La", "k": "chord", "root": [5, 0], "q": "maj", "inv": 0},
+     {"l": "Si", "k": "chord", "root": [6, 0], "q": "maj", "inv": 0}
     ]
    },
-   {"h": "Síncopa y contratiempo"},
+   {"h": "Sin tercera: suspendidos y quintas"},
    {
-    "p": "Una **síncopa** es un golpe que cae fuera del pulso, en una «y», y se alarga por encima del pulso siguiente: da el empuje del pop. El **contratiempo** es tocar solo en las «y», entre los pulsos: el sonido del ska y del reggae."
+    "p": "Si cambias la tercera por la segunda o la cuarta tienes un acorde **suspendido**: Dosus2 (Do–Re–Sol) y Dosus4 (Do–Fa–Sol). No es ni mayor ni menor y suena abierto, a la espera. Si quitas la tercera del todo te queda el **acorde de quinta** (Do5: Do–Sol), el de las guitarras de rock y el de la mano izquierda de la pieza ambiental."
    },
    {
     "ex": [
-     {"l": "Síncopa pop", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "sinc", "bpm": 88}},
-     {"l": "Contratiempo", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "cont", "bpm": 100}}
+     {"l": "Dosus2", "k": "chord", "root": [0, 0], "q": "sus2", "inv": 0},
+     {"l": "Dosus4", "k": "chord", "root": [0, 0], "q": "sus4", "inv": 0},
+     {"l": "Do5", "k": "chord", "root": [0, 0], "q": "p5", "inv": 0}
     ]
-   },
-   {"h": "El tresillo"},
-   {
-    "p": "En el pop y en la música latina, el **tresillo** reparte las ocho corcheas del compás en 3+3+2: tres golpes, en el 1, en el «2y» y en el 4. Ojo: en teoría musical «tresillo» también significa tres notas iguales en el espacio de dos."
-   },
-   {"ex": [{"l": "Tresillo 3+3+2", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]}
+   }
   ]
  },
  {
@@ -352,162 +412,6 @@
   ]
  },
  {
-  "id": "triadas",
-  "title": "Acordes de tres notas",
-  "summary": "Cómo construir cualquier acorde mayor, menor, disminuido o aumentado, y cómo se escribe.",
-  "level": 3,
-  "body": [
-   {
-    "p": "Un **acorde** son varias notas a la vez. El básico, la **tríada**, se construye apilando terceras: una nota sí y otra no. Sus notas se llaman **fundamental** (la que le da nombre), **tercera** y **quinta**."
-   },
-   {"h": "Los cuatro tipos"},
-   {
-    "table": {
-     "head": ["Tipo", "Semitonos", "Ejemplo", "Se escribe"],
-     "rows": [
-      ["Mayor", "4 + 3", "Do–Mi–Sol", "Do (C)"],
-      ["Menor", "3 + 4", "Do–Mi♭–Sol", "Dom (Cm)"],
-      ["Disminuido", "3 + 3", "Do–Mi♭–Sol♭", "Do° (Cdim)"],
-      ["Aumentado", "4 + 4", "Do–Mi–Sol♯", "Do+ (Caug)"]
-     ]
-    }
-   },
-   {
-    "ex": [
-     {"l": "Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0},
-     {"l": "Dom", "k": "chord", "root": [0, 0], "q": "min", "inv": 0},
-     {"l": "Do°", "k": "chord", "root": [0, 0], "q": "dim", "inv": 0},
-     {"l": "Do+", "k": "chord", "root": [0, 0], "q": "aug", "inv": 0}
-    ]
-   },
-   {
-    "p": "El mayor suena luminoso; el menor, más triste; el disminuido, tenso, y el aumentado, misterioso. Para pasar de mayor a menor basta con **bajar la tercera un semitono**."
-   },
-   {"h": "Sacar cualquier acorde"},
-   {
-    "p": "Pon el pulgar en la fundamental, cuenta 4 semitonos para la tercera y 3 más para la quinta. Unos mayores son solo teclas blancas (Do, Fa, Sol), otros llevan una negra en medio (Re, Mi, La) y otros más."
-   },
-   {
-    "ex": [
-     {"l": "Re", "k": "chord", "root": [1, 0], "q": "maj", "inv": 0},
-     {"l": "Mi", "k": "chord", "root": [2, 0], "q": "maj", "inv": 0},
-     {"l": "La", "k": "chord", "root": [5, 0], "q": "maj", "inv": 0},
-     {"l": "Si", "k": "chord", "root": [6, 0], "q": "maj", "inv": 0}
-    ]
-   },
-   {"h": "Sin tercera: suspendidos y quintas"},
-   {
-    "p": "Si cambias la tercera por la segunda o la cuarta tienes un acorde **suspendido**: Dosus2 (Do–Re–Sol) y Dosus4 (Do–Fa–Sol). No es ni mayor ni menor y suena abierto, a la espera. Si quitas la tercera del todo te queda el **acorde de quinta** (Do5: Do–Sol), el de las guitarras de rock y el de la mano izquierda de la pieza ambiental."
-   },
-   {
-    "ex": [
-     {"l": "Dosus2", "k": "chord", "root": [0, 0], "q": "sus2", "inv": 0},
-     {"l": "Dosus4", "k": "chord", "root": [0, 0], "q": "sus4", "inv": 0},
-     {"l": "Do5", "k": "chord", "root": [0, 0], "q": "p5", "inv": 0}
-    ]
-   }
-  ]
- },
- {
-  "id": "inversiones",
-  "title": "Inversiones y cómo enlazar acordes",
-  "summary": "Cambiar el orden de las notas para mover la mano lo mínimo, y qué significa Do/Mi.",
-  "level": 7,
-  "body": [
-   {
-    "p": "Un acorde no tiene por qué tocarse con la fundamental abajo. Una **inversión** es el mismo acorde con otra nota abajo: Do–Mi–Sol, Mi–Sol–Do y Sol–Do–Mi son todos Do mayor."
-   },
-   {
-    "ex": [
-     {"l": "Estado fundamental", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0},
-     {"l": "1.ª inversión", "k": "chord", "root": [0, 0], "q": "maj", "inv": 1},
-     {"l": "2.ª inversión", "k": "chord", "root": [0, 0], "q": "maj", "inv": 2}
-    ]
-   },
-   {"h": "Cómo reconocerlas"},
-   {
-    "p": "En estado fundamental las notas están igual de separadas, una tecla blanca sí y otra no. En una inversión aparece un hueco más grande, y **la nota de arriba del hueco es la fundamental**. Dedos de la derecha: fundamental 1-3-5, 1.ª inversión 1-2-5 y 2.ª inversión 1-3-5."
-   },
-   {
-    "ex": [
-     {"l": "Do–Fa–La: es Fa", "k": "chord", "root": [3, 0], "q": "maj", "inv": 2},
-     {"l": "Do–Mi–La: es Lam", "k": "chord", "root": [5, 0], "q": "min", "inv": 1}
-    ]
-   },
-   {"h": "Enlazar acordes: la regla de oro"},
-   {
-    "p": "Para pasar de un acorde a otro como un pianista, **las notas comunes se quedan quietas y las demás van a la nota más cercana**. La mano casi no se mueve y los acordes suenan unidos, como voces que cantan. A esto se le llama **conducción de voces**."
-   },
-   {
-    "ex": [
-     {"l": "Saltando", "k": "prog", "key": 0, "steps": [["I", [60, 64, 67]], ["V", [67, 71, 74]], ["vi", [69, 72, 76]], ["IV", [65, 69, 72]]]},
-     {"l": "Con inversiones", "k": "prog", "key": 0, "steps": [["I", [64, 67, 72]], ["V", [62, 67, 71]], ["vi", [64, 69, 72]], ["IV", [65, 69, 72]]]}
-    ]
-   },
-   {"h": "El acorde con barra"},
-   {
-    "p": "**Do/Mi** significa «Do con Mi en el bajo»: la mano izquierda toca Mi en vez de Do. Sirve para que el bajo camine nota a nota, como en el bajo descendente: Do – Sol/Si – Lam – Do/Sol…"
-   },
-   {"ex": [{"l": "Bajo descendente", "k": "music", "cfg": {"prog": "baja", "key": 0, "lh": "red", "rh": "partido", "bpm": 72}}]}
-  ]
- },
- {
-  "id": "cuatro",
-  "title": "Acordes de cuatro notas y otros colores",
-  "summary": "Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.",
-  "level": 13,
-  "body": [
-   {
-    "p": "Si apilas una tercera más sobre la tríada salen los acordes de **séptima**, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:"
-   },
-   {
-    "table": {
-     "head": ["Acorde", "Notas en Do", "Carácter"],
-     "rows": [
-      ["Domaj7 (Cmaj7)", "Do–Mi–Sol–Si", "soñador"],
-      ["Do7 (C7)", "Do–Mi–Sol–Si♭", "tenso, de blues"],
-      ["Dom7 (Cm7)", "Do–Mi♭–Sol–Si♭", "suave, melancólico"],
-      ["Dom7♭5 (Cø)", "Do–Mi♭–Sol♭–Si♭", "inquieto"]
-     ]
-    }
-   },
-   {
-    "ex": [
-     {"l": "Domaj7", "k": "chord", "root": [0, 0], "q": "maj7", "inv": 0},
-     {"l": "Do7", "k": "chord", "root": [0, 0], "q": "dom7", "inv": 0},
-     {"l": "Dom7", "k": "chord", "root": [0, 0], "q": "m7", "inv": 0},
-     {"l": "Dom7♭5", "k": "chord", "root": [0, 0], "q": "m7b5", "inv": 0}
-    ]
-   },
-   {"p": "El 7 a secas se llama **de dominante**: se forma solo sobre el quinto grado (Sol7 en Do) y es el que más empuja hacia la casa."},
-   {"h": "La familia con séptimas"},
-   {"p": "Con cuatro notas saltando una tecla blanca sobre cada grado de Do salen Domaj7, Rem7, Mim7, Famaj7, Sol7, Lam7 y Siø (Si–Re–Fa–La)."},
-   {
-    "ex": [
-     {
-      "l": "La familia de Do con séptimas",
-      "k": "prog",
-      "key": 0,
-      "steps": [["Imaj7"], ["ii7"], ["iii7"], ["IVmaj7"], ["V7"], ["vi7"]],
-      "smooth": true
-     },
-     {"l": "ii–V–I de jazz", "k": "prog", "key": 0, "steps": [["ii7"], ["V7"], ["Imaj7"]], "smooth": true}
-    ]
-   },
-   {"h": "Más colores"},
-   {
-    "p": "Sin llegar a la séptima también puedes añadir notas: **add9** suma la novena, que es la segunda una octava más arriba (el brillo del pop moderno), y **6** suma la sexta (Do–Mi–Sol–La, un sonido retro). Los **sus** cambian la tercera por la segunda o la cuarta y suelen resolver en el acorde normal."
-   },
-   {
-    "ex": [
-     {"l": "Doadd9", "k": "chord", "root": [0, 0], "q": "add9", "inv": 0},
-     {"l": "Do6", "k": "chord", "root": [0, 0], "q": "six", "inv": 0},
-     {"l": "Sus4 → Do", "k": "prog", "key": 0, "steps": [["Isus4"], ["I"], ["Isus4"], ["I"]]}
-    ]
-   }
-  ]
- },
- {
   "id": "grados",
   "title": "Grados, funciones y cadencias",
   "summary": "Por qué unos acordes suenan a casa y otros a tensión, y qué significan los números romanos.",
@@ -574,50 +478,46 @@
   ]
  },
  {
-  "id": "progresiones",
-  "title": "Progresiones que funcionan",
-  "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
-  "level": 17,
+  "id": "inversiones",
+  "title": "Inversiones y cómo enlazar acordes",
+  "summary": "Cambiar el orden de las notas para mover la mano lo mínimo, y qué significa Do/Mi.",
+  "level": 7,
   "body": [
    {
-    "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"
-   },
-   {"progs": true},
-   {"h": "Acordes prestados"},
-   {"p": "Un acorde **prestado** viene de la tonalidad menor del mismo nombre (Do menor si estás en Do mayor) y da un golpe de emoción:"},
-   {
-    "li": [
-     {
-      "t": "**El iv menor.** Fa → Fam → Do: nostalgia pura.",
-      "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["IV"], ["iv"], ["I"]], "smooth": true}]
-     },
-     {
-      "t": "**El ♭VII.** Si♭ en Do: rock de estadio.",
-      "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["bVII"], ["IV"], ["I"]], "smooth": true}]
-     },
-     {
-      "t": "**El ♭VI.** La♭ en Do: épico, de banda sonora.",
-      "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["bVI"], ["bVII"], ["I"]], "smooth": true}]
-     }
-    ]
-   },
-   {"h": "Dominantes secundarios"},
-   {
-    "p": "Cualquier acorde puede tener «su propio V»: un acorde mayor con séptima una quinta por encima, que empuja hacia él. Mi7 lleva a Lam y Re7 lleva a Sol."
-   },
-   {
-    "ex": [{"l": "Do – Mi7 – Lam – Re7 – Sol7 – Do", "k": "prog", "key": 0, "steps": [["I"], ["III7"], ["vi"], ["II7"], ["V7"], ["I"]], "smooth": true}]
-   },
-   {"h": "La cadencia andaluza y el bajo pedal"},
-   {
-    "p": "La **cadencia andaluza** baja por grados en menor, i – ♭VII – ♭VI – V (Lam – Sol – Fa – Mi), y termina en un V mayor que pide volver a empezar. Con un **bajo pedal**, la izquierda mantiene la tónica mientras arriba cambian los acordes, y crea suspense."
+    "p": "Un acorde no tiene por qué tocarse con la fundamental abajo. Una **inversión** es el mismo acorde con otra nota abajo: Do–Mi–Sol, Mi–Sol–Do y Sol–Do–Mi son todos Do mayor."
    },
    {
     "ex": [
-     {"l": "Cadencia andaluza", "k": "music", "cfg": {"prog": "andaluza", "key": 9, "lh": "oct", "rh": "sinc", "bpm": 96}},
-     {"l": "Bajo pedal", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "pedal", "rh": "arpeg", "bpm": 76}}
+     {"l": "Estado fundamental", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0},
+     {"l": "1.ª inversión", "k": "chord", "root": [0, 0], "q": "maj", "inv": 1},
+     {"l": "2.ª inversión", "k": "chord", "root": [0, 0], "q": "maj", "inv": 2}
     ]
-   }
+   },
+   {"h": "Cómo reconocerlas"},
+   {
+    "p": "En estado fundamental las notas están igual de separadas, una tecla blanca sí y otra no. En una inversión aparece un hueco más grande, y **la nota de arriba del hueco es la fundamental**. Dedos de la derecha: fundamental 1-3-5, 1.ª inversión 1-2-5 y 2.ª inversión 1-3-5."
+   },
+   {
+    "ex": [
+     {"l": "Do–Fa–La: es Fa", "k": "chord", "root": [3, 0], "q": "maj", "inv": 2},
+     {"l": "Do–Mi–La: es Lam", "k": "chord", "root": [5, 0], "q": "min", "inv": 1}
+    ]
+   },
+   {"h": "Enlazar acordes: la regla de oro"},
+   {
+    "p": "Para pasar de un acorde a otro como un pianista, **las notas comunes se quedan quietas y las demás van a la nota más cercana**. La mano casi no se mueve y los acordes suenan unidos, como voces que cantan. A esto se le llama **conducción de voces**."
+   },
+   {
+    "ex": [
+     {"l": "Saltando", "k": "prog", "key": 0, "steps": [["I", [60, 64, 67]], ["V", [67, 71, 74]], ["vi", [69, 72, 76]], ["IV", [65, 69, 72]]]},
+     {"l": "Con inversiones", "k": "prog", "key": 0, "steps": [["I", [64, 67, 72]], ["V", [62, 67, 71]], ["vi", [64, 69, 72]], ["IV", [65, 69, 72]]]}
+    ]
+   },
+   {"h": "El acorde con barra"},
+   {
+    "p": "**Do/Mi** significa «Do con Mi en el bajo»: la mano izquierda toca Mi en vez de Do. Sirve para que el bajo camine nota a nota, como en el bajo descendente: Do – Sol/Si – Lam – Do/Sol…"
+   },
+   {"ex": [{"l": "Bajo descendente", "k": "music", "cfg": {"prog": "baja", "key": 0, "lh": "red", "rh": "partido", "bpm": 72}}]}
   ]
  },
  {
@@ -721,6 +621,109 @@
       "you": "R",
       "scale": true
      }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cuatro",
+  "title": "Acordes de cuatro notas y otros colores",
+  "summary": "Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.",
+  "level": 13,
+  "body": [
+   {
+    "p": "Si apilas una tercera más sobre la tríada salen los acordes de **séptima**, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:"
+   },
+   {
+    "table": {
+     "head": ["Acorde", "Notas en Do", "Carácter"],
+     "rows": [
+      ["Domaj7 (Cmaj7)", "Do–Mi–Sol–Si", "soñador"],
+      ["Do7 (C7)", "Do–Mi–Sol–Si♭", "tenso, de blues"],
+      ["Dom7 (Cm7)", "Do–Mi♭–Sol–Si♭", "suave, melancólico"],
+      ["Dom7♭5 (Cø)", "Do–Mi♭–Sol♭–Si♭", "inquieto"]
+     ]
+    }
+   },
+   {
+    "ex": [
+     {"l": "Domaj7", "k": "chord", "root": [0, 0], "q": "maj7", "inv": 0},
+     {"l": "Do7", "k": "chord", "root": [0, 0], "q": "dom7", "inv": 0},
+     {"l": "Dom7", "k": "chord", "root": [0, 0], "q": "m7", "inv": 0},
+     {"l": "Dom7♭5", "k": "chord", "root": [0, 0], "q": "m7b5", "inv": 0}
+    ]
+   },
+   {"p": "El 7 a secas se llama **de dominante**: se forma solo sobre el quinto grado (Sol7 en Do) y es el que más empuja hacia la casa."},
+   {"h": "La familia con séptimas"},
+   {"p": "Con cuatro notas saltando una tecla blanca sobre cada grado de Do salen Domaj7, Rem7, Mim7, Famaj7, Sol7, Lam7 y Siø (Si–Re–Fa–La)."},
+   {
+    "ex": [
+     {
+      "l": "La familia de Do con séptimas",
+      "k": "prog",
+      "key": 0,
+      "steps": [["Imaj7"], ["ii7"], ["iii7"], ["IVmaj7"], ["V7"], ["vi7"]],
+      "smooth": true
+     },
+     {"l": "ii–V–I de jazz", "k": "prog", "key": 0, "steps": [["ii7"], ["V7"], ["Imaj7"]], "smooth": true}
+    ]
+   },
+   {"h": "Más colores"},
+   {
+    "p": "Sin llegar a la séptima también puedes añadir notas: **add9** suma la novena, que es la segunda una octava más arriba (el brillo del pop moderno), y **6** suma la sexta (Do–Mi–Sol–La, un sonido retro). Los **sus** cambian la tercera por la segunda o la cuarta y suelen resolver en el acorde normal."
+   },
+   {
+    "ex": [
+     {"l": "Doadd9", "k": "chord", "root": [0, 0], "q": "add9", "inv": 0},
+     {"l": "Do6", "k": "chord", "root": [0, 0], "q": "six", "inv": 0},
+     {"l": "Sus4 → Do", "k": "prog", "key": 0, "steps": [["Isus4"], ["I"], ["Isus4"], ["I"]]}
+    ]
+   }
+  ]
+ },
+ {
+  "id": "progresiones",
+  "title": "Progresiones que funcionan",
+  "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
+  "level": 17,
+  "body": [
+   {
+    "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"
+   },
+   {"progs": true},
+   {"h": "Acordes prestados"},
+   {"p": "Un acorde **prestado** viene de la tonalidad menor del mismo nombre (Do menor si estás en Do mayor) y da un golpe de emoción:"},
+   {
+    "li": [
+     {
+      "t": "**El iv menor.** Fa → Fam → Do: nostalgia pura.",
+      "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["IV"], ["iv"], ["I"]], "smooth": true}]
+     },
+     {
+      "t": "**El ♭VII.** Si♭ en Do: rock de estadio.",
+      "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["bVII"], ["IV"], ["I"]], "smooth": true}]
+     },
+     {
+      "t": "**El ♭VI.** La♭ en Do: épico, de banda sonora.",
+      "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["bVI"], ["bVII"], ["I"]], "smooth": true}]
+     }
+    ]
+   },
+   {"h": "Dominantes secundarios"},
+   {
+    "p": "Cualquier acorde puede tener «su propio V»: un acorde mayor con séptima una quinta por encima, que empuja hacia él. Mi7 lleva a Lam y Re7 lleva a Sol."
+   },
+   {
+    "ex": [{"l": "Do – Mi7 – Lam – Re7 – Sol7 – Do", "k": "prog", "key": 0, "steps": [["I"], ["III7"], ["vi"], ["II7"], ["V7"], ["I"]], "smooth": true}]
+   },
+   {"h": "La cadencia andaluza y el bajo pedal"},
+   {
+    "p": "La **cadencia andaluza** baja por grados en menor, i – ♭VII – ♭VI – V (Lam – Sol – Fa – Mi), y termina en un V mayor que pide volver a empezar. Con un **bajo pedal**, la izquierda mantiene la tónica mientras arriba cambian los acordes, y crea suspense."
+   },
+   {
+    "ex": [
+     {"l": "Cadencia andaluza", "k": "music", "cfg": {"prog": "andaluza", "key": 9, "lh": "oct", "rh": "sinc", "bpm": 96}},
+     {"l": "Bajo pedal", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "pedal", "rh": "arpeg", "bpm": 76}}
     ]
    }
   ]

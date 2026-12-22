@@ -5,6 +5,7 @@ import { LEFT, RIGHT } from '../src/music/patterns';
 import { buildSequence, notesOf, type MusicConfig } from '../src/music/sequence';
 import { chordName, parseRoman, tonic } from '../src/music/theory';
 import { GAMES } from '../src/state/games';
+import { gameFor } from '../src/state/session';
 import legacy from '../src/state/legacy-steps.json';
 
 const examples = (b: Block[]): Example[] => b.flatMap(x => ('ex' in x ? x.ex : 'li' in x ? x.li.flatMap(l => l.ex || []) : []));
@@ -47,6 +48,19 @@ describe('contenido', () => {
     }
     expect(new Set(ALL_STEPS.map(x => sheetFor(x.step.music)?.id).filter(Boolean)).size).toBeGreaterThan(7);
   });
+  test('la ruta no cansa: como mucho dos pasos seguidos sin tocar, y ningún título repetido', () => {
+    for (const l of LEVELS) { let run = 0; for (const x of l.steps) { run = x.kind === 'learn' || x.kind === 'listen' ? run + 1 : 0; expect(run, `nivel ${l.n}, ${x.id}`).toBeLessThanOrEqual(2) } }
+    const titles = ALL_STEPS.map(x => x.step.title); expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
+  });
+  test('la sesión diaria no pide un juego antes de que la ruta lo presente', () => {
+    const first = (g: string, lv?: string) => ALL_STEPS.find(x => x.step.quiz?.game === g && (!lv || x.step.quiz.level === lv))?.level.n;
+    for (let l = 1; l <= 17; l++) for (let d = 1; d < 29; d++) {
+      const g = gameFor(l, `2026-01-${String(d).padStart(2, '0')}`);
+      expect(first(g.game), `${g.game} en el nivel ${l}`).toBeLessThanOrEqual(Math.max(l, 2));
+      expect(first(g.game, g.level) ?? 0, `${g.game} ${g.level} en el nivel ${l}`).toBeLessThanOrEqual(Math.max(l, 2));
+    }
+  });
+  test('la teoría va en el orden de la ruta', () => { const n = CHAPTERS.map(c => c.level); expect(n).toEqual([...n].sort((x, y) => x - y)) });
   test('los enlaces a teoría y los retos existen', () => {
     const ch = new Set(CHAPTERS.map(c => c.id));
     for (const { step } of ALL_STEPS) {

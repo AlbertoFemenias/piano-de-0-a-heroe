@@ -22,7 +22,7 @@ export function gameFor(level: number, day: string): { game: GameId; level: Game
   if (level >= 3) menu.push({ game: 'oido', level: level >= 14 ? 'C' : 'A' }, { game: 'construye', level: level >= 14 ? 'C' : level >= 8 ? 'B' : 'A' });
   if (level >= 7) menu.push({ game: 'nombra', level: level >= 8 ? 'B' : 'A' });
   if (level >= 8) menu.push({ game: 'conduccion', level: 'A' });
-  if (level >= 7) menu.push({ game: 'progresiones', level: level >= 16 ? 'B' : 'A' });
+  if (level >= 7) menu.push({ game: 'progresiones', level: level >= 17 ? 'B' : 'A' });
   const n = Number(day.replace(/-/g, '')) % 9973;
   return menu[n % menu.length];
 }

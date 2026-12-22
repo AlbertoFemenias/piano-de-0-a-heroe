@@ -121,7 +121,7 @@ export function checkBuild(q: ChordQ, sel: number[], nameOf: (m: number) => stri
     return { ok: false, good, bad, text: parts.join(' ') };
   }
   const low = q.tones[q.inv % q.tones.length].pc;
-  if (mod(v[0], 12) !== low) return { ok: false, good, bad: [v[0]], text: `Las notas están bien, pero abajo tiene que quedar ${nameOf(60 + low)}: ${INVERSIONS[q.inv]}.` };
+  if (mod(v[0], 12) !== low) return { ok: false, good, bad: [v[0]], text: `Las notas están bien, pero abajo tiene que quedar ${nameOf(60 + low)}${q.inv ? `: ${INVERSIONS[q.inv]}` : ', la nota que da nombre al acorde'}.` };
   return { ok: true, good, bad: [], text: `${q.answer}: ${names(q.tones.map(label))}.` };
 }
 export function checkVoice(q: VoiceQ, sel: number[], nameOf: (m: number) => string): Verdict {

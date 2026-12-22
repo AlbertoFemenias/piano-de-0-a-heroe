@@ -101,7 +101,7 @@ export function Game({ game, level, target, onPass }: { game: GameId; level: Gam
   if (passed && a) return <div class="game"><div class="result"><p class="huge">{target.n} de {target.n}</p><h2>Reto superado</h2><p>{a.text}</p><button class="btn sun" onClick={onPass}>{isDone((target as { stepId: string }).stepId) ? 'Siguiente paso' : 'Continuar'}</button></div></div>;
 
   const total = target.n, prompt =
-    x.game === 'construye' ? <><h2>Toca {chordName(x.chord)}</h2><p>{QUALITY(x.chord.q)}, en {INVERSIONS[x.inv]}</p></>
+    x.game === 'construye' ? <><h2>Toca {chordName(x.chord)}</h2><p>{QUALITY(x.chord.q)}, {level === 'B' ? `en ${INVERSIONS[x.inv]}` : `con ${chordName({ ...x.chord, q: 'maj' })} abajo`}</p></>
       : x.game === 'nombra' ? <h2>¿Qué acorde es?</h2>
         : x.game === 'oido' ? <h2>¿Cómo suena?</h2>
           : x.game === 'progresiones' ? <h2>¿Qué progresión es?</h2>

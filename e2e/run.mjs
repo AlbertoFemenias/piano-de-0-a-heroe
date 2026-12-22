@@ -33,6 +33,7 @@ for (const l of route.levels) for (const s of l.steps) {
 await go('paso-impro'); await click('Lo tengo'); ok((await state()).done.impro, 'marcar un paso');
 ok((await text('.read h1')) === 'El mapa del teclado', 'pasa al siguiente');
 await click('Deshacer'); ok(!(await state()).done.impro, 'deshacer');
+await go('paso-retoear'); await click('Saltar por ahora'); ok((await text('.read h1')) === 'Los cuatro acordes' && !(await state()).done.retoear, 'un reto se puede saltar sin darlo por hecho');
 await go('paso-dedos'); ok((await p.$$('.hands3 svg')).length === 2, 'dibujo de las manos');
 await go('paso-balada158'); await p.click('.play.big'); await wait(4500); ok(await p.$('.k[data-f]'), 'número de dedo en la tecla'); await click('Dedos'); await wait(300); ok(!(await p.$('.k[data-f]')), 'quitar los dedos'); await click('Dedos'); await p.click('.play.big');
 // Tempo: una vuelta entera con mi mano se guarda al darlo por bueno.
@@ -101,7 +102,7 @@ await p.reload(); await wait(600); ok((await text('.rep b')) === 'Prueba', 'la j
 
 await go('ajustes'); await click('Copiar mi código'); const code = await p.$eval('textarea', e => e.value); ok(code.startsWith('PIANO2.'), 'código');
 await click('Borrar mi progreso'); await click('Sí, borrar'); ok(!Object.keys((await state()).done).length, 'borrar'); 
-await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === 6, 'cargar código');
+await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === route.levels[0].steps.length + 1, 'cargar código');
 await go('noexiste'); ok((await text('h1')) === 'Esta página no existe', 'enlace roto');
 
 await p.evaluate(() => navigator.serviceWorker?.ready); await wait(2500); await p.setOfflineMode(true); await p.reload(); await wait(1500);

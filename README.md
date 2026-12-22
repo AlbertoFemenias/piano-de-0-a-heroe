@@ -39,7 +39,7 @@ TypeScript, Preact con signals y Vite. En producción solo viajan Preact y el c�
 
 - **El `id` de cada paso no se cambia nunca**: es la clave con la que cada persona guarda su progreso.
 - **El último paso de un nivel es una pieza**: es lo que entra en el repertorio. Una prueba lo comprueba.
-- **Nada se usa antes de explicarse.** Los números romanos no se ven hasta el nivel 6.
+- **Nada se usa antes de explicarse.** Los números romanos no se ven hasta el nivel 6. Como mucho, dos pasos seguidos sin tocar.
 - El estado se guarda en `localStorage`, en `piano-heroe.v2` (el nombre anterior de la app: no se cambia para no perder el progreso de nadie). `normalize()` completa los campos que falten y `fromLegacy()` trae el progreso del prototipo.
 
 ### El reproductor

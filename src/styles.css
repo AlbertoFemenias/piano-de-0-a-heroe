@@ -110,7 +110,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .items li::before{content:'';position:absolute;left:0;top:.62em;width:12px;height:7px;border-radius:9px;background:var(--red)}
 ol.items li{counter-increment:i;padding-left:30px}ol.items li::before{content:counter(i);background:none;color:var(--red);font:750 18px/1.35 var(--head);top:0;height:auto;width:auto}
 .goal{width:100%;background:var(--soft);padding:14px 18px;font-weight:550}.goal b{color:var(--red);margin-right:4px}
-.next{width:100%;padding-top:4px}
+.next{width:100%;padding-top:4px}.next.quiet{position:static!important;margin-left:-10px}
 .field:has(>.perf),.field.demo{display:flex;flex-direction:column}.field>.perf{flex:1}
 @media(max-width:999px){
   .step .perf .stage{min-height:0}.step>.field .perf .roll{height:0;flex:none}.step>.field .perf{height:auto}.step>.field .now{display:none}
