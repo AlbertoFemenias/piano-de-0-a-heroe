@@ -8,6 +8,7 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build && node scripts/sw.mjs",
+    "publish-web": "npm run build && node scripts/docs.mjs",
     "preview": "vite preview --port 4173",
     "e2e": "node e2e/run.mjs"
   },

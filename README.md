@@ -50,7 +50,12 @@ Las notas de una vuelta se calculan de una vez, con una semilla, y de ahí beben
 
 ## Publicar en GitHub Pages
 
-`.github/workflows/pages.yml` prueba, compila y publica cada cambio en `main`. Antes de fusionar esta rama hay que elegir **Settings → Pages → Source: GitHub Actions**; con la publicación directa desde la rama, la web se vería vacía.
+La web se sirve desde la carpeta `docs/` de la rama `producto` (Settings → Pages → Deploy from a branch). Para publicar cambios:
+
+```sh
+npm test && npm run publish-web   # compila y copia el resultado en docs/
+git add -A && git commit && git push
+```
 
 ## Créditos
 
