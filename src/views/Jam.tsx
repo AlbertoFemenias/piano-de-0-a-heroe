@@ -89,7 +89,7 @@ export function Create() {
   return <div class="jam">
     <div class="wrap head"><h1>Jam</h1><Tabs on="crear" /></div>
     <section class="wrap maker">
-      <h2>Tus acordes</h2>
+      <div class="row"><h2>Tus acordes</h2><PlayButton player={player} onPlay={play} /></div>
       <ol class="toks">{toks.map((t, i) => <li key={i} aria-current={player.chord.value % Math.max(1, toks.length) === i && player.active.value}><b>{nameOf(t)}</b><small>{romanText(t)}</small>{toks.length > 1 && <button aria-label={`Quitar ${nameOf(t)}`} onClick={() => own(toks.filter((_, j) => j !== i))}><Icon n="close" s={14} /></button>}</li>)}</ol>
       <div class="add"><span>Añadir</span>{(min ? MIN : MAJ).map(t => <button key={t} disabled={toks.length >= 16} onClick={() => own([...toks, t])}>{nameOf(t)}<small>{romanText(t)}</small></button>)}
         <span>Prestados</span>{(min ? BMIN : BMAJ).map(t => <button key={t} class="bor" disabled={toks.length >= 16} onClick={() => own([...toks, t])}>{nameOf(t)}<small>{romanText(t)}</small></button>)}</div>

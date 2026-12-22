@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { ALL_STEPS, LEVELS, pieceOf, type GameId, type GameLevel } from '../src/content';
-import { addDays, blank, exportCode, fromLegacy, importCode, normalize, streakOf } from '../src/state/store';
+import { addDays, blank, completeStep, replaceState, saveTempo, state, exportCode, fromLegacy, importCode, normalize, streakOf } from '../src/state/store';
 import { checkBuild, checkRhythm, checkVoice, chordKeys, GAMES, makeQuestion, review, weight, type ChordQ, type VoiceQ } from '../src/state/games';
 import { gameFor, nextStep, sessionFor } from '../src/state/session';
 import { noteName } from '../src/music/theory';
@@ -35,6 +35,15 @@ describe('sesión de hoy', () => {
   test('el primer día es solo tocar', () => {
     const it = sessionFor({ ...blank(), started: true }, '2026-01-05');
     expect(it.map(i => i.role)).toEqual(['new', 'new']); expect(it[0].id).toBe('impro');
+  });
+  test('el calentamiento recuerda a qué tempo salió', () => {
+    const s = doneUpTo(6), w = sessionFor(s, '2026-01-05')[0], id = w.id.replace('warm-', '');
+    expect(sessionFor({ ...s, tempos: { [id]: { last: 41, best: 41 } } }, '2026-01-05')[0].reason).toMatch(/41 ppm/);
+  });
+  test('repasar un paso hecho no cambia por dónde vas', () => {
+    const s = doneUpTo(6); replaceState({ ...s, last: 'curso1-4' }); completeStep('impro');
+    expect(state.value.last).toBe('curso1-4'); expect(nextStep(state.value)?.level.n).toBe(6);
+    saveTempo('impro', 60); saveTempo('impro', 50); expect(state.value.tempos.impro).toEqual({ last: 50, best: 60 });
   });
   test('después: calentar, novedad, entrenar y tocar por gusto', () => {
     const it = sessionFor(doneUpTo(6), '2026-01-05');

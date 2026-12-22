@@ -31,11 +31,11 @@ export function Home() {
     </section>
 
     <section class="wrap how">
-      <h2>Cada día, una sesión corta con principio y final</h2>
+      <h2>Siempre sabes qué tocar a continuación</h2>
       <ol>
         <li><b>Calientas</b> con una pieza que ya sabes, para no olvidarla.</li>
-        <li><b>Aprendes</b> uno o dos pasos nuevos. Las notas caen sobre el teclado; tú eliges qué mano tocas y la app hace la otra.</li>
-        <li><b>Entrenas</b> dos minutos de oído, acordes o ritmo. Lo que te cuesta vuelve antes.</li>
+        <li><b>Aprendes</b> uno o dos pasos nuevos. Las notas caen sobre el teclado; tú eliges qué mano tocas y la app hace la otra. Se guarda a qué tempo te sale.</li>
+        <li><b>Entrenas</b> un rato de oído, acordes o ritmo. Lo que te cuesta vuelve antes.</li>
         <li><b>Disfrutas</b> improvisando sobre una banda que no se cansa.</li>
       </ol>
     </section>
@@ -54,7 +54,7 @@ export function Home() {
 
     <section class="wrap faq">
       <h2>Antes de empezar</h2>
-      <details><summary>¿Necesito saber algo?</summary><p>No. El primer nivel empieza en las teclas negras, donde nada suena mal. Si ya tocas, dilo al empezar y entrarás más adelante.</p></details>
+      <details><summary>¿Necesito saber algo?</summary><p>No. El primer nivel empieza en las teclas negras, donde nada suena mal. Si ya tocas, puedes entrar directamente en el nivel que quieras.</p></details>
       <details><summary>¿Qué piano hace falta?</summary><p>Cualquiera: acústico, digital o un teclado de 49 teclas o más. No hay que conectar nada. Si hoy no tienes uno a mano, puedes tocar en la pantalla o con las letras del ordenador.</p></details>
       <details><summary>¿Leeré partituras?</summary><p>No es el camino de esta app. Aquí se toca con acordes, patrones y oído, como en una banda. Si más adelante quieres leer, llegarás entendiendo la música.</p></details>
       <details><summary>¿La app escucha lo que toco?</summary><p>No usa el micrófono. Tú decides cuándo un paso está listo, con un objetivo concreto en cada uno. En los juegos de acordes, oído y ritmo sí te corrige.</p></details>

@@ -3,7 +3,7 @@ import { GAMES, LEVEL_NAMES } from '../state/games';
 import { GAME_TITLES } from '../state/session';
 import { state, today } from '../state/store';
 import { Icon } from '../ui/icons';
-import { back } from '../ui/router';
+import { leave } from '../ui/router';
 import { Game } from './Game';
 import { Missing } from './Step';
 
@@ -23,7 +23,7 @@ export function GameView({ id }: { id: string }) {
   const [g, l] = id.split('-') as [GameId, GameLevel];
   if (!GAMES[g]?.levels[l]) return <Missing />;
   return <article class="step solo" data-kind="quiz">
-    <header class="bar"><button class="ic" aria-label="Salir del juego" onClick={() => back('entrenar')}><Icon n="close" /></button><p class="where">{GAME_TITLES[g]}, {LEVEL_NAMES[l].toLowerCase()}</p></header>
+    <header class="bar"><button class="ic" aria-label="Salir del juego" onClick={() => leave('entrenar')}><Icon n="close" /></button><p class="where">{GAME_TITLES[g]}, {LEVEL_NAMES[l].toLowerCase()}</p></header>
     <div class="field quizfield"><Game key={id} game={g} level={l} target={{ kind: 'round', n: 8 }} /></div>
   </article>;
 }

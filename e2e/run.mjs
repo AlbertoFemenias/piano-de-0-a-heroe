@@ -18,9 +18,9 @@ await p.setViewport({ width: 390, height: 844 });
 await p.goto(URL); await wait(1500);
 ok((await text('h1'))?.includes('Aprende piano'), 'portada');
 await p.click('.play'); await wait(1500); ok(await lit() > 3, 'la portada suena y marca la escala');
-await click('Empezar'); await click('Empiezo de cero'); await click('Entendido'); await click('15 minutos');
-ok((await text('h1')) === 'Tu sesión de hoy', 'bienvenida lleva a Hoy');
-await click('Empezar'); ok((await text('.read h1')) === 'Tu primera improvisación', 'la sesión abre el primer paso');
+await click('Empezar'); await click('Ya toco'); ok((await text('h1')) === 'La ruta', 'elegir nivel');
+await go('empezar'); await click('Empezar a tocar'); ok((await text('.read h1')) === 'Tu primera improvisación', 'empieza tocando');
+await go('hoy'); ok((await text('h1')) === 'Tu sesión de hoy', 'hoy'); await click('Empezar'); ok((await text('.read h1')) === 'Tu primera improvisación', 'la sesión abre el primer paso');
 
 for (const l of route.levels) for (const s of l.steps) {
   await go('paso-' + s.id);
@@ -33,6 +33,16 @@ for (const l of route.levels) for (const s of l.steps) {
 await go('paso-impro'); await click('Lo tengo'); ok((await state()).done.impro, 'marcar un paso');
 ok((await text('.read h1')) === 'El mapa del teclado', 'pasa al siguiente');
 await click('Deshacer'); ok(!(await state()).done.impro, 'deshacer');
+// Tempo: una vuelta entera con mi mano se guarda al darlo por bueno.
+await go('hoy'); await go('paso-curso2-0'); ok(await p.$eval('.k[data-mid]', e => e.dataset.m) === '60', 'Do central marcado');
+{ const st = route.levels.flatMap(l => l.steps).find(s => s.id === 'curso2-0');
+  await click('Derecha'); for (let i = 0; i < 20 && !(await p.$eval('[aria-label="Más rápido"]', e => e.disabled)); i++) await p.click('[aria-label="Más rápido"]');
+  await p.click('.play.big'); await p.waitForFunction(() => /ppm/.test(document.querySelector('.next .btn').textContent), { timeout: 60000 }).catch(() => ok(false, 'el botón dice el tempo')); await p.click('.play.big'); await wait(100);
+  await click('Lo tengo a'); ok(/a \d+ ppm/.test(await text('.toast')), 'aviso con tempo'); const t = (await state()).tempos['curso2-0']; ok(t?.last > st.music.bpm, 'tempo guardado ' + JSON.stringify(t));
+  await click('Anterior'); ok((await text('.read h1')) === st.title && /Tu tempo/.test(await text('.tempo')), 'volver al paso anterior y ver el tempo');
+  await p.click('.bar .ic'); await wait(100); ok((await text('h1')) === 'Tu sesión de hoy', 'la X sale aunque haya recorrido varios pasos');
+  await go('paso-rumba-x'); await go('paso-curso2-0'); await p.click('button.where'); await wait(150); ok(await p.$('dialog[open]'), 'panel de niveles'); await click('Tu primera improvisación'); ok((await text('.read h1')) === 'Tu primera improvisación' && !(await p.$('dialog[open]')), 'saltar desde el panel');
+  await go('ruta'); await p.click('.jump a:nth-child(12)'); await wait(100); ok((await text('h1')).startsWith('12.'), 'fila de niveles'); await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('piano-heroe.v2')); void s }) }
 for (const s of route.levels[0].steps) { await go('paso-' + s.id); await click('Lo tengo') }
 ok((await text('.levelend h1')) === 'Nivel 1 terminado', 'fin de nivel'); await click('Tocar la pieza'); ok(await p.$('.step.piece .perf'), 'pieza');
 await go('hoy'); ok((await text('.rep b'))?.includes('Improvisación'), 'repertorio');
@@ -75,7 +85,7 @@ await p.reload(); await wait(600); ok((await text('.rep b')) === 'Prueba', 'la j
 
 await go('ajustes'); await click('Copiar mi código'); const code = await p.$eval('textarea', e => e.value); ok(code.startsWith('PIANO2.'), 'código');
 await click('Borrar mi progreso'); await click('Sí, borrar'); ok(!Object.keys((await state()).done).length, 'borrar'); 
-await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === 4, 'cargar código');
+await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === 5, 'cargar código');
 await go('noexiste'); ok((await text('h1')) === 'Esta página no existe', 'enlace roto');
 
 await p.evaluate(() => navigator.serviceWorker?.ready); await wait(2500); await p.setOfflineMode(true); await p.reload(); await wait(1500);

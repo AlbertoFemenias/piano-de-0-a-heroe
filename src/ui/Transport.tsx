@@ -29,12 +29,13 @@ export function PlayButton({ player, onPlay, big }: { player: Player; onPlay: ()
     {st === 'preparing' && pianoState.value === 'loading' ? <span class="load">{Math.round(pianoProgress.value * 100)}<small>%</small></span> : <Icon n={on ? 'stop' : 'play'} s={big ? 30 : 24} />}
   </button>;
 }
-export function Toggles({ player, guide = true }: { player: Player; guide?: boolean }) {
+export function Toggles({ player, guide = true, climb = false }: { player: Player; guide?: boolean; climb?: boolean }) {
   const s = settings.value;
   return <div class="toggles">
-    <button class="ic" aria-pressed={player.metro.value} aria-label="Metrónomo" title="Metrónomo" onClick={() => { player.metro.value = !player.metro.value }}><Icon n="metro" /></button>
-    {player.hasDrums && <button class="ic" aria-pressed={player.drums.value} aria-label="Batería" title="Batería" onClick={() => { player.drums.value = !player.drums.value }}><Icon n="tambor" /></button>}
-    {guide && <button class="ic" aria-pressed={s.guide} aria-label="Oír bajito lo que me toca" title="Oír bajito lo que me toca" onClick={() => { setSettings({ guide: !s.guide }); player.guide.value = !s.guide }}><Icon n="guia" /></button>}
+    <button class="ic" aria-pressed={player.metro.value} title="Metrónomo" onClick={() => { player.metro.value = !player.metro.value }}><Icon n="metro" /><span>Clic</span></button>
+    {player.hasDrums && <button class="ic" aria-pressed={player.drums.value} title="Batería" onClick={() => { player.drums.value = !player.drums.value }}><Icon n="tambor" /><span>Batería</span></button>}
+    {guide && <button class="ic" aria-pressed={s.guide} title="Oír bajito lo que me toca" onClick={() => { setSettings({ guide: !s.guide }); player.guide.value = !s.guide }}><Icon n="guia" /><span>Guía</span></button>}
+    {climb && <button class="ic" aria-pressed={player.climb.value} title="Sube un 5 % cada dos vueltas, hasta la velocidad normal" onClick={() => { player.climb.value = !player.climb.value }}><Icon n="subir" /><span>Subir</span></button>}
   </div>;
 }
 /** Los acordes en orden. Tocar uno repite solo ese tramo; tocar otro lo alarga hasta él. */

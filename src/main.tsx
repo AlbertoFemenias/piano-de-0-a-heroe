@@ -5,7 +5,8 @@ import { setSound } from './audio/engine';
 import { current, stopAll } from './audio/player';
 import { addPractice, exportCode, settings, state, storageWorks } from './state/store';
 import { installComputerKeys, lastTouch } from './ui/live';
-import { route } from './ui/router';
+import { origin, route } from './ui/router';
+import { LevelPanel } from './ui/levels';
 import { Icon } from './ui/icons';
 import { Toast, toast } from './ui/toast';
 import { Home, Logo } from './views/Home';
@@ -51,6 +52,7 @@ const NAV: [Area, string, string][] = [['hoy', 'Hoy', 'hoy'], ['ruta', 'Ruta', '
 function App() {
   const [error, reset] = useErrorBoundary(e => { console.error(e); stopAll() });
   const s = resolve(route.value, state.value.started);
+  if (!s.full) origin.route = route.value || 'hoy';
   document.title = (s.title ? s.title + ' | ' : '') + 'Piano de 0 a héroe';
   if (error) return <section class="page"><h1>Algo ha fallado en esta pantalla</h1><p>Tu progreso está guardado. Vuelve a cargar la página y, si se repite, guarda este código antes de nada:</p><textarea readOnly rows={3}>{exportCode()}</textarea><p><button class="btn" onClick={() => { reset(); location.hash = 'hoy'; location.reload() }}>Volver a cargar</button></p></section>;
   return <div class="app" data-full={!!s.full}>
@@ -58,6 +60,7 @@ function App() {
     {!s.full && <nav class="nav" aria-label="Principal"><a class="brand" href="#hoy"><Logo /><span>Piano de 0 a héroe</span></a>
       {NAV.map(([a, n, to]) => <a key={a} href={'#' + to} aria-current={s.area === a ? 'page' : undefined}><Icon n={a} /><span>{n}</span></a>)}</nav>}
     <main tabIndex={-1}>{s.el}</main>
+    <LevelPanel />
     <Toast />
   </div>;
 }

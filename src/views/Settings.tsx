@@ -2,7 +2,7 @@ import { useSignal } from '@preact/signals';
 import { audioTime, pianoProgress, pianoReady, pianoState, playNote, setSound, startAudio, loadPiano, type Instrument } from '../audio/engine';
 import { stopAll } from '../audio/player';
 import { ALL_STEPS } from '../content';
-import { exportCode, importCode, replaceState, resetProgress, setSettings, settings, state, storageWorks, update } from '../state/store';
+import { exportCode, importCode, replaceState, resetProgress, setSettings, settings, state, storageWorks } from '../state/store';
 import { go } from '../ui/router';
 import { toast } from '../ui/toast';
 
@@ -47,10 +47,9 @@ export function Settings() {
       <Switch label="Oír bajito lo que me toca" note="Una guía suave de la mano que tocas tú" value={s.guide} on={v => setSettings({ guide: v })} />
       <Switch label="Tocar con las teclas del ordenador" note="A S D F… son las blancas; W E T Y U, las negras; Z y X cambian de octava" value={s.computerKeys} on={v => setSettings({ computerKeys: v })} /></section>
     <section><h2>Pantalla</h2>
-      <Seg label="Nombres en las teclas" value={s.names} opts={[['do', 'Solo Do'], ['all', 'Todos'], ['none', 'Ninguno']]} on={v => setSettings({ names: v })} />
+      <Seg label="Nombres en las teclas" value={s.names} opts={[['do', 'Solo los Do'], ['all', 'Todos'], ['none', 'Ninguno']]} on={v => setSettings({ names: v })} />
       <Seg label="Tema" value={s.theme} opts={[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']]} on={v => setSettings({ theme: v })} /></section>
     <section><h2>Tu práctica</h2>
-      <Seg label="Minutos al día" value={state.value.goal} opts={[[10, '10'], [15, '15'], [25, '25']]} on={v => update(() => ({ goal: v }))} />
       <p>Llevas {done} de {ALL_STEPS.length} pasos y has tocado {Object.keys(state.value.days).length} {Object.keys(state.value.days).length === 1 ? 'día' : 'días'}.</p>
       <h3>Pasar a otro dispositivo</h3>
       <p class="mute">Tu progreso vive en este navegador. Para seguir en otro, copia aquí el código y pégalo allí.</p>

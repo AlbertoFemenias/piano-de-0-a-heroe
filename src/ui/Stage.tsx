@@ -94,8 +94,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
         const ppb = Math.max(44, H / (seq.meter === 6 ? 7 : 5.5)), beats = H / ppb, y = (beat: number) => H - (beat - g) * ppb;
         c.fillStyle = 'rgba(255,255,255,.055)';
         for (const k of geo.values()) if (k.black) c.fillRect(k.x * W / 100, 0, k.w * W / 100, H);
-        c.fillStyle = 'rgba(255,255,255,.13)';
-        for (const [m, k] of geo) if (mod(m, 12) === 0) c.fillRect(Math.round(k.x * W / 100), 0, 1, H);
+        for (const [m, k] of geo) if (mod(m, 12) === 0) c.fillStyle = m === 60 ? 'rgba(255,107,127,.75)' : 'rgba(255,255,255,.13)', c.fillRect(Math.round(k.x * W / 100), 0, 1, H);
         for (let q = Math.ceil(Math.max(g, 0)); q < g + beats; q++) {
           const beat = a + (((q % L) + L) % L), bar = Math.abs((beat / seq.meter) % 1) < 1e-6;
           if (once && q > L) break;
@@ -112,6 +111,8 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
             if (x.start < a || x.start >= b) continue;
             const yy = y(base + x.start);
             if (yy < 12 || yy > H + 2) continue;
+            // Si una nota pasa por ahí, el nombre no se leería: ya está en la tira de acordes.
+            if (player.notes(pass).some(n => n.t < x.start + 24 / ppb && n.t + n.s > x.start && (geo.get(n.m)?.x ?? 100) * W / 100 < 84)) continue;
             c.font = `700 14px ${font}`; c.fillStyle = 'rgba(255,255,255,.62)';
             c.fillText(x.name, 8, yy - 6);
             if (romans) { const w = c.measureText(x.name).width; c.font = `400 12px ${font}`; c.fillStyle = 'rgba(255,255,255,.45)'; c.fillText(romanText(x.c.tok), 14 + w, yy - 6) }
@@ -204,7 +205,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
         onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onPointerLeave={end} onContextMenu={e => e.preventDefault()}>
         {[...geo].map(([m, k]) => {
           const n = k.black ? '' : names === 'all' || (names === 'do' && mod(m, 12) === 0) ? noteName(m) : '';
-          return <div key={m} class={k.black ? 'k b' : 'k w'} data-m={m} data-n={n} style={`left:${k.x}%;width:${k.w}%`}><i /></div>;
+          return <div key={m} class={k.black ? 'k b' : 'k w'} data-m={m} data-mid={m === 60 ? '' : undefined} data-n={n} style={`left:${k.x}%;width:${k.w}%`}><i /></div>;
         })}
       </div>
     </div>

@@ -25,6 +25,10 @@ export class Player {
   readonly drums = signal(false);
   /** Vueltas completas desde que empezó. */
   readonly laps = signal(0);
+  /** Tempo de la última vuelta entera que ha tocado la persona (con una mano suya y sin bucle), en ppm. 0 si aún no se ha completado ninguna. */
+  readonly lapBpm = signal(0);
+  /** Sube un poco la velocidad cada dos vueltas hasta la original. */
+  readonly climb = signal(false);
   /** Índice del acorde que suena. */
   readonly chord = signal(-1);
   readonly region = signal<[number, number] | null>(null);
@@ -66,6 +70,9 @@ export class Player {
     }
     return n;
   }
+  get bpm() { return Math.round(this.cfg.bpm * this.speed.value) }
+  private lapStart = 0;
+  private lapDone() { if (!this.region.value && this.you.value) this.lapBpm.value = this.lapStart ? Math.min(this.lapStart, this.bpm) : this.bpm; this.lapStart = this.bpm }
   private get spb() { return 60 / (this.cfg.bpm * this.speed.value) }
   /** Pulso absoluto que se oye ahora. Negativo durante la cuenta de entrada. */
   position(): number {
@@ -95,6 +102,7 @@ export class Player {
     this.seed++;
     this.passes.clear();
     this.laps.value = 0;
+    this.lapStart = this.bpm;
     const lead = o.countIn ? this.seq.meter : 0;
     this.t0 = audioTime() + .12;
     this.b0 = this.cursor = -lead;
@@ -178,8 +186,12 @@ export class Player {
       if (this.status.value === 'counting') this.status.value = 'playing';
       const { pass, beat } = this.local(g), c = this.seq.chords;
       const once = this.seq.ends && !this.region.value && this.opt.loop !== true;
-      if (once && pass > 0) { const end = this.opt.onEnd; this.stop(true); end?.(); return }
-      if (pass !== this.laps.value) this.laps.value = pass;
+      if (once && pass > 0) { this.lapDone(); const end = this.opt.onEnd; this.stop(true); end?.(); return }
+      if (pass !== this.laps.value) {
+        this.lapDone();
+        this.laps.value = pass;
+        if (this.climb.value && !this.region.value && pass % 2 === 0 && this.speed.value < 1) this.setSpeed(Math.min(1, Math.round((this.speed.value + .05) * 20) / 20));
+      }
       let i = this.chord.value;
       if (i < 0 || i >= c.length || beat < c[i].start || beat >= c[i].start + c[i].dur) i = c.findIndex(x => beat >= x.start - 1e-6 && beat < x.start + x.dur);
       if (i !== this.chord.value) this.chord.value = i;

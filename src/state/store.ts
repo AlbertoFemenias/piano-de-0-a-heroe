@@ -7,16 +7,19 @@ import legacySteps from './legacy-steps.json';
 
 export interface Item { box: number; due: string; ok: number; seen: number }
 export interface Score { streak: number; best: number; ok: number; total: number }
+/** Tempo al que se ha dado por bueno un paso, en pulsos por minuto. */
+export interface Tempo { last: number; best: number }
 export interface SavedJam { id: string; name: string; cfg: MusicConfig; at: string }
 export interface Settings {
   instrument: Instrument; volume: number; reverb: number; theme: 'auto' | 'light' | 'dark';
   names: 'all' | 'do' | 'none'; computerKeys: boolean; guide: boolean; countIn: boolean; sounds: boolean;
 }
 export interface AppState {
-  v: 2; started: boolean; goal: number;
+  v: 2; started: boolean;
   done: Record<string, string>; bestRun: Record<string, number>;
   days: Record<string, number>; items: Record<string, Item>; scores: Record<string, Score>;
   session: { date: string; ids: string[] }; last: string | null; pieces: Record<string, string>;
+  tempos: Record<string, Tempo>;
   jams: SavedJam[]; draft: MusicConfig | null; read: string[]; settings: Settings;
 }
 
@@ -25,7 +28,7 @@ export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth
 export const addDays = (iso: string, n: number) => { const [y, m, d] = iso.split('-').map(Number); return today(new Date(y, m - 1, d + n, 12)) };
 
 export const blank = (): AppState => ({
-  v: 2, started: false, goal: 15, done: {}, bestRun: {}, days: {}, items: {}, scores: {}, session: { date: '', ids: [] }, last: null, pieces: {},
+  v: 2, started: false, done: {}, bestRun: {}, days: {}, items: {}, scores: {}, session: { date: '', ids: [] }, last: null, pieces: {}, tempos: {},
   jams: [], draft: null, read: [],
   settings: { instrument: 'grand', volume: .85, reverb: .25, theme: 'auto', names: 'do', computerKeys: true, guide: false, countIn: true, sounds: true }
 });
@@ -34,7 +37,7 @@ export const blank = (): AppState => ({
 export function normalize(raw: unknown): AppState | null {
   if (!raw || typeof raw !== 'object' || (raw as AppState).v !== 2) return null;
   const b = blank(), s = raw as Partial<AppState>, out = { ...b, ...s, settings: { ...b.settings, ...(s.settings || {}) } };
-  for (const k of ['done', 'bestRun', 'days', 'items', 'scores', 'pieces'] as const) if (!out[k] || typeof out[k] !== 'object') (out as Record<string, unknown>)[k] = {};
+  for (const k of ['done', 'bestRun', 'days', 'items', 'scores', 'pieces', 'tempos'] as const) if (!out[k] || typeof out[k] !== 'object') (out as Record<string, unknown>)[k] = {};
   for (const k of ['jams', 'read'] as const) if (!Array.isArray(out[k])) (out as Record<string, unknown>)[k] = [];
   if (!out.session || !Array.isArray(out.session.ids)) out.session = b.session;
   return out;
@@ -88,8 +91,12 @@ export const settings = computed(() => state.value.settings);
 export const setSettings = (p: Partial<Settings>) => update(s => ({ settings: { ...s.settings, ...p } }));
 export const isDone = (id: string) => !!state.value.done[id];
 
+export function saveTempo(id: string, bpm: number) {
+  update(s => ({ tempos: { ...s.tempos, [id]: { last: bpm, best: Math.max(bpm, s.tempos[id]?.best || 0) } } }));
+}
 export function completeStep(id: string) {
-  update(s => ({ done: s.done[id] ? s.done : { ...s.done, [id]: today() }, last: id }));
+  // Repasar un paso ya hecho no cambia por dónde vas en la ruta.
+  update(s => (s.done[id] ? {} : { done: { ...s.done, [id]: today() }, last: id }));
   markSession(id);
   addPractice(0);
 }
@@ -128,4 +135,4 @@ export function importCode(code: string): AppState | null {
   return null;
 }
 export function replaceState(s: AppState) { state.value = s; flush() }
-export const resetProgress = () => update(s => ({ ...blank(), started: true, goal: s.goal, settings: s.settings, jams: s.jams, draft: s.draft }));
+export const resetProgress = () => update(s => ({ ...blank(), started: true, settings: s.settings, jams: s.jams, draft: s.draft }));
