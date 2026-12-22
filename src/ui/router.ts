@@ -3,7 +3,9 @@ import { stopAll } from '../audio/player';
 
 const read = () => decodeURIComponent(location.hash.slice(1));
 export const route = signal(read());
-window.addEventListener('hashchange', () => { stopAll(); route.value = read(); window.scrollTo(0, 0) });
+/** Pantalla de la que se viene, para ofrecer la vuelta. */
+export const previous = { route: '' };
+window.addEventListener('hashchange', () => { stopAll(); previous.route = route.value; route.value = read(); window.scrollTo(0, 0) });
 export function go(r: string) { if (r === route.value) window.scrollTo(0, 0); else location.hash = r }
 /** Última pantalla con menú: a ella vuelve la X, se hayan recorrido los pasos que se hayan recorrido. */
 export const origin = { route: '' };

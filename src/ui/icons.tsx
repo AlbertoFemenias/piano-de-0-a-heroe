@@ -8,7 +8,7 @@ const P: Record<string, string> = {
   back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', close: 'M6 6l12 12M18 6 6 18', check: 'M5 12.500l4.500 4.500L19 7', down: 'M6 9l6 6 6-6',
   metro: 'M9 3h6l4 18H5L9 3ZM12 15l6-9M7 15h10', tambor: 'M12 11c4.400 0 8-1.300 8-3s-3.600-3-8-3-8 1.300-8 3 3.600 3 8 3ZM4 8v8c0 1.700 3.600 3 8 3s8-1.300 8-3V8M17 2l-5 5',
   guia: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1ZM20 14h-3v6h2a1 1 0 0 0 1-1Z', bucle: 'M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4',
-  guardar: 'M6 3h12v18l-6-4.500L6 21Z', borrar: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14', mas: 'M12 5v14M5 12h14', menos: 'M5 12h14', subir: 'M4 18l6-6 4 4 6-9M15 7h5v5', saltar: 'M5 5l9 7-9 7ZM18 5v14', pantalla: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', buscar: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4', repetir: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4'
+  guardar: 'M6 3h12v18l-6-4.500L6 21Z', borrar: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14', mas: 'M12 5v14M5 12h14', menos: 'M5 12h14', subir: 'M4 18l6-6 4 4 6-9M15 7h5v5', mano: 'M7 12V6.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v6V9a1.500 1.500 0 0 1 3 0v6a6 6 0 0 1-6 6h-1.500a5 5 0 0 1-4-2L4 14.500a1.600 1.600 0 0 1 2.500-2Z', saltar: 'M5 5l9 7-9 7ZM18 5v14', pantalla: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', buscar: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4', repetir: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4'
 };
 export function Icon({ n, s = 22 }: { n: string; s?: number }) {
   if (n === 'play') return <svg width={s} height={s} viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12-7.500a1 1 0 0 0 0-1.700l-12-7.500A1 1 0 0 0 7 4.500Z" fill="currentColor" /></svg>;

@@ -77,11 +77,12 @@ export class StageModel {
         };
       }));
     }
-    const all = e.notes.map(([m, t]): Mark => ({ m, c: m < 60 ? 'L' : 'R', t }));
+    // «Do 1» es la nota Do con el dedo 1.
+    const all = e.notes.map(([m, l]): Mark => { const [, t, f] = /^(.*?)(?: ([1-5]))?$/.exec(l)!; return { m, c: m < 60 ? 'L' : 'R', t, f: f ? +f : undefined } });
     if (e.k === 'together') return void this.sequence(id, [{ notes: e.notes.map(([m]) => ({ m, d: 1.7, v: .62 })), dur: 1.8, marks: all, caption: { title: e.notes.map(n => n[1]).join(' + ') } }]);
-    return void this.sequence(id, e.notes.map(([m, t], i) => ({
+    return void this.sequence(id, e.notes.map(([m], i) => ({
       notes: [{ m, d: .62, v: .62 }], dur: .42,
-      marks: all.slice(0, i + 1).map((k, j) => ({ ...k, c: j === i ? k.c : (('g' + k.c) as Mark['c']) })), caption: { title: t, sub: e.notes.map(n => n[1]).join(' ') }
+      marks: all.slice(0, i + 1).filter((k, j) => j === i || k.m !== all[i].m).map((k, j, a) => ({ ...k, c: j === a.length - 1 ? k.c : (('g' + k.c) as Mark['c']) })), caption: { title: all[i].t!, sub: all[i].f ? `Dedo ${all[i].f}` : e.notes.map(n => n[1]).join(' ') }
     })));
   }
   showNote(m: number) { this.caption.value = { title: noteName(m) } }

@@ -17,6 +17,7 @@ import { Missing, PieceView, StepView } from './views/Step';
 import { Create, Jam } from './views/Jam';
 import { GameView, Train } from './views/Train';
 import { ChapterView, Chords, Glossary, Patterns, PatternView, Progressions, Theory } from './views/Library';
+import { SheetList, SheetView } from './views/Sheets';
 import { Settings } from './views/Settings';
 import './styles.css';
 
@@ -37,7 +38,9 @@ function resolve(r: string, started: boolean): Screen {
     case 'crear': return { el: <Create />, area: 'jam', title: 'Crear' };
     case 'entrenar': return { el: <Train />, area: 'entrenar', title: 'Entrenar' };
     case 'juego': return { el: <GameView id={arg} />, full: true, title: 'Entrenar' };
-    case 'biblioteca': case 'teoria': return arg ? { el: <ChapterView key={arg} id={arg} />, full: true, title: 'Teoría' } : { el: <Theory />, area: 'biblioteca', title: 'Teoría' };
+    case 'biblioteca': case 'chuletas': return { el: <SheetList />, area: 'biblioteca', title: 'Chuletas' };
+    case 'chuleta': return { el: <SheetView key={arg} id={arg} />, area: 'biblioteca', title: 'Chuleta' };
+    case 'teoria': return arg ? { el: <ChapterView key={arg} id={arg} />, full: true, title: 'Teoría' } : { el: <Theory />, area: 'biblioteca', title: 'Teoría' };
     case 'acordes': return { el: <Chords family={arg} />, area: 'biblioteca', title: 'Acordes' };
     case 'patrones': return { el: <Patterns />, area: 'biblioteca', title: 'Patrones' };
     case 'patron': return { el: <PatternView key={arg} id={arg} />, full: true, title: 'Patrón' };
@@ -47,7 +50,7 @@ function resolve(r: string, started: boolean): Screen {
     default: return { el: <Missing />, area: 'hoy', title: 'No encontrada' };
   }
 }
-const NAV: [Area, string, string][] = [['hoy', 'Hoy', 'hoy'], ['ruta', 'Ruta', 'ruta'], ['jam', 'Jam', 'jam'], ['entrenar', 'Entrenar', 'entrenar'], ['biblioteca', 'Biblioteca', 'teoria'], ['ajustes', 'Ajustes', 'ajustes']];
+const NAV: [Area, string, string][] = [['hoy', 'Hoy', 'hoy'], ['ruta', 'Ruta', 'ruta'], ['jam', 'Jam', 'jam'], ['entrenar', 'Entrenar', 'entrenar'], ['biblioteca', 'Biblioteca', 'chuletas'], ['ajustes', 'Ajustes', 'ajustes']];
 
 function App() {
   const [error, reset] = useErrorBoundary(e => { console.error(e); stopAll() });
@@ -74,7 +77,7 @@ effect(() => { if (!storageWorks.value) toast('Este navegador no deja guardar el
 let seen = Date.now();
 for (const e of ['pointerdown', 'keydown', 'wheel'] as const) window.addEventListener(e, () => { seen = Date.now() }, { passive: true });
 window.setInterval(() => {
-  const playing = !!current.peek(), view = /^(paso|pieza|juego|jam|crear|patron|teoria-)/.test(route.peek());
+  const playing = !!current.peek(), view = /^(paso|pieza|juego|jam|crear|patron|chuleta-|teoria-)/.test(route.peek());
   if ((playing && (!document.hidden || current.peek()!.background)) || (view && !document.hidden && Date.now() - Math.max(seen, lastTouch.at) < 180000)) addPractice(10);
 }, 10000);
 

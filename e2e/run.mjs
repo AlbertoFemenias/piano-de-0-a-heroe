@@ -16,7 +16,7 @@ const lit = () => p.evaluate(() => [...document.querySelectorAll('.k[data-c]')].
 
 await p.setViewport({ width: 390, height: 844 });
 await p.goto(URL); await wait(1500);
-ok((await text('h1'))?.includes('Aprende piano'), 'portada');
+ok((await text('h1'))?.includes('Improvisa al piano'), 'portada');
 await p.click('.play'); await wait(1500); ok(await lit() > 3, 'la portada suena y marca la escala');
 await click('Empezar'); await click('Ya toco'); ok((await text('h1')) === 'La ruta', 'elegir nivel');
 await go('empezar'); await click('Empezar a tocar'); ok((await text('.read h1')) === 'Tu primera improvisación', 'empieza tocando');
@@ -33,6 +33,8 @@ for (const l of route.levels) for (const s of l.steps) {
 await go('paso-impro'); await click('Lo tengo'); ok((await state()).done.impro, 'marcar un paso');
 ok((await text('.read h1')) === 'El mapa del teclado', 'pasa al siguiente');
 await click('Deshacer'); ok(!(await state()).done.impro, 'deshacer');
+await go('paso-dedos'); ok((await p.$$('.hands3 svg')).length === 2, 'dibujo de las manos');
+await go('paso-balada158'); await p.click('.play.big'); await wait(4500); ok(await p.$('.k[data-f]'), 'número de dedo en la tecla'); await click('Dedos'); await wait(300); ok(!(await p.$('.k[data-f]')), 'quitar los dedos'); await click('Dedos'); await p.click('.play.big');
 // Tempo: una vuelta entera con mi mano se guarda al darlo por bueno.
 await go('hoy'); await go('paso-curso2-0'); ok(await p.$eval('.k[data-mid]', e => e.dataset.m) === '60', 'Do central marcado');
 { const st = route.levels.flatMap(l => l.steps).find(s => s.id === 'curso2-0');
@@ -71,6 +73,15 @@ ok((await text('.verdict b')) === 'Bien.', 'ritmo: ' + await text('.verdict'));
 
 for (const c of theory) { await go('teoria-' + c.id); ok((await text('.read h1')) === c.title, 'capítulo ' + c.id); const e = await p.$('.read .ex[aria-pressed]'); if (e) { await e.evaluate(b => b.click()); await wait(700); ok(await lit() > 0, 'ejemplo en ' + c.id) } }
 for (const c of patterns) { await go('patron-' + c.id); ok((await text('.read h1')) === c.title, 'patrón ' + c.id) }
+for (const c of ['pop', 'anos50', 'epica', 'ambiente', 'rock', 'blues', 'lofi', 'jazz', 'final', 'andaluza', 'canon', 'baja']) {
+  await go('chuleta-' + c); const ways = await p.$$('.way .play'); ok(ways.length > 4 && (await p.$$('.lane i')).length > 20, 'chuleta ' + c);
+  if (['pop', 'ambiente', 'blues'].includes(c)) for (const b of ways) { await b.evaluate(x => x.click()); await wait(350); ok(await b.evaluate(x => x.dataset.on) === 'true', 'suena en la chuleta ' + c) }
+  await click('Escuchar entero'); await wait(500); ok(await p.$('.plan li[aria-current=true]'), 'plan ' + c); await click('Parar');
+}
+await go('chuleta-pop'); await p.select('.tools select', '7'); await wait(100); ok((await p.$$eval('.acc b', e => e.map(x => x.textContent).join(' '))) === 'Sol Re Mim Do', 'chuleta en otra tonalidad');
+ok(await p.$('.know') && await p.$('.learn'), 'lo que sabes y lo que falta'); await p.click('.learn'); await wait(100); ok(await p.$('.read h1'), 'enlace a la lección');
+await go('paso-balada158'); await click('Chuleta:'); ok((await text('h1')) === 'Los cuatro acordes del pop', 'del paso a su chuleta'); await click('Volver a lo que tocabas'); ok((await text('.read h1')) === 'Tu balada 1–5–8', 'y vuelta');
+await go('chuleta-general'); ok((await p.$$('.fam tbody tr')).length === 12, 'chuleta general');
 await go('glosario'); await p.type('#q, .search input', 'sincopa'); await wait(100); ok((await p.$$('.gloss dt')).length >= 1 && (await p.$$('.gloss dt')).length < 6, 'glosario sin acentos');
 await go('acordes'); await click('Mi♭'); await click('maj7'); ok((await text('.caption b')) === 'Mi♭maj7', 'explorador');
 
@@ -81,11 +92,11 @@ await go('crear'); const before = (await p.$$('.toks li')).length; await p.click
 const sel = await p.$$('.pick select');
 for (const s of sel) { const vals = await s.evaluate(e => [...e.options].map(o => o.value)); for (const v of vals.slice(0, 40)) { await s.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event('change', { bubbles: true })) }, v); await wait(15) } }
 await click('Guardar esta jam'); await p.type('#jamname', 'Prueba'); await click('Guardar'); ok((await state()).jams[0]?.name === 'Prueba', 'guardar jam');
-await p.reload(); await wait(600); ok((await text('.rep b')) === 'Prueba', 'la jam sigue tras recargar');
+await p.reload(); await wait(600); ok((await text('.rep b')) === 'Prueba', 'la jam sigue tras recargar'); { const j = (await state()).jams[0].id; await go('chuleta-jam-' + j); ok((await text('h1')) === 'Prueba' && (await p.$$('.way')).length > 3, 'chuleta de una jam') }
 
 await go('ajustes'); await click('Copiar mi código'); const code = await p.$eval('textarea', e => e.value); ok(code.startsWith('PIANO2.'), 'código');
 await click('Borrar mi progreso'); await click('Sí, borrar'); ok(!Object.keys((await state()).done).length, 'borrar'); 
-await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === 5, 'cargar código');
+await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === 6, 'cargar código');
 await go('noexiste'); ok((await text('h1')) === 'Esta página no existe', 'enlace roto');
 
 await p.evaluate(() => navigator.serviceWorker?.ready); await wait(2500); await p.setOfflineMode(true); await p.reload(); await wait(1500);

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { chordName, chordTones, inversionName, nearestVoicing, noteName, parseRoman, spellInKey, tonic, toneName, movement } from '../src/music/theory';
 import { buildSequence, hasFill, keyRange, notesOf, swingTime } from '../src/music/sequence';
+import { addFingers, handShape } from '../src/music/fingers';
 import { LEFT, RIGHT } from '../src/music/patterns';
 import { PROGRESSIONS } from '../src/music/progressions';
 import { GROOVES, grooveHits } from '../src/audio/drums';
@@ -27,6 +28,26 @@ describe('teoría', () => {
     expect(v).toEqual([60, 65, 69]);
     expect(inversionName(v, fa)).toBe('2.ª inversión');
     expect(movement([60, 64, 67], v)).toBe(3);
+  });
+});
+
+describe('dedos', () => {
+  test('acordes como en los libros', () => {
+    const R = (...m: number[]) => handShape(m, 'R')!.join(''), L = (...m: number[]) => handShape(m, 'L')!.join('');
+    expect([R(60, 64, 67), R(64, 67, 72), R(67, 72, 76), R(65, 69, 72, 76), R(62, 64, 65)]).toEqual(['135', '125', '135', '1235', '123']);
+    expect([L(48, 52, 55), L(52, 55, 60), L(55, 60, 64), L(48, 55, 60), L(48, 55, 62), L(48, 60), L(48, 55, 57)]).toEqual(['531', '531', '521', '521', '521', '51', '521']);
+  });
+  test('cada nota tiene dedo y dos notas a la vez nunca comparten dedo', () => {
+    for (const lh of Object.keys(LEFT)) for (const rh of Object.keys(RIGHT)) for (const key of [0, 6]) {
+      const cfg = { custom: 'I vi IV V7', key, lh, rh, bpm: 80, fills: ['casc'] as never }, ns = notesOf(buildSequence(cfg), cfg);
+      for (const n of ns) { expect(n.f, lh + rh).toBeGreaterThanOrEqual(1); expect(n.f).toBeLessThanOrEqual(5) }
+      for (const a of ns) for (const b of ns) if (a !== b && a.h === b.h && a.ci === b.ci && Math.abs(a.t - b.t) < 1e-6 && a.m !== b.m) expect(a.f, `${lh} ${rh} ${a.m} ${b.m}`).not.toBe(b.f);
+    }
+  });
+  test('una escala pasa el pulgar', () => {
+    const ns = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77].map((m, i) => ({ m, t: i / 2, h: 'R' as const, ci: 0, f: 0 }));
+    addFingers(ns); expect(ns.filter(n => n.f === 1).length).toBeGreaterThan(1);
+    for (let i = 1; i < ns.length; i++) expect(ns[i].f).not.toBe(ns[i - 1].f);
   });
 });
 

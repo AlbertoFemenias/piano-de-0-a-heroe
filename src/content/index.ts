@@ -22,7 +22,8 @@ export type Block =
   | { ex: Example[] }
   | { li: { t: string; ex?: Example[] }[] }
   | { table: { head: string[]; rows: string[][] } }
-  | { progs: true };
+  | { progs: true }
+  | { hands: true };
 export type StepKind = 'play' | 'learn' | 'listen' | 'quiz' | 'piece' | 'jam';
 export type GameId = 'construye' | 'nombra' | 'oido' | 'progresiones' | 'conduccion' | 'ritmo';
 export type GameLevel = 'A' | 'B' | 'C';

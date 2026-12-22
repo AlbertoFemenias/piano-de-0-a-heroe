@@ -35,6 +35,7 @@ export function Toggles({ player, guide = true, climb = false }: { player: Playe
     <button class="ic" aria-pressed={player.metro.value} title="Metrónomo" onClick={() => { player.metro.value = !player.metro.value }}><Icon n="metro" /><span>Clic</span></button>
     {player.hasDrums && <button class="ic" aria-pressed={player.drums.value} title="Batería" onClick={() => { player.drums.value = !player.drums.value }}><Icon n="tambor" /><span>Batería</span></button>}
     {guide && <button class="ic" aria-pressed={s.guide} title="Oír bajito lo que me toca" onClick={() => { setSettings({ guide: !s.guide }); player.guide.value = !s.guide }}><Icon n="guia" /><span>Guía</span></button>}
+    <button class="ic" aria-pressed={s.fingers} title="Número de dedo en cada nota: 1 es el pulgar" onClick={() => setSettings({ fingers: !s.fingers })}><Icon n="mano" /><span>Dedos</span></button>
     {climb && <button class="ic" aria-pressed={player.climb.value} title="Sube un 5 % cada dos vueltas, hasta la velocidad normal" onClick={() => { player.climb.value = !player.climb.value }}><Icon n="subir" /><span>Subir</span></button>}
   </div>;
 }

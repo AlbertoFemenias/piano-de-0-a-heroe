@@ -4,6 +4,7 @@ import {
   parseRoman, spell, stack, tonic, toneName, type Chord, type Color, type Tone
 } from './theory';
 import { LEFT, RIGHT, stepDown, stepUp, type Ctx, type Ev } from './patterns';
+import { addFingers } from './fingers';
 import { PROGRESSIONS, SCALES } from './progressions';
 
 export type Hand = 'L' | 'R';
@@ -24,6 +25,8 @@ export interface SeqChord {
 }
 export interface Note {
   t: number; d: number;
+  /** Dedo, de 1 (pulgar) a 5 (meñique). */
+  f?: number;
   /** Duración que se dibuja: se corta al repetirse la misma tecla, aunque el pedal la siga sosteniendo. */
   s: number;
   m: number; v: number; h: Hand; label: string; ci: number
@@ -197,7 +200,7 @@ export function notesOf(seq: Sequence, cfg: MusicConfig, seed = 1): Note[] {
     n.s = Math.max(.08, Math.min(n.d, (next.get(n.m) ?? Infinity) - n.t));
     next.set(n.m, n.t);
   }
-  return notes;
+  return addFingers(notes);
 }
 
 /** Primera y última tecla que hacen falta, ampliadas a un mínimo cómodo y a teclas blancas de referencia. */

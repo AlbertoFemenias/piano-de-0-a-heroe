@@ -57,6 +57,42 @@
      "theory": "teclado"
     },
     {
+     "id": "dedos",
+     "kind": "learn",
+     "title": "Cómo colocar las manos",
+     "body": [
+      {
+       "p": "Los dedos se numeran igual en las dos manos: el **1** es el pulgar y el **5**, el meñique. Las manos son un espejo, así que los pulgares se miran."
+      },
+      {"hands": true},
+      {
+       "li": [
+        {"t": "**Mano redonda.** Como si sujetaras una naranja: dedos curvados y muñeca a la altura de las teclas."},
+        {"t": "**Toca con la yema,** y el pulgar, con el lado de la punta."},
+        {"t": "**Suelta los hombros.** Si algo duele o se pone duro, para y sacude las manos."}
+       ]
+      },
+      {"p": "Pon un dedo en cada tecla blanca, con el pulgar en el Do central. La mano no se mueve: solo bajan los dedos."},
+      {
+       "ex": [
+        {
+         "l": "Cinco dedos, derecha",
+         "k": "notes",
+         "notes": [[60, "Do 1"], [62, "Re 2"], [64, "Mi 3"], [65, "Fa 4"], [67, "Sol 5"], [65, "Fa 4"], [64, "Mi 3"], [62, "Re 2"], [60, "Do 1"]]
+        },
+        {
+         "l": "Cinco dedos, izquierda",
+         "k": "notes",
+         "notes": [[48, "Do 5"], [50, "Re 4"], [52, "Mi 3"], [53, "Fa 2"], [55, "Sol 1"], [53, "Fa 2"], [52, "Mi 3"], [50, "Re 4"], [48, "Do 5"]]
+        }
+       ]
+      },
+      {"p": "En la app, el número dentro de cada nota es el dedo. Si te distrae, quítalo con el botón **Dedos**."}
+     ],
+     "goal": "Sube y baja cinco teclas con cada mano, despacio y con todas las notas igual de fuertes.",
+     "theory": "dedos"
+    },
+    {
      "id": "semitono",
      "kind": "learn",
      "title": "Por qué no falla: tonos y semitonos",

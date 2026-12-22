@@ -8,7 +8,7 @@ import { settings } from '../state/store';
 import { press, register, release } from './live';
 
 export type MarkKind = 'R' | 'L' | 'gR' | 'gL' | 'sel' | 'ok' | 'bad' | 'dot' | 'full';
-export interface Mark { m: number; c: MarkKind; t?: string }
+export interface Mark { m: number; c: MarkKind; t?: string; f?: number }
 
 export interface StageProps {
   player?: Player | null;
@@ -58,21 +58,21 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
   }, [lo, hi, names]);
 
   /** Aplica a cada tecla su clase y su etiqueta, tocando solo las que cambian. */
-  const paint = (active: Map<number, { c: string; t: string }>) => {
+  const paint = (active: Map<number, { c: string; t: string; f?: number }>) => {
     const prev = lit.current;
-    for (const m of prev.keys()) if (!active.has(m)) { const e = els.current.get(m); if (e) { e.removeAttribute('data-c'); (e.firstChild as HTMLElement).textContent = e.dataset.n || '' } prev.delete(m) }
+    for (const m of prev.keys()) if (!active.has(m)) { const e = els.current.get(m); if (e) { e.removeAttribute('data-c'); e.removeAttribute('data-f'); (e.firstChild as HTMLElement).textContent = e.dataset.n || '' } prev.delete(m) }
     for (const [m, a] of active) {
-      const k = a.c + a.t;
+      const k = a.c + a.t + (a.f || '');
       if (prev.get(m) === k) continue;
       const e = els.current.get(m);
-      if (e) { e.dataset.c = a.c; (e.firstChild as HTMLElement).textContent = a.t }
+      if (e) { e.dataset.c = a.c; if (a.f) e.dataset.f = String(a.f); else e.removeAttribute('data-f'); (e.firstChild as HTMLElement).textContent = a.t }
       prev.set(m, k);
     }
   };
 
   const draw = () => {
-    const cv = canvas.current, active = new Map<number, { c: string; t: string }>();
-    marks?.peek().forEach(k => active.set(k.m, { c: k.c, t: k.t ?? (k.c === 'dot' || k.c === 'full' ? '' : noteName(k.m)) }));
+    const cv = canvas.current, fingers = settings.peek().fingers, active = new Map<number, { c: string; t: string; f?: number }>();
+    marks?.peek().forEach(k => active.set(k.m, { c: k.c, f: k.f, t: k.t ?? (k.c === 'dot' || k.c === 'full' ? '' : noteName(k.m)) }));
     if (!player) { if (cv) cv.getContext('2d')!.clearRect(0, 0, cv.width, cv.height); paint(active); return }
     const g = player.position(), playing = player.status.peek() === 'playing' || player.status.peek() === 'counting';
     const you = player.you.peek(), mine = (h: 'L' | 'R') => you === 'both' || you === h, showApp = you !== null;
@@ -133,6 +133,11 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
               c.font = `700 ${Math.min(13, w * .62)}px ${font}`;
               if (c.measureText(n.label).width < w + 1 && w > 13) { c.globalAlpha = 1; c.fillStyle = '#2a0a16'; c.textAlign = 'center'; c.fillText(n.label, x + w / 2, bottom - 5); c.textAlign = 'left' }
             }
+            if (fingers && own && n.f && w > 11 && s > g - .02 && h > (w > 20 ? 34 : 30)) {
+              const r = Math.min(9, w / 2 - 1), cy = bottom - 27;
+              c.globalAlpha = 1; c.fillStyle = '#2a0a16'; c.beginPath(); c.arc(x + w / 2, cy, r, 0, 7); c.fill();
+              c.fillStyle = '#fff'; c.font = `700 ${r * 1.45}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n.f), x + w / 2, cy + .5); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+            }
             c.globalAlpha = 1;
           }
         }
@@ -146,7 +151,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
         if (n.t < a - 1e-6 || n.t + Math.max(n.s - .05, .06) <= beat) continue;
         const own = !showApp || mine(n.h), old = active.get(n.m);
         if (old && !own && old.c.length === 1) continue;
-        active.set(n.m, { c: (own ? '' : 'g') + n.h, t: n.label });
+        active.set(n.m, { c: (own ? '' : 'g') + n.h, t: n.label, f: fingers && own ? n.f : undefined });
       }
     }
     paint(active);
@@ -162,7 +167,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
   }, []);
   useEffect(() => { drawRef.current() });
   useEffect(() => effect(() => {
-    marks?.value; player?.you.value; player?.region.value; player?.speed.value;
+    marks?.value; player?.you.value; player?.region.value; player?.speed.value; void settings.value.fingers;
     const on = player?.active.value;
     drawRef.current();
     if (!on) return;

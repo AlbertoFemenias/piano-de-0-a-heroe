@@ -5,7 +5,8 @@ import { audioTime, pianoReady, playNote, startAudio } from '../audio/engine';
 import { Player, stopAll } from '../audio/player';
 import { CHAPTERS, GLOSSARY, PATTERNS, chapterById } from '../content';
 import { chordLong, chordName, chordTones, INTERVAL_NAMES, INVERSIONS, inversionVoicing, parseRoman, QUALITIES, range, romanText, tonic, toneName, type Tone } from '../music/theory';
-import { state, update } from '../state/store';
+import { handShape } from '../music/fingers';
+import { settings, state, update } from '../state/store';
 import { Icon } from '../ui/icons';
 import { rangeOf, StageModel } from '../ui/model';
 import { go } from '../ui/router';
@@ -13,13 +14,13 @@ import { Stage } from '../ui/Stage';
 import { Blocks, ProgList, Rich } from '../ui/Text';
 import { Demo, Missing, Performance } from './Step';
 
-const TABS = [['teoria', 'Teoría'], ['acordes', 'Acordes'], ['patrones', 'Patrones'], ['progresiones', 'Progresiones'], ['glosario', 'Glosario']];
-const Head = ({ on, lead }: { on: string; lead: string }) => <div class="wrap head"><h1>Biblioteca</h1><nav class="tabs" aria-label="Biblioteca">{TABS.map(([k, n]) => <a key={k} href={'#' + k} aria-current={on === k ? 'page' : undefined}>{n}</a>)}</nav><p class="lead">{lead}</p></div>;
+const TABS = [['chuletas', 'Chuletas'], ['teoria', 'Teoría'], ['acordes', 'Acordes'], ['patrones', 'Patrones'], ['progresiones', 'Progresiones'], ['glosario', 'Glosario']];
+export const Head = ({ on, lead }: { on: string; lead: string }) => <div class="wrap head"><h1>Biblioteca</h1><nav class="tabs" aria-label="Biblioteca">{TABS.map(([k, n]) => <a key={k} href={'#' + k} aria-current={on === k ? 'page' : undefined}>{n}</a>)}</nav><p class="lead">{lead}</p></div>;
 const useModel = () => { const m = useMemo(() => new StageModel(), []); useEffect(() => () => m.stop(), []); return m };
 
 export function Theory() {
   const read = state.value.read;
-  return <><Head on="teoria" lead="Doce capítulos cortos para entender lo que tocas. Se leen en orden o se consultan sueltos, y todo lo que se explica se puede oír." />
+  return <><Head on="teoria" lead="Trece capítulos cortos para entender lo que tocas. Se leen en orden o se consultan sueltos, y todo lo que se explica se puede oír." />
     <div class="wrap"><ol class="chapters">{CHAPTERS.map((c, i) => <li key={c.id} data-done={read.includes(c.id)}><a href={'#teoria-' + c.id}><span class="n">{i + 1}</span><span class="t"><b>{c.title}</b><span>{c.summary}</span></span></a></li>)}</ol></div></>;
 }
 export function ChapterView({ id }: { id: string }) {
@@ -79,8 +80,8 @@ export function Chords({ family }: { family?: string }) {
   const root = useSignal(family ? +family % 12 || 0 : 0), q = useSignal('maj'), inv = useSignal(0), key = useSignal(root.value), min = useSignal(false);
   const chord = { r: tonic(root.value, ['min', 'm7', 'dim', 'm7b5'].includes(q.value)) as Tone, q: q.value }, tn = chordTones(chord), n = Math.min(inv.value, tn.length - 1), v = inversionVoicing(chord, n);
   const model = useModel(), T = tonic(key.value, min.value);
-  const show = () => { model.marks.value = v.map(m => ({ m, c: 'R', t: toneName(tn.find(t => t.pc === m % 12)!) })) };
-  useEffect(show, [root.value, q.value, n]);
+  const show = () => { model.marks.value = v.map((m, i) => ({ m, c: 'R', t: toneName(tn.find(t => t.pc === m % 12)!), f: settings.peek().fingers ? handShape(v, 'R')?.[i] : undefined })) };
+  useEffect(show, [root.value, q.value, n, settings.value.fingers]);
   const sound = async (arp: boolean, vv = v) => { stopAll(); if (!(await startAudio())) return; await pianoReady(3000); const t = audioTime() + .04; vv.forEach((m, i) => playNote(m, t + (arp ? i * .24 : 0), 1.8, .62)) };
   const set = (f: () => void) => { f(); setTimeout(() => void sound(false, inversionVoicing({ r: tonic(root.value, ['min', 'm7', 'dim', 'm7b5'].includes(q.value)), q: q.value }, Math.min(inv.value, QUALITIES[q.value].iv.length - 1)))) };
   return <><Head on="acordes" lead="Cualquier acorde, en cualquier posición: míralo, óyelo y cópialo en tu piano." />

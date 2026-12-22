@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { ALL_STEPS, CHAPTERS, GLOSSARY, LEVELS, PATTERNS, pieceOf, STYLES, type Block, type Example } from '../src/content';
+import { lessonOf, sheetFor, SHEETS, wayName } from '../src/content/sheets';
 import { LEFT, RIGHT } from '../src/music/patterns';
 import { buildSequence, notesOf, type MusicConfig } from '../src/music/sequence';
 import { chordName, parseRoman, tonic } from '../src/music/theory';
@@ -33,6 +34,18 @@ describe('contenido', () => {
   test('los ejemplos en menor dan los acordes correctos', () => {
     const e = ALL_STEPS.flatMap(s => examples(s.step.body)).find(x => x.l === 'Con Mi mayor');
     expect(e && e.k === 'prog' && e.steps.map(s => chordName(parseRoman(s[0], tonic(e.key, e.min))!)).join(' ')).toBe('Lam Rem Mi Lam');
+  });
+  test('chuletas: todo suena, tiene lección y el plan empieza por algo básico', () => {
+    for (const s of SHEETS) {
+      const base = { ...s.base, lh: 'red', rh: 'redonda' };
+      for (const w of [...s.basics, ...s.more, ...s.extras]) { valid({ ...base, lh: w.lh || 'red', rh: w.rh || 'redonda', fills: w.fill ? [w.fill] : [], color: w.color }, s.id); expect(lessonOf(w), s.id + wayName(w)).toBeTruthy() }
+      valid({ ...base, arr: s.plan, end: s.end }, s.id + ' plan');
+      for (const p of s.plan) expect(lessonOf(p), s.id + p.lab).toBeTruthy();
+      expect(s.plan.reduce((a, p) => a + p.n, 0)).toBeGreaterThan(2);
+      // Lo básico no puede pedir una lección posterior a la de la propia progresión.
+      expect(lessonOf(s.basics[0])!.level, s.id).toBeLessThanOrEqual(Math.max(s.level, 3));
+    }
+    expect(new Set(ALL_STEPS.map(x => sheetFor(x.step.music)?.id).filter(Boolean)).size).toBeGreaterThan(7);
   });
   test('los enlaces a teoría y los retos existen', () => {
     const ch = new Set(CHAPTERS.map(c => c.id));

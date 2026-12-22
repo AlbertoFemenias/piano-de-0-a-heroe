@@ -20,8 +20,8 @@ export function Home() {
     <section class="hero field">
       <div class="say">
         <p class="mark"><Logo /> Piano de 0 a héroe</p>
-        <h1>Aprende piano tocando desde el primer minuto</h1>
-        <p class="lead">Una ruta de 17 niveles para acompañar canciones, improvisar y sonar bien, sin partituras. Pon tu piano delante y la app te enseña qué tocar, lo hace sonar y te explica por qué funciona.</p>
+        <h1>Improvisa al piano desde el primer minuto</h1>
+        <p class="lead">Acordes, ritmos, adornos y cómo combinarlos para improvisar y crear tu propia música, sin partituras. No es para aprenderte canciones de memoria: es para sentarte al piano y que salga algo tuyo.</p>
         <div class="row">{again}</div>
       </div>
       <div class="try">
@@ -41,7 +41,7 @@ export function Home() {
     </section>
 
     <section class="band path"><div class="wrap">
-      <h2>De no saber dónde está Do a crear tu propia canción</h2>
+      <h2>De no saber dónde está Do a crear tu propia música</h2>
       <p class="lead">Cada nivel trae una sola idea nueva y termina en una pieza que se queda en tu repertorio.</p>
       <div class="four">{BLOCKS.map((b, i) => <div key={i}><h3>{b.title}</h3><ol start={LEVELS.find(l => l.block === i)!.n}>{LEVELS.filter(l => l.block === i).map(l => <li key={l.n}>{l.piece}</li>)}</ol></div>)}</div>
     </div></section>
@@ -49,6 +49,7 @@ export function Home() {
     <section class="wrap feat">
       <div><h2>Tú pones una mano; la app, la otra</h2><p>Elige qué tocas, baja la velocidad, repite solo los dos acordes que se te atascan y enciende la batería cuando ya te salga.</p></div>
       <div><h2>Una jam que explica lo que suena</h2><p>{STYLES.length} estilos, de la balada a la bossa, que cambian de patrón solos y te dicen qué hace cada mano. O crea la tuya y guárdala.</p></div>
+      <div><h2>Chuletas para el atril</h2><p>Una por progresión: los acordes, los patrones básicos, los adornos y cómo irlos turnando. Se pueden imprimir.</p></div>
       <div><h2>Teoría que se oye</h2><p>{CHAPTERS.length} capítulos con ejemplos que suenan, {PATTERNS.length} patrones para acompañar y un explorador con cualquier acorde en cualquier posición.</p></div>
     </section>
 
@@ -56,6 +57,7 @@ export function Home() {
       <h2>Antes de empezar</h2>
       <details><summary>¿Necesito saber algo?</summary><p>No. El primer nivel empieza en las teclas negras, donde nada suena mal. Si ya tocas, puedes entrar directamente en el nivel que quieras.</p></details>
       <details><summary>¿Qué piano hace falta?</summary><p>Cualquiera: acústico, digital o un teclado de 49 teclas o más. No hay que conectar nada. Si hoy no tienes uno a mano, puedes tocar en la pantalla o con las letras del ordenador.</p></details>
+      <details><summary>¿Aprenderé canciones?</summary><p>No nota a nota. Aprenderás las progresiones con las que están hechas cientos de ellas y muchas maneras de tocarlas, para improvisar encima, acompañar a alguien o componer.</p></details>
       <details><summary>¿Leeré partituras?</summary><p>No es el camino de esta app. Aquí se toca con acordes, patrones y oído, como en una banda. Si más adelante quieres leer, llegarás entendiendo la música.</p></details>
       <details><summary>¿La app escucha lo que toco?</summary><p>No usa el micrófono. Tú decides cuándo un paso está listo, con un objetivo concreto en cada uno. En los juegos de acordes, oído y ritmo sí te corrige.</p></details>
       <details><summary>¿Funciona sin conexión?</summary><p>Sí. Después de la primera visita se puede usar sin internet, y también instalar en el móvil, la tablet o el ordenador.</p></details>

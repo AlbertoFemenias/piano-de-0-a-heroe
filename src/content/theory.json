@@ -46,6 +46,75 @@
   ]
  },
  {
+  "id": "dedos",
+  "title": "Los dedos",
+  "summary": "Cómo colocar las manos, qué dedo va en cada tecla y cómo moverse sin tropezar.",
+  "level": 1,
+  "body": [
+   {
+    "p": "Una buena digitación no es una norma: es el camino con menos esfuerzo. Si usas siempre los mismos dedos para lo mismo, la mano se lo aprende y dejas de pensar."
+   },
+   {"hands": true},
+   {"h": "La postura"},
+   {
+    "li": [
+     {"t": "Siéntate a la altura en la que el antebrazo queda **recto**, ni caído ni levantado."},
+     {"t": "Dedos **curvados** y muñeca suelta. La fuerza viene del peso del brazo, no de apretar."},
+     {"t": "Para las teclas negras, mete un poco la mano hacia dentro en lugar de estirar los dedos."}
+    ]
+   },
+   {"h": "Los acordes de tres notas"},
+   {"p": "Casi todos se tocan con los mismos dedos. Cambia el del medio, según lo lejos que quede la nota."},
+   {
+    "table": {
+     "head": ["Posición", "Ejemplo", "Derecha", "Izquierda"],
+     "rows": [
+      ["Fundamental", "Do Mi Sol", "1-3-5", "5-3-1"],
+      ["1.ª inversión", "Mi Sol Do", "1-2-5", "5-3-1"],
+      ["2.ª inversión", "Sol Do Mi", "1-3-5", "5-2-1"]
+     ]
+    }
+   },
+   {
+    "ex": [
+     {
+      "l": "Oír los cuatro acordes, con sus dedos",
+      "k": "music",
+      "cfg": {"key": 0, "bpm": 72, "custom": "I V vi IV", "lh": "none", "rh": "arpeg", "voic": "smooth"}
+     }
+    ]
+   },
+   {"h": "La izquierda que acompaña"},
+   {"p": "Fundamental, quinta y octava: **5-2-1**. El 2 se queda sobre la quinta y la mano se abre desde ahí. Para octavas solas, **5-1**."},
+   {"ex": [{"l": "Izquierda 5-2-1-2", "k": "music", "cfg": {"key": 0, "bpm": 72, "custom": "I V vi IV", "lh": "balada", "rh": "none"}}]},
+   {"h": "Acordes de cuatro notas"},
+   {"p": "Con la derecha, **1-2-3-5**. Vale para las séptimas y para los acordes con novena."},
+   {"h": "Pasar el pulgar"},
+   {
+    "p": "Cuando se acaban los dedos, el pulgar pasa **por debajo** de la mano. En la escala de Do con la derecha: 1-2-3, pasa el pulgar, 1-2-3-4-5. Al bajar, el 3 pasa por encima del pulgar."
+   },
+   {
+    "ex": [
+     {
+      "l": "Escala de Do con dedos",
+      "k": "notes",
+      "notes": [[60, "Do 1"], [62, "Re 2"], [64, "Mi 3"], [65, "Fa 1"], [67, "Sol 2"], [69, "La 3"], [71, "Si 4"], [72, "Do 5"]]
+     }
+    ]
+   },
+   {"h": "Si dudas"},
+   {
+    "li": [
+     {"t": "Evita el pulgar y el meñique en las teclas negras cuando toques notas sueltas."},
+     {"t": "Piensa en la nota **siguiente**: el mejor dedo es el que te deja cerca de ella."},
+     {
+      "t": "Los números de la app son una propuesta que va bien a la mayoría. Si tu mano es pequeña o grande y otro dedo te queda más cómodo, úsalo, pero siempre el mismo."
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "distancias",
   "title": "Distancias: semitonos, tonos e intervalos",
   "summary": "Cómo se mide la distancia entre dos notas y cómo suena cada distancia.",

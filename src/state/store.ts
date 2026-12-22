@@ -12,7 +12,7 @@ export interface Tempo { last: number; best: number }
 export interface SavedJam { id: string; name: string; cfg: MusicConfig; at: string }
 export interface Settings {
   instrument: Instrument; volume: number; reverb: number; theme: 'auto' | 'light' | 'dark';
-  names: 'all' | 'do' | 'none'; computerKeys: boolean; guide: boolean; countIn: boolean; sounds: boolean;
+  names: 'all' | 'do' | 'none'; computerKeys: boolean; guide: boolean; countIn: boolean; fingers: boolean;
 }
 export interface AppState {
   v: 2; started: boolean;
@@ -30,7 +30,7 @@ export const addDays = (iso: string, n: number) => { const [y, m, d] = iso.split
 export const blank = (): AppState => ({
   v: 2, started: false, done: {}, bestRun: {}, days: {}, items: {}, scores: {}, session: { date: '', ids: [] }, last: null, pieces: {}, tempos: {},
   jams: [], draft: null, read: [],
-  settings: { instrument: 'grand', volume: .85, reverb: .25, theme: 'auto', names: 'do', computerKeys: true, guide: false, countIn: true, sounds: true }
+  settings: { instrument: 'grand', volume: .85, reverb: .25, theme: 'auto', names: 'do', computerKeys: true, guide: false, countIn: true, fingers: true }
 });
 
 /** Completa lo que falte en un estado guardado por una versión anterior. */

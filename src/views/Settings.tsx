@@ -45,6 +45,7 @@ export function Settings() {
     <section><h2>Al tocar</h2>
       <Switch label="Cuenta de entrada" note="Un compás de clics antes de empezar" value={s.countIn} on={v => setSettings({ countIn: v })} />
       <Switch label="Oír bajito lo que me toca" note="Una guía suave de la mano que tocas tú" value={s.guide} on={v => setSettings({ guide: v })} />
+      <Switch label="Números de los dedos" note="Qué dedo toca cada nota; 1 es el pulgar y 5, el meñique" value={s.fingers} on={v => setSettings({ fingers: v })} />
       <Switch label="Tocar con las teclas del ordenador" note="A S D F… son las blancas; W E T Y U, las negras; Z y X cambian de octava" value={s.computerKeys} on={v => setSettings({ computerKeys: v })} /></section>
     <section><h2>Pantalla</h2>
       <Seg label="Nombres en las teclas" value={s.names} opts={[['do', 'Solo los Do'], ['all', 'Todos'], ['none', 'Ninguno']]} on={v => setSettings({ names: v })} />
