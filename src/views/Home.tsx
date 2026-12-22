@@ -19,7 +19,7 @@ export function Home() {
   return <div class="home">
     <section class="hero field">
       <div class="say">
-        <p class="mark"><Logo /> Piano de 0 a héroe</p>
+        <p class="mark"><Logo /> Pianoodle</p>
         <h1>Improvisa al piano desde el primer minuto</h1>
         <p class="lead">Acordes, ritmos, adornos y cómo combinarlos para improvisar y crear tu propia música, sin partituras. No es para aprenderte canciones de memoria: es para sentarte al piano y que salga algo tuyo.</p>
         <div class="row">{again}</div>
@@ -57,6 +57,7 @@ export function Home() {
       <h2>Antes de empezar</h2>
       <details><summary>¿Necesito saber algo?</summary><p>No. El primer nivel empieza en las teclas negras, donde nada suena mal. Si ya tocas, puedes entrar directamente en el nivel que quieras.</p></details>
       <details><summary>¿Qué piano hace falta?</summary><p>Cualquiera: acústico, digital o un teclado de 49 teclas o más. No hay que conectar nada. Si hoy no tienes uno a mano, puedes tocar en la pantalla o con las letras del ordenador.</p></details>
+      <details><summary>¿Por qué se llama Pianoodle?</summary><p>Por piano y <i lang="en">noodle</i>, que es fideo en inglés y también, entre músicos, tocar lo que te sale sin pensar en una canción. Se dice «pianúdel».</p></details>
       <details><summary>¿Aprenderé canciones?</summary><p>No nota a nota. Aprenderás las progresiones con las que están hechas cientos de ellas y muchas maneras de tocarlas, para improvisar encima, acompañar a alguien o componer.</p></details>
       <details><summary>¿Leeré partituras?</summary><p>No es el camino de esta app. Aquí se toca con acordes, patrones y oído, como en una banda. Si más adelante quieres leer, llegarás entendiendo la música.</p></details>
       <details><summary>¿La app escucha lo que toco?</summary><p>No usa el micrófono. Tú decides cuándo un paso está listo, con un objetivo concreto en cada uno. En los juegos de acordes, oído y ritmo sí te corrige.</p></details>
@@ -64,7 +65,8 @@ export function Home() {
       <details><summary>¿Qué pasa con mis datos?</summary><p>Se quedan en tu navegador. No hay cuentas, anuncios ni analítica. Puedes pasar tu progreso a otro dispositivo con un código.</p></details>
     </section>
     <section class="band last"><div class="wrap"><h2>Tu primera improvisación, en cinco minutos</h2>{again}</div></section>
-    <footer class="wrap foot"><span>Piano de 0 a héroe</span><a href="#ajustes">Privacidad y créditos</a></footer>
+    <footer class="wrap foot"><span>Pianoodle</span><a href="#ajustes">Privacidad y créditos</a></footer>
   </div>;
 }
-export const Logo = () => <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c8102e" /><rect x="8" y="17" width="7" height="15" rx="3.500" fill="#fff" /><rect x="16.500" y="8" width="7" height="24" rx="3.500" fill="#ffc629" /><rect x="25" y="13" width="7" height="12" rx="3.500" fill="#59bdff" /></svg>;
+/** Un fideo que dibuja las teclas: piano + noodle, improvisar por gusto. */
+export const Logo = () => <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c8102e" /><path d="M9 11v13.500a5.500 5.500 0 0 0 11 0v-9a5.500 5.500 0 0 1 11 0V29" fill="none" stroke="#ffc629" stroke-width="6" stroke-linecap="round" /></svg>;

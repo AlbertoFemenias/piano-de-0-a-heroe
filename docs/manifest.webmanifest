@@ -1,5 +1,5 @@
 {
-  "name": "Piano de 0 a héroe", "short_name": "Piano", "lang": "es", "id": "./", "start_url": "./#hoy", "scope": "./",
+  "name": "Pianoodle", "short_name": "Pianoodle", "lang": "es", "id": "./", "start_url": "./#hoy", "scope": "./",
   "description": "Improvisa al piano con acordes, ritmos y adornos: 17 niveles, chuletas, jam y juegos.",
   "display": "standalone", "background_color": "#3d0a1d", "theme_color": "#3d0a1d", "categories": ["education", "music"],
   "icons": [

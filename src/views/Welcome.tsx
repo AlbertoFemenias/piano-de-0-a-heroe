@@ -7,7 +7,7 @@ import { Logo } from './Home';
 export function Welcome() {
   const start = (r: string) => { update(() => ({ started: true })); go(r) };
   return <section class="welcome band"><div class="wrap">
-    <p class="mark"><Logo /> Piano de 0 a héroe</p>
+    <p class="mark"><Logo /> Pianoodle</p>
     <h1>Así funciona</h1>
     <div class="legend"><div><i class="r" /><p><b>Amarillo es la mano derecha y azul, la izquierda.</b> Las notas caen y suenan al llegar al teclado. El punto rojo marca el Do central, para que te sitúes.</p></div>
       <div><i class="g" /><p><b>Primero escucha, luego toca.</b> En «Yo toco» eliges tu mano: la app deja de tocarla y te la deja a ti.</p></div>

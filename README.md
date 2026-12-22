@@ -1,4 +1,6 @@
-# Piano de 0 a héroe
+# Pianoodle
+
+https://albertofemenias.github.io/pianoodle/
 
 App web en español para aprender a improvisar y acompañar al piano, sin partituras: una ruta de 17 niveles, chuletas para el atril, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
 
@@ -38,7 +40,7 @@ TypeScript, Preact con signals y Vite. En producción solo viajan Preact y el c�
 - **El `id` de cada paso no se cambia nunca**: es la clave con la que cada persona guarda su progreso.
 - **El último paso de un nivel es una pieza**: es lo que entra en el repertorio. Una prueba lo comprueba.
 - **Nada se usa antes de explicarse.** Los números romanos no se ven hasta el nivel 6.
-- El estado se guarda en `localStorage`, en `piano-heroe.v2`. `normalize()` completa los campos que falten y `fromLegacy()` trae el progreso del prototipo.
+- El estado se guarda en `localStorage`, en `piano-heroe.v2` (el nombre anterior de la app: no se cambia para no perder el progreso de nadie). `normalize()` completa los campos que falten y `fromLegacy()` trae el progreso del prototipo.
 
 ### El reproductor
 
