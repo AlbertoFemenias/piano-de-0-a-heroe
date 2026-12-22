@@ -132,6 +132,61 @@
   ]
  },
  {
+  "id": "vid4",
+  "title": "Cinco maneras de romper un acorde",
+  "tag": "Arpegio",
+  "difficulty": "Fácil a medio",
+  "minutes": 20,
+  "level": 9,
+  "hook": "Cinco patrones para las dos manos hechos con tríadas normales: uno que sube, uno casi quieto, uno que gira, uno que fluye y uno que empuja.",
+  "music": {"custom": "IV I V vi", "key": 0, "lh": "relevoL", "rh": "relevoR", "voic": "root", "bpm": 76, "bassLo": 41, "bassHi": 52},
+  "steps": [
+   "**Elige una versión** y toca su primer acorde muy despacio, hasta que la mano se sepa el orden sin pensar.",
+   "**Cuenta corcheas:** «1 y 2 y 3 y 4 y». En los cinco, las notas caen sobre esa cuenta.",
+   "**Cambia de acorde sin cambiar la forma:** mueves las manos a otra tecla y repites el mismo dibujo.",
+   "**Junta las manos** solo cuando cada una salga sola. En el vaivén, empieza por el ritmo de la izquierda.",
+   "**Pedal:** pisado, cambiándolo con cada acorde."
+  ],
+  "why": "No hay ningún acorde nuevo: lo que cambia es el orden en que suenan sus notas. Subir abre el sonido, girar en grupos de tres dentro de un compás de cuatro le da energía, y un bajo que se adelanta empuja hacia el compás siguiente.",
+  "ideas": [
+   "Lleva cualquiera de los cinco a otra progresión: prueba la del pop o la de los años 50.",
+   "Usa uno tranquilo en la estrofa y el vaivén en el estribillo.",
+   "En los círculos, toca un poco más fuerte la nota de arriba: aparece una melodía."
+  ],
+  "source": {
+   "title": "Piano Chord Patterns: A Beginners Secret Weapon",
+   "author": "Birds Piano Academy",
+   "url": "https://www.youtube.com/watch?v=tMFfsepP1Ek"
+  },
+  "variants": [
+   {
+    "name": "El relevo",
+    "note": "La izquierda toca la fundamental y la derecha sigue con 3.ª, 5.ª y octava: cuatro corcheas que suben, dos veces por compás. En Fa: Fa y, encima, La, Do y Fa con los dedos 1, 2 y 5. La octava grave del tiempo 1 es opcional. Progresión: Fa, Do, Sol y Lam.",
+    "music": {"custom": "IV I V vi", "key": 0, "lh": "relevoL", "rh": "relevoR", "voic": "root", "bpm": 76, "bassLo": 41, "bassHi": 52}
+   },
+   {
+    "name": "Dos notas fijas",
+    "note": "El más fácil. La izquierda pone la tríada entera y la aguanta; la derecha repite Do y Sol en corcheas todo el rato. Solo cambia en Fa: el Sol baja a Fa. Progresión: Do, Sol, Lam y Fa.",
+    "music": {"custom": "I V vi IV", "key": 0, "lh": "triada", "rh": "dosfijas", "voic": "root", "bpm": 84, "bassLo": 48, "bassHi": 59}
+   },
+   {
+    "name": "Círculos",
+    "note": "La derecha rompe la tríada de arriba abajo y vuelve a empezar: arriba, medio, abajo, arriba, medio, abajo, arriba. En Lam: Mi, Do, La, Mi, Do, La, Mi. Los grupos son de tres notas y el compás no, y ahí está la gracia. Progresión: Lam, Sol, Do y Fa.",
+    "music": {"custom": "vi V I IV", "key": 0, "lh": "red", "rh": "circulo", "voic": "root", "bpm": 96}
+   },
+   {
+    "name": "Escalones",
+    "note": "Una subida seguida de siete notas entre las dos manos. Izquierda: la tríada. Derecha: la tríada una octava más arriba, con la 2.ª colada entre la primera nota y la siguiente. En Do: Do, Mi, Sol y luego Do, Re, Mi, Sol. Progresión: Do, Sol, Lam y Fa.",
+    "music": {"custom": "I V vi IV", "key": 0, "lh": "escalonL", "rh": "escalonR", "voic": "root", "bpm": 72, "bassLo": 48, "bassHi": 59}
+   },
+   {
+    "name": "Vaivén",
+    "note": "El que más empuja. La derecha va medio, abajo, arriba, abajo, dos veces por compás. La izquierda no toca en cada tiempo: cae en el 1, en la «y» del 2 y en el 4. Aprende antes ese ritmo solo, contando en voz alta. Progresión: Do, Fa, Lam y Sol.",
+    "music": {"custom": "I IV vi V", "key": 0, "lh": "oct332", "rh": "vaiven", "voic": "root", "bpm": 92}
+   }
+  ]
+ },
+ {
   "id": "quieta",
   "title": "La mano quieta",
   "tag": "Ambiente",

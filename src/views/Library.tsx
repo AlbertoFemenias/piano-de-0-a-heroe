@@ -9,7 +9,7 @@ import { handShape } from '../music/fingers';
 import { settings, state, update } from '../state/store';
 import { Icon } from '../ui/icons';
 import { rangeOf, StageModel } from '../ui/model';
-import { go } from '../ui/router';
+import { go, previous } from '../ui/router';
 import { Stage } from '../ui/Stage';
 import { Blocks, ProgList, Rich } from '../ui/Text';
 import { Demo, Missing, Performance } from './Step';
@@ -59,12 +59,12 @@ export function Patterns() {
       <ul class="cards">{PATTERNS.filter(p => !f.value || p.tag === f.value).map(p => <li key={p.id}><a href={'#patron-' + p.id}><small>{p.tag}, {p.minutes} min</small><b>{p.title}</b><span>{p.hook}</span><small>{p.difficulty}. Desde el nivel {p.level}</small></a></li>)}</ul></div></>;
 }
 export function PatternView({ id }: { id: string }) {
-  const p = PATTERNS.find(x => x.id === id), v = useSignal(0);
+  const p = PATTERNS.find(x => x.id === id), v = useSignal(0), from = useMemo(() => (/^paso-/.test(previous.route) ? previous.route : ''), []);
   const music = p?.variants?.[v.value]?.music || p?.music, player = useMemo(() => (music ? new Player(music) : null), [music]);
   useEffect(() => () => stopAll(), []);
   if (!p || !player) return <Missing />;
   return <article class="step" data-playing={player.active.value}>
-    <header class="bar"><a class="ic" aria-label="Todos los patrones" href="#patrones"><Icon n="back" /></a><p class="where">{p.tag}, {p.difficulty.toLowerCase()}</p></header>
+    <header class="bar"><a class="ic" aria-label={from ? 'Volver al paso' : 'Todos los patrones'} href={'#' + (from || 'patrones')}><Icon n="back" /></a><p class="where">{p.tag}, {p.difficulty.toLowerCase()}</p></header>
     <div class="read"><h1>{p.title}</h1><p class="lead">{p.hook}</p>
       {p.variants && <><h3>Versiones</h3><div class="chips">{p.variants.map((x, i) => <button key={x.name} aria-pressed={i === v.value} onClick={() => { stopAll(); v.value = i }}>{x.name}</button>)}</div><p>{p.variants[v.value].note}</p></>}
       <div class="prose"><h3>Cómo se toca</h3><ol class="items">{p.steps.map((s, i) => <li key={i}><span><Rich t={s} /></span></li>)}</ol><h3>Por qué funciona</h3><p><Rich t={p.why} /></p><h3>Para seguir</h3><ul class="items">{p.ideas.map((s, i) => <li key={i}><span><Rich t={s} /></span></li>)}</ul></div>

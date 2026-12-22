@@ -922,7 +922,7 @@
         }
        ]
       },
-      {"p": "Cuenta las corcheas **«1 y 2 y 3 y 4 y»**, como en el nivel 2."}
+      {"p": "Cuenta las corcheas **«1 y 2 y 3 y 4 y»**, como en el nivel 2."}, {"p": "**¿Quieres más?** Hay cinco patrones a dos manos hechos con estos mismos acordes. Son un extra: no hacen falta para seguir."}, {"ex": [{"l": "Cinco maneras de romper un acorde", "k": "go", "to": "patron-vid4"}]}
      ],
      "goal": "Escucha los siete y cuenta en voz alta con dos de ellos.",
      "theory": "ritmo"

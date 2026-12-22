@@ -109,6 +109,16 @@ export const LEFT: Record<string, Pattern> = {
   },
   ripLb: { n: 'Fundamental en octava, larga', f: c => [ev(0, c.M || 4, [c.B, c.B + 12], 0.65)] },
   rioL: { n: 'Río 1–5–8 (sigue la derecha)', f: c => [ev(0, 4, [c.B], 0.7), ev(0.5, 3.5, [c.P5], 0.55), ev(1, 3, [c.O], 0.58)] },
+  triada: { n: 'Tríada larga', f: c => [ev(0, 4, [c.B, c.T3, c.P5], 0.6)] },
+  relevoL: { n: 'Relevo: el bajo empieza', f: c => [ev(0, 2, [c.B, c.O], 0.7), ev(2, 2, [c.O], 0.58)] },
+  escalonL: {
+    n: 'Escalones 1–3–5 (sigue la derecha)',
+    f: c => [ev(0, 4, [c.B], 0.68), ev(0.5, 3.5, [c.T3], 0.5), ev(1, 3, [c.P5], 0.54)]
+  },
+  oct332: {
+    n: 'Octavas 3+3+2',
+    f: c => [ev(0, 1.4, [c.B, c.O], 0.8), ev(1.5, 1.4, [c.B, c.O], 0.68), ev(3, 0.95, [c.B, c.O], 0.72)]
+  },
   none: { n: 'Nada (la tocas tú)', f: () => [] },
   valsL: { n: 'Bajo de vals', f: c => [ev(0, 0.95, [c.B], 0.78), ev(1, 0.7, c.LC, 0.42), ev(2, 0.7, c.LC, 0.4)] },
   bossaL: {
@@ -435,6 +445,44 @@ export const RIGHT: Record<string, Pattern> = {
         b = above(f5, a),
         d = above(tn[0].pc, b);
       return [ev(1.5, 2.5, [a], 0.5), ev(2, 2, [b], 0.52), ev(2.5, 1.5, [d], 0.58), ev(3, 1, [b], 0.5), ev(3.5, 0.5, [a], 0.46)];
+    }
+  },
+  relevoR: {
+    n: 'Relevo 3–5–8 (sigue al bajo)',
+    f: c => {
+      const r = c.O + 12,
+        shape = c.chord.tn.slice(1, 3).map(t => above(t.pc, c.O));
+      return [0, 2].flatMap(t => [...shape, r].map((m, k) => ev(t + (k + 1) * 0.5, 1.5 - k * 0.5, [m], 0.48 + k * 0.04)));
+    }
+  },
+  dosfijas: {
+    n: 'Dos notas fijas en corcheas',
+    f: c => {
+      const a = above(c.seq.key.pc, 71),
+        hi = c.chord.c.deg === 3 ? a + 5 : a + 7;
+      return range(8).map(i => ev(i * 0.5, 0.5, [a, hi], i % 2 ? 0.4 : i % 4 ? 0.5 : 0.58));
+    }
+  },
+  circulo: {
+    n: 'Círculos de arriba abajo',
+    f: c => {
+      const down = c.V.slice(-3).reverse();
+      return range(7).map(i => ev(i * 0.5, i === 6 ? 1 : 0.5, [down[i % down.length]], i % 3 ? 0.48 : 0.62));
+    }
+  },
+  escalonR: {
+    n: 'Escalones 1–2–3–5 (sigue a la izquierda)',
+    f: c => {
+      const r = c.O,
+        up = c.chord.tn.slice(1, 3).map(t => above(t.pc, r));
+      return [r, sUp(c, r), ...up].map((m, k) => ev(1.5 + k * 0.5, 2.5 - k * 0.5, [m], 0.48 + k * 0.03));
+    }
+  },
+  vaiven: {
+    n: 'Vaivén desde el centro',
+    f: c => {
+      const [b, m, t] = c.V;
+      return [m, b, t ?? m, b, m, b, t ?? m, b].map((x, i) => ev(i * 0.5, 0.5, [x], i % 2 ? 0.42 : 0.56));
     }
   },
   impro: {
