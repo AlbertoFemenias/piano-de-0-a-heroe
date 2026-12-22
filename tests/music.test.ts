@@ -40,7 +40,7 @@ describe('dedos', () => {
   test('cada nota tiene dedo y dos notas a la vez nunca comparten dedo', () => {
     for (const lh of Object.keys(LEFT)) for (const rh of Object.keys(RIGHT)) for (const key of [0, 6]) {
       const cfg = { custom: 'I vi IV V7', key, lh, rh, bpm: 80, fills: ['casc'] as never }, ns = notesOf(buildSequence(cfg), cfg);
-      for (const n of ns) { expect(n.f, lh + rh).toBeGreaterThanOrEqual(1); expect(n.f).toBeLessThanOrEqual(5) }
+      expect(ns.filter(n => !(n.f! >= 1 && n.f! <= 5)), lh + rh).toEqual([]);
       for (const a of ns) for (const b of ns) if (a !== b && a.h === b.h && a.ci === b.ci && Math.abs(a.t - b.t) < 1e-6 && a.m !== b.m) expect(a.f, `${lh} ${rh} ${a.m} ${b.m}`).not.toBe(b.f);
     }
   });
@@ -57,11 +57,9 @@ describe('secuencias', () => {
       const cfg = { custom: 'I vi IV V7', key: 11, lh, rh, bpm: 80, meter, fills: ['crom', 'casc'] as never };
       const seq = buildSequence(cfg);
       expect(seq.length).toBe(4 * meter);
-      for (const n of notesOf(seq, cfg)) {
-        expect(n.m, lh + rh).toBeGreaterThanOrEqual(28); expect(n.m, lh + rh).toBeLessThanOrEqual(103);
-        expect(n.d).toBeGreaterThan(0); expect(n.t).toBeGreaterThanOrEqual(0); expect(n.t).toBeLessThan(seq.length);
-        expect(n.t + n.d, `${lh} ${rh} ${meter}`).toBeLessThanOrEqual(seq.length + .06);
-      }
+      // Una sola comprobación por combinación: son decenas de miles de notas.
+      const bad = notesOf(seq, cfg).filter(n => !(n.m >= 28 && n.m <= 103 && n.d > 0 && n.t >= 0 && n.t < seq.length && n.t + n.d <= seq.length + .06));
+      expect(bad, `${lh} ${rh} ${meter}`).toEqual([]);
     }
   });
   test('la misma semilla repite la improvisación y otra la cambia', () => {
