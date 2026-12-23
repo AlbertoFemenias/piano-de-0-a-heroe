@@ -68,5 +68,5 @@ export function Home() {
     <footer class="wrap foot"><span>Pianoodle</span><a href="#ajustes">Privacidad y créditos</a></footer>
   </div>;
 }
-/** Un fideo que dibuja las teclas: piano + noodle, improvisar por gusto. */
-export const Logo = () => <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c8102e" /><path d="M9 11v13.500a5.500 5.500 0 0 0 11 0v-9a5.500 5.500 0 0 1 11 0V29" fill="none" stroke="#ffc629" stroke-width="6" stroke-linecap="round" /></svg>;
+/** Un bol de fideos que es un teclado; los fideos caen sobre las teclas como las notas en la app. */
+export const Logo = () => <img src="./img/icon.svg" width="36" height="36" alt="" />;
