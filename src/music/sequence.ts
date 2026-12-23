@@ -9,9 +9,13 @@ import { PROGRESSIONS, SCALES } from './progressions';
 
 export type Hand = 'L' | 'R';
 export type Fill = 'crom' | 'casc' | 'sus' | 'grace' | 'gosp' | 'pass';
-export interface Section { lab: string; lh: string; rh: string; n: number; t?: string; fl?: Fill[]; ev?: boolean; co?: Color }
+export interface Section { lab: string; lh: string; rh: string; n: number; t?: string; fl?: Fill[]; ev?: boolean; co?: Color;
+  /** Acordes propios de esta parte y sus tiempos; sin ellos, los de la progresión. */ pr?: string; du?: number[];
+  /** Paso que hay que saber para tocarla, si no se deduce de sus patrones. */ need?: string }
 export interface MusicConfig {
-  prog?: string; custom?: string; key: number; min?: boolean | number;
+  prog?: string; custom?: string;
+  /** Tiempos de cada acorde de `custom`, si no duran un compás. */ durs?: number[];
+  key: number; min?: boolean | number;
   lh: string; rh: string; bpm: number; meter?: number; bars?: number;
   voic?: 'root' | 'smooth'; color?: Color; fills?: Fill[]; every?: boolean;
   bassLo?: number; bassHi?: number; arr?: Section[]; end?: string;
@@ -47,10 +51,10 @@ export function buildSequence(cfg: MusicConfig): Sequence {
   const p = progOf(cfg), min = isMinor(cfg), key = tonic(cfg.key, min), M = cfg.meter || 4;
   let base = tokensOf(cfg);
   if (!base.length) base = ['I'];
-  type Slot = { tok: string; k: number; si: number; sec?: Section };
-  let slots: Slot[] = base.map((tok, k) => ({ tok, k, si: 0 }));
+  type Slot = { tok: string; k: number; si: number; sec?: Section; dur?: number };
+  let slots: Slot[] = base.map((tok, k) => ({ tok, k, si: 0, dur: cfg.durs?.[k] }));
   if (cfg.arr) {
-    slots = cfg.arr.flatMap((sec, si) => Array.from({ length: sec.n }).flatMap(() => base.map((tok, k) => ({ tok, k, si, sec }))));
+    slots = cfg.arr.flatMap((sec, si) => Array.from({ length: sec.n }).flatMap(() => (sec.pr ? sec.pr.split(' ') : base).map((tok, k) => ({ tok, k, si, sec, dur: sec.pr ? sec.du?.[k] : cfg.durs?.[k] }))));
     if (cfg.end) slots.push({ tok: cfg.end, k: -1, si: cfg.arr.length, sec: { lab: 'Final', lh: 'endL', rh: 'endR', n: 1 } });
   }
   const chords = slots.map(s => colorize(parseRoman(s.tok, key)!, s.sec?.co || cfg.color));
@@ -68,7 +72,7 @@ export function buildSequence(cfg: MusicConfig): Sequence {
   let start = 0;
   const seq: SeqChord[] = chords.map((c, i) => {
     const s = slots[i], lh = s.sec?.lh || cfg.lh;
-    const own = p?.dur ? (s.k >= 0 ? p.dur[s.k] : M * 2) : M * (cfg.bars || 1);
+    const own = s.dur ? s.dur : p?.dur ? (s.k >= 0 ? p.dur[s.k] : M * 2) : M * (cfg.bars || 1);
     let name = chordName(c);
     if (lh === 'pedal' && mod(c.r.pc, 12) !== key.pc && !name.includes('/')) name += '/' + toneName(key);
     const x: SeqChord = {
@@ -188,6 +192,12 @@ export function notesOf(seq: Sequence, cfg: MusicConfig, seed = 1): Note[] {
       (RIGHT[x.rhp] || RIGHT.bloque).f(c).forEach(add('R'));
     }
     applyFills(raw, c, seq);
+    // «Nota que aguanta»: si el bajo no cambia dentro del compás, se alarga en vez de repetirse.
+    const prev = seq.chords[i - 1];
+    if (x.lh === 'sosten' && prev?.lh === 'sosten' && prev.B === x.B && x.start % M) {
+      for (const n of notes) if (n.h === 'L' && Math.abs(n.t + n.d - x.start) < 1e-6) n.d += x.dur;
+      for (let k = raw.length - 1; k >= 0; k--) if (raw[k].h === 'L') raw.splice(k, 1);
+    }
     for (const e of raw) {
       const t0 = swingTime(x.start + e.t, cfg.swing || 0), t1 = swingTime(x.start + e.t + e.d, cfg.swing || 0);
       for (const m of new Set(e.n)) notes.push({ t: t0, d: Math.max(.05, t1 - t0), s: 0, m, v: e.v, h: e.h, ci: i, label: e.L?.[m] || nameInChord(m, x.tn, seq.key) });

@@ -20,7 +20,7 @@ export interface Sheet {
 const S = (id: string): Lesson => { const r = stepById(id)!; return { level: r.level.n, route: 'paso-' + id, title: r.step.title, step: id } };
 const P = (id: string): Lesson => { const p = PATTERNS.find(x => x.id === id)!; return { level: p.level, route: 'patron-' + id, title: p.title } };
 const LEFT_AT: Record<string, () => Lesson> = {
-  red: () => S('curso2-0'), uno: () => S('quietap'), quinta: () => S('quieta'), r5: () => S('curso1-1'), oct: () => S('estribillo'), balada: () => S('iz158'),
+  red: () => S('curso2-0'), sosten: () => S('curso2-0'), uno: () => S('quietap'), quinta: () => S('quieta'), r5: () => S('curso1-1'), oct: () => S('estribillo'), balada: () => S('iz158'),
   alberti: () => S('ochoiz'), oompa: () => S('ochoiz'), tresillo: () => S('tresillo'), walk: () => S('iivi'), boogie: () => S('blues'), rock56: () => S('iz56'),
   amb: () => P('abierto'), oct8: () => P('cine')
 };

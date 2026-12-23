@@ -55,5 +55,6 @@
  {"term": "Transportar", "def": "Llevar una canción a otra tonalidad moviendo todo la misma distancia.", "chapter": "tonalidad"},
  {"term": "Tresillo", "def": "Ritmo de 3+3+2 corcheas; también, tres notas en el espacio de dos.", "chapter": "ritmo"},
  {"term": "Tríada", "def": "Acorde de tres notas: fundamental, tercera y quinta.", "chapter": "triadas"},
- {"term": "Swing", "def": "Tocar las dos corcheas de cada pulso desiguales: larga la primera y corta la segunda. Es el balanceo del blues y del jazz.", "chapter": "ritmo"}
+ {"term": "Swing", "def": "Tocar las dos corcheas de cada pulso desiguales: larga la primera y corta la segunda. Es el balanceo del blues y del jazz.", "chapter": "ritmo"},
+ {"term": "Acorde de paso", "def": "Un acorde corto que se mete entre dos acordes principales para que el cambio suene más suave o con más fuerza.", "chapter": "progresiones"}
 ]

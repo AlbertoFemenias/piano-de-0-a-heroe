@@ -334,7 +334,7 @@
   "tag": "Flamenco",
   "difficulty": "Medio",
   "minutes": 15,
-  "level": 19,
+  "level": 20,
   "hook": "Lam – Sol – Fa – Mi con ritmo de rumba: el sonido más español del piano.",
   "music": {"prog": "andaluza", "key": 9, "lh": "oct", "rh": "rumba", "bpm": 104},
   "steps": [
@@ -377,7 +377,7 @@
   "tag": "Cine",
   "difficulty": "Muy fácil",
   "minutes": 5,
-  "level": 19,
+  "level": 20,
   "hook": "Fa → Fam → Do: un solo dedo baja un semitono y se te pone la piel de gallina.",
   "music": {"custom": "I IV iv I", "key": 0, "lh": "red", "rh": "redonda", "bpm": 60},
   "steps": [

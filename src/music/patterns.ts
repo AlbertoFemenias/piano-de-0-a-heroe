@@ -63,6 +63,7 @@ const ripT = (c: Ctx, m: number) => {
 
 export const LEFT: Record<string, Pattern> = {
   red: { n: 'Notas largas', f: c => [ev(0, 4, [c.B, c.O], 0.72)] },
+  sosten: { n: 'Nota que aguanta', f: c => [ev(0, 4, [c.B, c.O], 0.72)] },
   oct: { n: 'Octavas pulsadas', f: c => [ev(0, 2, [c.B, c.O], 0.8), ev(2, 2, [c.B, c.O], 0.68)] },
   balada: {
     n: 'Balada 1–5–8',

@@ -44,8 +44,11 @@ export function ChordStrip({ player, romans }: { player: Player; romans: boolean
   const seq = player.seq, cur = player.chord.value, r = player.region.value;
   const now = Math.max(0, cur), sec = seq.chords[now].si, shown = seq.ends ? seq.chords.map((c, i) => ({ c, i })).filter(x => x.c.si === sec) : seq.chords.map((c, i) => ({ c, i }));
   // En las partes que repiten la progresión se enseña una sola vuelta.
-  const lap = seq.ends && shown[0].c.k >= 0 ? Math.floor(shown.findIndex(x => x.i === now) / seq.progLength) : 0;
-  const view = seq.ends && shown[0].c.k >= 0 ? shown.slice(Math.max(0, lap) * seq.progLength, (Math.max(0, lap) + 1) * seq.progLength) : shown;
+  // La vuelta en curso: del último primer acorde al siguiente. Cada parte puede tener los suyos.
+  let from = shown.findIndex(x => x.i === now);
+  while (from > 0 && shown[from].c.k !== 0) from--;
+  const to = shown.findIndex((x, i) => i > from && x.c.k === 0);
+  const view = seq.ends && shown[0].c.k >= 0 ? shown.slice(from, to < 0 ? undefined : to) : shown;
   const click = (i: number) => {
     if (!r) player.setRegion([i, i]);
     else if (r[0] === i && r[1] === i) player.setRegion(null);

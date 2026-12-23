@@ -685,7 +685,7 @@
   "id": "progresiones",
   "title": "Progresiones que funcionan",
   "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
-  "level": 20,
+  "level": 19,
   "body": [
    {
     "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"
@@ -716,6 +716,9 @@
    {
     "ex": [{"l": "Do – Mi7 – Lam – Re7 – Sol7 – Do", "k": "prog", "key": 0, "steps": [["I"], ["III7"], ["vi"], ["II7"], ["V7"], ["I"]], "smooth": true}]
    },
+   {"h": "Acordes de paso"},
+   {"p": "Son acordes cortos entre dos acordes principales. Hay cuatro maneras fáciles de elegirlos: el **vecino** (el cuarto desde el que tocas, sin mover el bajo), el que está **justo a la izquierda del siguiente con su 3.ª en el bajo**, el **disminuido** medio tono por debajo del siguiente y el **dominante** del siguiente."},
+   {"ex": [{"l": "Con dominantes de paso", "k": "music", "cfg": {"custom": "I II7 V III7 vi I7 IV V7", "durs": [3, 1, 3, 1, 3, 1, 3, 1], "key": 0, "voic": "smooth", "lh": "red", "rh": "redonda", "bpm": 72}}]},
    {"h": "La cadencia andaluza y el bajo pedal"},
    {
     "p": "La **cadencia andaluza** baja por grados en menor, i – ♭VII – ♭VI – V (Lam – Sol – Fa – Mi), y termina en un V mayor que pide volver a empezar. Con un **bajo pedal**, la izquierda mantiene la tónica mientras arriba cambian los acordes, y crea suspense."

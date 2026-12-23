@@ -43,6 +43,7 @@ export const PIECES: Piece[] = [
   sheet('baja', 'El bajo que desciende', 'La izquierda cuenta la historia', 'posiciones'),
   route('adornp', 'Balada con adornos en las dos manos', 'Cascadas, roces y un bajo que camina', 'posiciones'),
   sheet('lofi', 'Lo-fi para dejar en bucle', 'Séptimas suaves y mucho aire', 'formabaja'),
+  route('pasop', 'La balada con acordes de paso', 'Los cuatro acordes del pop, con aire de góspel', 'posiciones'),
   sheet('jazz', 'Jazz: la frase ii–V–I', 'El bajo camina y la derecha responde', 'iivi'),
   sheet('andaluza', 'Rumba andaluza', 'Baja cuatro escalones y suena a flamenco', 'andalu')
 ];
@@ -54,7 +55,7 @@ const knowsStep = (s: Pick<Known, 'done'>, l: Lesson) => !!(l.step && s.done[l.s
 /** Lo que falta por aprender para tocar una parte, de lo más fácil a lo más difícil. */
 export function missing(s: Pick<Known, 'done'>, p: Piece, i: number): Lesson[] {
   if (p.step && s.done[p.step]) return [];
-  const all = [chordLesson(p), ...lessonsOf(p.parts[i])].filter(l => !knowsStep(s, l));
+  const own = p.parts[i].need, all = [chordLesson(own ? { ...p, chords: own } : p), ...lessonsOf(p.parts[i])].filter(l => !knowsStep(s, l));
   return all.filter((l, k) => all.findIndex(x => x.route === l.route) === k).sort((a, b) => a.level - b.level);
 }
 export const partOpen = (s: Pick<Known, 'done'>, p: Piece, i: number) => !missing(s, p, i).length;

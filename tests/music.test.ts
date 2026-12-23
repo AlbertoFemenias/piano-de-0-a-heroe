@@ -91,4 +91,9 @@ describe('secuencias', () => {
       expect(grooveHits(id, g.meter).length).toBeGreaterThan(0); expect(grooveHits(id, 5)).toEqual([]);
     }
   });
+  test('acordes de paso: duraciones propias, compases enteros y bajo que aguanta', () => {
+    const cfg = { custom: 'I IV/5 I V', durs: [2, 1, 1, 4], key: 0, voic: 'smooth' as const, lh: 'sosten', rh: 'redonda', bpm: 72 }, seq = buildSequence(cfg);
+    expect(seq.length).toBe(8); expect(seq.chords.map(c => c.name)).toEqual(['Do', 'Fa/Do', 'Do', 'Sol']);
+    const low = notesOf(seq, cfg).filter(n => n.h === 'L' && n.t < 4); expect(low).toHaveLength(2); expect(low[0].d).toBeCloseTo(4);
+  });
 });
