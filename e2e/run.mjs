@@ -48,8 +48,8 @@ await go('hoy'); await go('paso-curso2-0'); ok(await p.$eval('.k[data-mid]', e =
   await go('ruta'); await p.click('.jump a:nth-child(12)'); await wait(100); ok((await text('h1')).startsWith('12.'), 'fila de niveles'); await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('piano-heroe.v2')); void s }) }
 for (const s of route.levels[0].steps) { await go('paso-' + s.id); await click('Lo tengo') }
 ok((await text('.levelend h1')) === 'Nivel 1 terminado', 'fin de nivel'); await click('Tocar la pieza'); ok(await p.$('.partlist') && await p.$('.perf'), 'pieza');
-await go('hoy'); ok((await p.$$eval('.rep b', e => e.map(x => x.textContent))).some(x => x.includes('Improvisación')), 'tus piezas en Hoy');
-await go('piezas'); ok((await p.$$('.pieces .rep li')).length >= 18, 'lista de piezas');
+await go('hoy'); ok((await p.$$('.rep .holes')).length > 0, 'tus piezas en Hoy');
+await go('piezas'); ok((await p.$eval('.pieces', e => e.textContent)).includes('Improvisación'), 'la pieza del nivel 1, entera'); ok((await p.$$('.pieces .rep li')).length >= 18, 'lista de piezas');
 for (const id of await p.$$eval('.pieces .rep a:first-child', e => e.map(x => x.getAttribute('href').slice(1)).filter(x => x.startsWith('pieza-')))) { await go(id); ok(await p.$('.partlist li') && await p.$('.perf'), id) }
 await go('pieza-texp'); await p.click('.partlist li:nth-child(4) .pt'); await wait(150); await p.click('.play.big'); await wait(3500); ok(/Estribillo/.test(await text('.now')), 'suena solo esa parte'); await p.click('.play.big');
 await go('paso-texarpeg'); await click('Lo tengo'); ok(/Se abre/.test(await text('.toast')), 'aviso de parte nueva'); await go('pieza-texp'); await click('Solo lo que sé'); ok((await p.$$('.partlist li[data-open=true]')).length === 3, 'partes abiertas'); await p.click('.partlist input'); await wait(200); ok((await state()).parts.texp?.length === 1, 'marcar una parte');

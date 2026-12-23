@@ -60,5 +60,17 @@
   "ready": "pasovecino",
   "steps": ["paso1", "pasovecino", "pasobarra", "pasop1", "paso0", "pasodim", "pasodom", "pasop"],
   "piece": "pasop"
+ },
+ {
+  "yt": "tfOYr1uOAIk",
+  "title": "Emoción con acordes de tres notas",
+  "original": "Sound Like You've Played For Years Using ONLY Triads",
+  "author": "Pro Piano Series (Steve Rosen)",
+  "lang": "inglés",
+  "about": "Tres acordes sencillos, Lam, Fa y Rem, que emocionan moviendo una sola nota. De aquí sale el nivel «Acordes que respiran».",
+  "learn": ["La nota de en medio: 2–3–4–3", "Una mano quieta y la otra en movimiento", "Las dos manos en sentido contrario", "Inversiones en espejo"],
+  "ready": "respira",
+  "steps": ["respira0", "respira", "respirap", "ancla", "puente", "respirapz", "espejo"],
+  "piece": "respirapz"
  }
 ]

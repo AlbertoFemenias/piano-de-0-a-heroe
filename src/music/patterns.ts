@@ -55,6 +55,12 @@ export const stepDown = (c: Ctx, m: number) => {
 };
 const sUp = stepUp,
   sDn = stepDown;
+/** Tríada cuya nota de en medio se mueve por la escala: -1 la de abajo, 1 la de arriba. */
+const breathe = (c: Ctx, [r, t, f]: number[], path: number[]) => path.map(d => [r, d < 0 ? sDn(c, t) : d > 0 ? sUp(c, t) : t, f]);
+/** Una tríada y sus dos inversiones, subiendo, y vuelta a la de en medio. */
+const climb = ([a, b, d]: number[]) => { const p = [[a, b, d], [b, d, a + 12], [d, a + 12, b + 12]]; return [p[0], p[1], p[2], p[1]] };
+/** El acorde de la tonalidad en posición fundamental, por encima del Do central. */
+const home = (c: Ctx) => { const r = above(c.seq.key.pc, 61), t = sUp(c, sUp(c, r)); return [r, t, sUp(c, sUp(c, t))] };
 const tone = (c: Ctx, deg: string): Tone | undefined => c.chord.tn.find(t => degreeBase(t.lab) === deg);
 const ripT = (c: Ctx, m: number) => {
   const t = tone(c, '3');
@@ -120,6 +126,8 @@ export const LEFT: Record<string, Pattern> = {
     n: 'Octavas 3+3+2',
     f: c => [ev(0, 1.4, [c.B, c.O], 0.8), ev(1.5, 1.4, [c.B, c.O], 0.68), ev(3, 0.95, [c.B, c.O], 0.72)]
   },
+  respiraL: { n: 'Acorde que respira (2–3–4–3)', f: c => breathe(c, [c.B, c.T3, c.P5], [-1, 0, 1, 0]).map((n, i) => ev(i, 1, n, i ? 0.46 : 0.6)) },
+  espejoL: { n: 'Inversiones que suben', f: c => climb([c.B, c.T3, c.P5]).map((n, i) => ev(i, 1, n, i ? 0.46 : 0.6)) },
   none: { n: 'Nada (la tocas tú)', f: () => [] },
   valsL: { n: 'Bajo de vals', f: c => [ev(0, 0.95, [c.B], 0.78), ev(1, 0.7, c.LC, 0.42), ev(2, 0.7, c.LC, 0.4)] },
   bossaL: {
@@ -543,6 +551,21 @@ export const RIGHT: Record<string, Pattern> = {
       });
     }
   },
+  respira: { n: 'Acorde que respira (2–3–4–3)', f: c => breathe(c, c.V, [-1, 0, 1, 0]).map((n, i) => ev(i, 1, n, i ? 0.5 : 0.62)) },
+  respirap: {
+    n: 'Acorde que respira, partido',
+    f: c => breathe(c, c.V, [-1, 0, 1, 0]).flatMap(([r, x, f], i) => [ev(i, 0.95, [r], 0.58), ev(i + 0.5, 0.5, [x, f], 0.44)])
+  },
+  puente: { n: 'El puente (4–3–2–3)', f: c => breathe(c, c.V, [1, 0, -1, 0]).map((n, i) => ev(i, 1, n, i ? 0.5 : 0.62)) },
+  ancla: { n: 'Acorde de casa, quieto', f: c => [ev(0, 2, home(c), 0.52), ev(2, 2, home(c), 0.44)] },
+  anclarp: {
+    n: 'Acorde de casa en arpegio 1–2–3–5',
+    f: c => {
+      const [r, t, f] = home(c), up = [r, sUp(c, r), t, f];
+      return range(8).map(i => ev(i * 0.5, 0.5, [up[i % 4]], i % 4 ? 0.44 : 0.54));
+    }
+  },
+  espejo: { n: 'Inversiones que bajan', f: c => { const [a, b, d] = climb(c.V[0] < 69 ? c.V.map(m => m + 12) : c.V); return [d, b, a, b].map((n, i) => ev(i, 1, n, i ? 0.5 : 0.62)) } },
   none: { n: 'Nada (la tocas tú)', f: () => [] },
   valsR: { n: 'Vals: acorde y eco', f: c => [ev(0, 3, [c.V[c.V.length - 1]], 0.6), ev(1, 1.8, c.V.slice(0, -1), 0.4)] },
   bossaR: {

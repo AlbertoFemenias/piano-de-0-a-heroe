@@ -825,6 +825,91 @@
   },
   {
    "n": 12,
+   "block": 1,
+   "title": "Acordes que respiran",
+   "hook": "Sin ningún acorde nuevo: mueves una sola nota dentro del acorde y un cambio de tres acordes pasa a sonar a banda sonora.",
+   "outcome": "una pieza lenta y emotiva con tres tríadas",
+   "piece": "Acordes que respiran",
+   "steps": [
+    {
+     "id": "respira0",
+     "kind": "listen",
+     "title": "Una nota que tira",
+     "body": [
+      {"p": "Tres acordes de tres notas: **Lam – Fa – Rem**, y vuelta a Lam. Primero quietos; después, con la nota de en medio moviéndose:"},
+      {"ex": [{"l": "Quietos", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "redonda", "bpm": 66, "bassLo": 45, "bassHi": 57}}, {"l": "Respirando", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "respira", "bpm": 66, "bassLo": 45, "bassHi": 57}}, {"l": "Las dos manos", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "puente", "bpm": 66, "bassLo": 45, "bassHi": 57}}]},
+      {"p": "La nota de en medio, la 3.ª, tiene dos vecinas: la **2.ª**, justo debajo, y la **4.ª**, justo encima. Cuando tocas una de ellas, el oído pide que vuelva a la 3.ª. Esa espera es lo que emociona. La 2.ª ya la usaste en tus adornos **sus2**; con la 4.ª, el acorde se llama **sus4**."}
+     ],
+     "goal": "Escucha las tres versiones y canta la nota que se mueve."
+    },
+    {
+     "id": "respira",
+     "kind": "play",
+     "title": "El acorde que respira: 2–3–4–3",
+     "body": [
+      {"p": "El pulgar y el meñique no se mueven en todo el compás. Solo cambia la nota de en medio, una por tiempo: **2.ª, 3.ª, 4.ª, 3.ª**. Usa los dedos 2, 3 y 4."},
+      {"p": "En Lam: **Si, Do, Re, Do**. En Fa: **Sol, La, Si, La**. En Rem: **Mi, Fa, Sol, Fa**. Todo en teclas blancas."}
+     ],
+     "goal": "Dos vueltas lentas, dejando que la 3.ª suene más suave que sus vecinas.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "respira", "bpm": 66, "bassLo": 45, "bassHi": 57},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
+     "id": "respirap",
+     "kind": "play",
+     "title": "Respirar con el acorde partido",
+     "body": [
+      {"p": "Lo mismo, con una técnica que ya tienes: el pulgar en el pulso y las otras dos notas en la «y». La nota de en medio sigue haciendo **2.ª, 3.ª, 4.ª, 3.ª**, una en cada tiempo."}
+     ],
+     "goal": "Dos vueltas sin acelerar. Con pedal, si tienes; cámbialo en cada acorde.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "red", "rh": "respirap", "bpm": 66, "bassLo": 45, "bassHi": 57},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "ancla",
+     "kind": "play",
+     "title": "Una mano quieta y la otra respira",
+     "body": [
+      {"p": "La derecha se queda en **Lam** (La–Do–Mi) toda la pieza, aunque los acordes cambien. Puede hacerlo porque Lam comparte dos notas con Fa y una con Rem: lo que sobra añade color."},
+      {"p": "Tú tocas la izquierda, que respira: el meñique y el pulgar quietos y, en medio, **2.ª, 3.ª, 4.ª, 3.ª**."}
+     ],
+     "goal": "Dos vueltas de izquierda. Después, las dos manos.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "ancla", "bpm": 66, "bassLo": 45, "bassHi": 57},
+     "you": "L",
+     "speed": 0.6
+    },
+    {
+     "id": "puente",
+     "kind": "play",
+     "title": "El puente: cada mano hacia un lado",
+     "body": [
+      {"p": "La izquierda sigue con **2.ª, 3.ª, 4.ª, 3.ª** y la derecha hace lo contrario: **4.ª, 3.ª, 2.ª, 3.ª**. Se separan y se encuentran siempre en la 3.ª, en los tiempos 2 y 4."},
+      {"p": "Empieza solo con Lam, muy despacio: izquierda **Si, Do, Re, Do** y derecha **Re, Do, Si, Do**. Cuando salga sin pensar, añade Fa y Rem."}
+     ],
+     "goal": "Una vuelta entera con las dos manos, aunque sea en velocidad Lenta.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "puente", "bpm": 60, "bassLo": 45, "bassHi": 57},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "respirapz",
+     "kind": "piece",
+     "title": "Tu pieza: acordes que respiran",
+     "body": [
+      {"p": "Tres acordes y seis maneras de tocarlos: **quieto → respira → fluye → la mano quieta → el puente → se aleja**, y un Lam final. Crece hasta el puente y termina casi en silencio."},
+      {"p": "En la última parte, la derecha toca Lam en arpegio con la 2.ª dentro: **La, Si, Do, Mi**."}
+     ],
+     "goal": "La pieza entera tocando tú la derecha; después, con las dos manos.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "redonda", "bpm": 66, "bassLo": 45, "bassHi": 57, "end": "i", "arr": [{"lab": "Quieto", "lh": "triada", "rh": "redonda", "n": 1, "t": "Solo los acordes. Deja que suenen."}, {"lab": "Respira", "lh": "triada", "rh": "respira", "n": 1, "t": "Se mueve la nota de en medio."}, {"lab": "Fluye", "lh": "red", "rh": "respirap", "n": 1, "t": "Lo mismo, partido."}, {"lab": "La mano quieta", "lh": "respiraL", "rh": "ancla", "n": 1, "t": "La derecha no se mueve; respira la izquierda."}, {"lab": "El puente", "lh": "respiraL", "rh": "puente", "n": 2, "t": "Las dos manos, cada una hacia un lado."}, {"lab": "Se aleja", "lh": "triada", "rh": "anclarp", "n": 1, "t": "Lam en arpegio, cada vez más suave."}]},
+     "you": "R",
+     "speed": 0.8
+    }
+   ]
+  },
+  {
+   "n": 13,
    "block": 2,
    "title": "Inversiones: deja de saltar",
    "hook": "El truco que separa a un principiante de alguien que suena bien: cambiar de acorde casi sin mover la mano.",
@@ -927,7 +1012,7 @@
    ]
   },
   {
-   "n": 13,
+   "n": 14,
    "block": 2,
    "title": "Acordes de paso: la balada se mueve",
    "hook": "Entre dos acordes cabe otro. Con dos trucos de teclas blancas, los cuatro acordes de siempre dejan de sonar quietos.",
@@ -988,7 +1073,7 @@
    ]
   },
   {
-   "n": 14,
+   "n": 15,
    "block": 2,
    "title": "Ritmo: el mismo acorde, otro estilo",
    "hook": "Hasta ahora has tocado en el pulso. Aquí aprendes a tocar entre los pulsos: lo que hace que suene a pop, a latino o a reggae.",
@@ -1070,7 +1155,7 @@
    ]
   },
   {
-   "n": 15,
+   "n": 16,
    "block": 2,
    "title": "El blues y la séptima",
    "hook": "Doce compases, tres acordes y una nota extra que les da el sabor del blues: la base del rock and roll.",
@@ -1141,7 +1226,7 @@
    ]
   },
   {
-   "n": 16,
+   "n": 17,
    "block": 2,
    "title": "Improvisar: escalas que no fallan",
    "hook": "Con cinco o seis notas bien elegidas puedes inventar melodías encima de cualquier base. Empiezas sobre la balada y terminas sobre el blues.",
@@ -1200,7 +1285,7 @@
    ]
   },
   {
-   "n": 17,
+   "n": 18,
    "block": 2,
    "title": "Termina tu pieza ambiental",
    "hook": "Vuelves a la pieza del nivel {n:curso1-4} con capas nuevas y una parte en la que la melodía la inventas tú.",
@@ -1270,7 +1355,7 @@
    ]
   },
   {
-   "n": 18,
+   "n": 19,
    "block": 3,
    "title": "Adornos de pianista: roces, cascadas y bajo",
    "hook": "Tres adornos que valen para cualquier canción y que ya no dependen de la posición de la mano: uno para la derecha, uno para el final de la vuelta y uno para la izquierda.",
@@ -1315,6 +1400,20 @@
      "speed": 0.6
     },
     {
+     "id": "espejo",
+     "kind": "play",
+     "title": "Las manos en espejo",
+     "body": [
+      {"p": "Las inversiones, a dos manos y en direcciones contrarias: la izquierda **sube** por las tres posiciones del acorde mientras la derecha **baja**. Una por tiempo, y en el 4 se vuelve a la de en medio."},
+      {"p": "En Lam, la izquierda hace **La–Do–Mi, Do–Mi–La, Mi–La–Do** y la derecha, al revés: **Mi–La–Do, Do–Mi–La, La–Do–Mi**. Practica cada mano por separado antes de juntarlas."}
+     ],
+     "goal": "Una vuelta con cada mano y otra con las dos.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "espejoL", "rh": "espejo", "bpm": 60, "bassLo": 45, "bassHi": 57},
+     "you": "both",
+     "speed": 0.6,
+     "theory": "inversiones"
+    },
+    {
      "id": "adornp",
      "kind": "piece",
      "title": "Tu balada con adornos en las dos manos",
@@ -1329,7 +1428,7 @@
    ]
   },
   {
-   "n": 19,
+   "n": 20,
    "block": 3,
    "title": "Color: séptimas y sus",
    "hook": "Añadir una sola nota convierte acordes sencillos en sonido de jazz, de lo-fi o de pop moderno.",
@@ -1342,7 +1441,7 @@
      "title": "Una nota más",
      "body": [
       {"p": "Cambiar o añadir una nota a la tríada cambia su color sin cambiar su función:"},
-      {"li": [{"t": "**maj7**: Do–Mi–Sol–Si. Soñador; también se escribe Do7M.", "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "maj7", "inv": 0}]}, {"t": "**m7**: Re–Fa–La–Do. Suave y melancólico.", "ex": [{"l": "Escuchar", "k": "chord", "root": [1, 0], "q": "m7", "inv": 0}]}, {"t": "**7**: Sol–Si–Re–Fa. Tensión que quiere resolver; la base del blues.", "ex": [{"l": "Escuchar", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}]}, {"t": "**sus2 y sus4**: Do–Re–Sol y Do–Fa–Sol. Sin 3.ª, suenan abiertos. El sus2 ya lo usas en tus adornos.", "ex": [{"l": "sus2", "k": "chord", "root": [0, 0], "q": "sus2", "inv": 0}, {"l": "sus4", "k": "chord", "root": [0, 0], "q": "sus4", "inv": 0}]}, {"t": "**add9**: Do–Re–Mi–Sol. El brillo del pop moderno.", "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "add9", "inv": 0}]}]},
+      {"li": [{"t": "**maj7**: Do–Mi–Sol–Si. Soñador; también se escribe Do7M.", "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "maj7", "inv": 0}]}, {"t": "**m7**: Re–Fa–La–Do. Suave y melancólico.", "ex": [{"l": "Escuchar", "k": "chord", "root": [1, 0], "q": "m7", "inv": 0}]}, {"t": "**7**: Sol–Si–Re–Fa. Tensión que quiere resolver; la base del blues.", "ex": [{"l": "Escuchar", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}]}, {"t": "**sus2 y sus4**: Do–Re–Sol y Do–Fa–Sol. Sin 3.ª, suenan abiertos. Son los acordes que respiran del nivel {n:respirapz}.", "ex": [{"l": "sus2", "k": "chord", "root": [0, 0], "q": "sus2", "inv": 0}, {"l": "sus4", "k": "chord", "root": [0, 0], "q": "sus4", "inv": 0}]}, {"t": "**add9**: Do–Re–Mi–Sol. El brillo del pop moderno.", "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "add9", "inv": 0}]}]},
       {"ex": [{"l": "Sus4 que resuelve en mayor", "k": "prog", "key": 0, "steps": [["Isus4"], ["I"], ["Isus4"], ["I"]]}]}
      ],
      "goal": "Escucha cada color y elige tu favorito.",
@@ -1410,7 +1509,7 @@
    ]
   },
   {
-   "n": 20,
+   "n": 21,
    "block": 3,
    "title": "Acordes de paso con aire de góspel",
    "hook": "Los dos acordes de paso que más empujan: el disminuido y el dominante. Un cambio normal pasa a sonar a góspel.",
@@ -1469,7 +1568,7 @@
    ]
   },
   {
-   "n": 21,
+   "n": 22,
    "block": 3,
    "title": "Acordes prestados y flamenco",
    "hook": "Acordes de fuera de la tonalidad que ponen la piel de gallina, y el sonido más español del piano.",
@@ -1548,7 +1647,7 @@
    ]
   },
   {
-   "n": 22,
+   "n": 23,
    "block": 3,
    "title": "Tu propia música",
    "hook": "Escuchas las progresiones más famosas, eliges los ingredientes y creas tu propia canción.",

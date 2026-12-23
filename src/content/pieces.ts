@@ -36,6 +36,7 @@ export const PIECES: Piece[] = [
     sec('Estrofa 2', 'balada', 'redonda', 2, 'Entra tu 1–5–8.'), sec('Puente', 'balada', 'arpeg', 1, 'Las dos manos en movimiento. Una vuelta y basta.'), sec('Último estribillo', 'oct', 'sinc', 2, 'Con síncopa: lo más vivo.')]),
   route('cancion1', 'Tu primera canción entera', 'Seis partes que crecen, avisan y descansan', 'curso2-0'),
   route('curso2-9', 'Cuatro acordes con todos los adornos', 'Para lucirse', 'curso2-0'),
+  route('respirapz', 'Acordes que respiran', 'Lenta y emotiva, con solo tres acordes', 'curso2-0'),
   route('baladainv', 'La balada sin saltos', 'La misma balada, con la mano quieta', 'posiciones'),
   sheet('rock', 'Rock clásico en Sol', 'Tres acordes y mucha energía', 'posiciones'),
   sheet('blues', 'Blues de doce compases', 'Con tu propio solo en medio', 'sept7'),

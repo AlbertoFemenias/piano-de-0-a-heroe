@@ -22,12 +22,13 @@ const P = (id: string): Lesson => { const p = PATTERNS.find(x => x.id === id)!; 
 const LEFT_AT: Record<string, () => Lesson> = {
   red: () => S('curso2-0'), sosten: () => S('curso2-0'), uno: () => S('quietap'), quinta: () => S('quieta'), r5: () => S('curso1-1'), oct: () => S('estribillo'), balada: () => S('iz158'),
   alberti: () => S('ochoiz'), oompa: () => S('ochoiz'), tresillo: () => S('tresillo'), walk: () => S('iivi'), boogie: () => S('blues'), rock56: () => S('iz56'),
-  amb: () => P('abierto'), oct8: () => P('cine')
+  respiraL: () => S('ancla'), espejoL: () => S('espejo'), amb: () => P('abierto'), oct8: () => P('cine')
 };
 const RIGHT_AT: Record<string, () => Lesson> = {
   redonda: () => S('curso2-0'), bloque: () => S('curso2-1'), drone: () => S('quieta'), drone8: () => S('quieta8'), corch: () => S('texcorch'), partido: () => S('texpartido'),
   arpeg: () => S('texarpeg'), sinc: () => S('sincopa'), cont: () => S('contra'), b24: () => S('rockp'), impro: () => S('escalas'), tres: () => S('curso1-3'), q5: () => S('curso1-5'),
   ter: () => S('curso1-6'), imp5: () => S('curso1-7'), roll: () => S('formabaja'), sus2f: () => S('curso2-3'), sus2r: () => S('curso2-4'), turn: () => S('curso2-5'), hop: () => S('curso2-6'),
+  respira: () => S('respira'), respirap: () => S('respirap'), ancla: () => S('ancla'), anclarp: () => S('ancla'), puente: () => S('puente'), espejo: () => S('espejo'),
   bump: () => S('curso2-7'), cascsus: () => S('curso2-8'), mix4: () => S('curso2-8'), rumba: () => S('rumba'), trem: () => P('trem'), bord: () => P('bord'), carr: () => P('carr'), cima: () => P('abierto')
 };
 const FILL_AT: Partial<Record<Fill, () => Lesson>> = { grace: () => S('agrace'), casc: () => S('acasc'), crom: () => S('acrom'), sus: () => P('sus43'), gosp: () => P('mezcla'), pass: () => P('mezcla') };

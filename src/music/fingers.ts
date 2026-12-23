@@ -66,7 +66,10 @@ export function addFingers<T extends Item>(notes: T[]): T[] {
   const slots = new Map<string, T[]>();
   for (const n of notes) { const k = n.ci + n.h; (slots.get(k) || slots.set(k, []).get(k)!).push(n) }
   for (const ns of slots.values()) {
-    const h = ns[0].h, ms = [...new Set(ns.map(n => n.m))].sort((a, b) => a - b), shape = handShape(ms, h);
+    const h = ns[0].h, ms = [...new Set(ns.map(n => n.m))].sort((a, b) => a - b);
+    // Acordes enteros que se desplazan (inversiones seguidas): la mano se mueve, cada uno con sus dedos naturales.
+    const moves = ms.length > 3 && ms[ms.length - 1] - ms[0] > 12 && ns.some(n => ns.filter(x => x.t === n.t).length >= 3);
+    const shape = moves ? null : handShape(ms, h);
     if (shape) { ns.forEach(n => { n.f = shape[ms.indexOf(n.m)] }); continue }
     const at: T[][] = [];
     for (const n of ns) { const g = at[at.length - 1]; if (g && Math.abs(g[0].t - n.t) < .02) g.push(n); else at.push([n]) }

@@ -27,7 +27,7 @@ export interface AppState {
   jams: SavedJam[]; draft: MusicConfig | null; read: string[]; settings: Settings;
 }
 
-const ROUTE = 3;
+const ROUTE = 4;
 const KEY = 'piano-heroe.v2', OLD_KEY = 'piano0h';
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const addDays = (iso: string, n: number) => { const [y, m, d] = iso.split('-').map(Number); return today(new Date(y, m - 1, d + n, 12)) };
