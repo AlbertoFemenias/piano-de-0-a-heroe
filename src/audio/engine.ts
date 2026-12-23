@@ -118,7 +118,7 @@ function keep(v: Voice) {
   return v;
 }
 
-function sampled(m: number, t: number, d: number, v: number, felt: boolean): Voice | null {
+function sampled(m: number, t: number, d: number, v: number, felt: boolean, trim: number): Voice | null {
   const strong = !felt && v > .6 && samples.f.size === SAMPLE_NOTES.length, bank = strong ? samples.f : samples.s;
   let near = -1, dist = 99;
   for (const k of bank.keys()) if (Math.abs(k - m) < dist) { dist = Math.abs(k - m); near = k }
@@ -131,7 +131,7 @@ function sampled(m: number, t: number, d: number, v: number, felt: boolean): Voi
   lp.Q.value = .3;
   // Los agudos de un piano real suenan más débiles y cortos que los graves.
   const register = m > 72 ? 1 - (m - 72) * .011 : m < 48 ? .92 : 1;
-  const peak = Math.pow(v, 1.5) * .62 * register * (felt ? 1.12 : 1);
+  const peak = Math.pow(v, 1.5) * .62 * register * (felt ? 1.12 : 1) * trim;
   g.gain.setValueAtTime(felt ? 0 : peak, t);
   if (felt) g.gain.linearRampToValueAtTime(peak, t + .014);
   const rel = m > 88 ? .8 : .16 + (72 - Math.min(72, m)) * .004;
@@ -144,9 +144,9 @@ function sampled(m: number, t: number, d: number, v: number, felt: boolean): Voi
   return keep({ end, stop: (at2, r = .06) => { g.gain.cancelScheduledValues(at2); g.gain.setTargetAtTime(0, at2, r); try { src.stop(at2 + r * 6) } catch { /* ya parada */ } } });
 }
 
-function electric(m: number, t: number, d: number, v: number): Voice {
+function electric(m: number, t: number, d: number, v: number, trim: number): Voice {
   const c = ctx!, f = hz(m), out = c.createGain(), nodes: OscillatorNode[] = [];
-  const level = Math.pow(v, 1.4) * .17 * (m > 72 ? 1 - (m - 72) * .012 : 1), life = Math.max(.6, 3.2 - (m - 48) * .035);
+  const level = Math.pow(v, 1.4) * .17 * trim * (m > 72 ? 1 - (m - 72) * .012 : 1), life = Math.max(.6, 3.2 - (m - 48) * .035);
   out.gain.setValueAtTime(0, t);
   out.gain.linearRampToValueAtTime(level, t + .004);
   out.gain.setTargetAtTime(level * .12, t + .01, life);
@@ -169,12 +169,12 @@ function electric(m: number, t: number, d: number, v: number): Voice {
   return keep({ end, stop: (at, r = .05) => { out.gain.cancelScheduledValues(at); out.gain.setTargetAtTime(0, at, r); nodes.forEach(n => { try { n.stop(at + r * 6) } catch { /* ya parada */ } }) } });
 }
 
-/** Toca una nota MIDI `m` en el instante `t` del reloj de audio. */
-export function playNote(m: number, t: number, d: number, v = .7): Voice | null {
+/** Toca una nota MIDI `m` en el instante `t` del reloj de audio. `trim` sube o baja el volumen sin cambiar el timbre. */
+export function playNote(m: number, t: number, d: number, v = .7, trim = 1): Voice | null {
   if (!ctx) return null;
   t = Math.max(t, ctx.currentTime);
   v = Math.max(.05, Math.min(1, v));
-  return (instrument !== 'electric' && sampled(m, t, d, v, instrument === 'felt')) || electric(m, t, d, v);
+  return (instrument !== 'electric' && sampled(m, t, d, v, instrument === 'felt', trim)) || electric(m, t, d, v, trim);
 }
 export function silence(release = .05) {
   if (!ctx) return;

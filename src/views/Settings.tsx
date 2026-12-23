@@ -62,7 +62,7 @@ export function Settings() {
     <section><h2>Acerca de</h2>
       <p><a href="#portada">Ver la portada</a></p>
       <p><b>Privacidad.</b> No hay cuentas, anuncios ni analítica. Lo que haces se guarda solo en tu navegador y no se envía a ningún sitio.</p>
-      <p><b>Créditos.</b> Piano: Salamander Grand Piano, de Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>), recortado y recodificado. Letra: Gabarito y Atkinson Hyperlegible Next (licencia OFL). Algunos patrones se inspiran en lecciones de Birds Piano Academy, enlazadas en cada uno.</p>
+      <p><b>Créditos.</b> Piano: Salamander Grand Piano, de Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>), recortado y recodificado. Letra: Gabarito y Atkinson Hyperlegible Next (licencia OFL). Algunos patrones se inspiran en lecciones de Birds Piano Academy y de Pro Piano Series (Steve Rosen), enlazadas en Vídeos.</p>
       <p class="mute">Versión {__VERSION__}</p></section>
   </div>;
 }

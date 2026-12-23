@@ -30,7 +30,7 @@ export function Performance({ player, romans, onPlay, relay, mix }: { mix?: bool
   const sung = player.seq.chords.some(c => c.ly), notes = useSignal(false), reading = sung && !notes.value;
   const play = () => {
     // Otro orden cada vez, sin repetir la que abría.
-    if (mix && player.cfg.arr) { const a = player.cfg.arr, first = 1 + Math.floor(Math.random() * (a.length - 1)), rest = a.filter((_, i) => i !== first).sort(() => Math.random() - .5); player.load({ ...player.cfg, arr: [a[first], ...rest] }) }
+    if (mix && player.cfg.arr && !player.region.value) { const a = player.cfg.arr, first = 1 + Math.floor(Math.random() * (a.length - 1)), rest = a.filter((_, i) => i !== first).sort(() => Math.random() - .5); player.load({ ...player.cfg, arr: [a[first], ...rest] }) }
     onPlay?.(); void player.play({ countIn: settings.value.countIn, guide: settings.value.guide }) };
   const cfg = player.cfg, st = player.status.value, sec = player.seq.chords[Math.max(0, player.chord.value)];
   const scale = (cfg.arr ? improvises(sec.rhp) : improvises(cfg.rh) || cfg.rh === 'none') && player.you.value && player.you.value !== 'L'
@@ -131,9 +131,9 @@ function StepBody({ data }: { data: StepRef }) {
       {sheet && <p><a href={'#chuleta-' + sheet.id}>Chuleta: {sheet.title}</a></p>}
       {video && <p><a href="#videos">Vídeo: {video.title}</a></p>}
       {step.jam && <p><button class="btn alt" onClick={() => go('crear')}>Abrir el Jam para crear</button></p>}
-      {!step.quiz && <div class="ways">{before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}
+      {!step.quiz && <div class="stepways">{before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}
         {player && !(done && !bpm) && following && <a class="prev" href={'#paso-' + following.id}>Saltar por ahora</a>}</div>}
-      <div class="foot">
+      <div class="stepfoot">
         {step.goal && <p class="goal"><b>Objetivo</b> {step.goal}</p>}
         {!step.quiz && (player && !(done && !bpm) ? <div class="next rate" role="group" aria-label="¿Cómo te sale?">
           <button class="btn alt" onClick={() => rate(1)}>Todavía no</button><button class="btn alt" onClick={() => rate(2)}>Casi</button>

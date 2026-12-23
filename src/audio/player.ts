@@ -11,6 +11,11 @@ export interface PlayOptions {
 }
 export type Status = 'stopped' | 'preparing' | 'counting' | 'playing';
 
+/** Iguala a medias el volumen entre piezas: un boogie lleno de notas suena mucho más fuerte que tres notas sueltas. */
+export function trimOf(notes: Note[], seconds: number, spb: number): number {
+  const energy = notes.reduce((a, n) => a + n.v ** 3 * Math.min(1.2, n.d * spb), 0) / Math.max(1, seconds);
+  return energy ? Math.max(.62, Math.min(1.5, Math.pow(.5 / energy, .4))) : 1;
+}
 /** Solo suena un reproductor a la vez. */
 export const current = signal<Player | null>(null);
 export const stopAll = () => { current.value?.stop(); silence() };
@@ -40,6 +45,7 @@ export class Player {
   private passes = new Map<number, Note[]>();
   private groove: DrumHit[] = [];
   private seed = 1;
+  private trim = 1;
   private t0 = 0; private b0 = 0; private cursor = 0; private timer = 0; private raf = 0;
   private opt: PlayOptions = {};
   private pausedAt = 0;
@@ -51,6 +57,7 @@ export class Player {
     this.cfg = cfg;
     this.seq = buildSequence(cfg);
     this.passes.clear();
+    this.trim = trimOf(notesOf(this.seq, cfg, 1), this.seq.length * 60 / cfg.bpm, 60 / cfg.bpm);
     this.region.value = null;
     this.groove = grooveHits(cfg.drums, this.seq.meter);
     if (!this.active.value) { this.pausedAt = 0; this.chord.value = -1 }
@@ -171,7 +178,7 @@ export class Player {
         const mute = this.silentFor(n.h, pass);
         if (mute && !this.guide.value) continue;
         const v = n.v * (.96 + Math.random() * .08) * (mute ? .45 : 1);
-        playNote(n.m, at(g) + (Math.random() - .5) * .006, Math.min(n.d, b - n.t) * spb * .98, v);
+        playNote(n.m, at(g) + (Math.random() - .5) * .006, Math.min(n.d, b - n.t) * spb * .98, v, this.trim);
       }
       if (this.drums.value && this.groove.length) {
         const M = this.seq.meter, end = once ? this.seq.chords[this.seq.chords.length - (this.cfg.end ? 1 : 0)]?.start ?? L : L;

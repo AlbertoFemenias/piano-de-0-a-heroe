@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 import { stopAll } from '../audio/player';
 
-const read = () => decodeURIComponent(location.hash.slice(1));
+const read = () => { const h = location.hash.slice(1); try { return decodeURIComponent(h) } catch { return h } };
 export const route = signal(read());
 /** Pantalla de la que se viene, para ofrecer la vuelta. */
 export const previous = { route: '' };

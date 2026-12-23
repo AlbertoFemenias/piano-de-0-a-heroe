@@ -106,12 +106,12 @@ export function saveTempo(id: string, bpm: number) {
 }
 export function completeStep(id: string) {
   // Repasar un paso ya hecho no cambia por dónde vas en la ruta.
-  update(s => (s.done[id] ? {} : { done: { ...s.done, [id]: today() }, last: id }));
+  update(s => (s.done[id] ? {} : { started: true, done: { ...s.done, [id]: today() }, last: id }));
   markSession(id);
   addPractice(0);
 }
 export function undoStep(id: string) { update(s => { const done = { ...s.done }, feel = { ...s.feel }; delete done[id]; delete feel[id]; return { done, feel } }) }
-export const rateStep = (id: string, g: Feel['g']) => update(s => ({ feel: { ...s.feel, [id]: { g, at: today() } } }));
+export const rateStep = (id: string, g: Feel['g']) => update(s => ({ started: true, feel: { ...s.feel, [id]: { g, at: today() } } }));
 
 export function markSession(id: string) {
   update(s => { const d = today(), cur = s.session.date === d ? s.session.ids : []; return { session: { date: d, ids: cur.includes(id) ? cur : [...cur, id] } } });
@@ -120,7 +120,7 @@ export function markSession(id: string) {
 export function addPractice(seconds: number) {
   update(s => { const d = today(); return { days: { ...s.days, [d]: Math.round((s.days[d] || 0) + seconds) } } });
 }
-export const touchPiece = (id: string) => update(s => ({ pieces: { ...s.pieces, [id]: today() } }));
+export const touchPiece = (id: string) => update(s => ({ started: true, pieces: { ...s.pieces, [id]: today() } }));
 
 export const togglePart = (id: string, i: number) => update(s => { const l = s.parts[id] || []; return { parts: { ...s.parts, [id]: l.includes(i) ? l.filter(x => x !== i) : [...l, i] } } });
 

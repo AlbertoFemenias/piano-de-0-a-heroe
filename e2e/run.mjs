@@ -72,6 +72,9 @@ for (const g of ['cifrado-A', 'cifrado-B', 'nombra-A', 'nombra-B', 'nombra-C', '
 }
 await go('juego-eco-A'); await click('Escuchar'); await p.waitForFunction(() => /Empieza en/.test(document.querySelector('.ask').textContent)); for (let i = 0; i < 3; i++) { await p.evaluate(() => { const e = document.querySelector('[data-m="60"]'); e.scrollIntoView({ block: 'center' }) }); const b = await p.$eval('[data-m="60"]', e => { const q = e.getBoundingClientRect(); return [q.x + q.width / 2, q.bottom - 12] }); await p.mouse.click(...b) } ok(/Eran|Bien/.test(await text('.verdict')), 'eco');
 await go('paso-leerdo'); await p.click('.play.big'); await wait(5500); ok(await p.$('.perf .hoja [aria-current]') && !(await p.$('.perf .roll')) && await lit() === 0, 'leer sin notas'); await click('Notas'); await wait(400); ok(await p.$('.perf .roll'), 'ver las notas'); await click('Notas'); await p.evaluate(() => document.querySelector('.play.big').click());
+await go('portada'); ok(await p.evaluate(() => document.querySelector('footer').getBoundingClientRect().top > document.querySelector('.hero').getBoundingClientRect().bottom), 'el pie de la portada no pisa el teclado');
+await go('%E0'); ok(/no existe/.test(await text('h1')), 'dirección mal escrita');
+await go('paso-libremix'); await p.evaluate(() => document.querySelectorAll('.chords button')[2].click()); await p.click('.play.big'); await wait(500); ok(await p.$('.strip[data-loop=true]'), 'la mezcla al azar respeta el bucle'); await p.click('.play.big');
 await go('juego-conduccion-A'); await click('Ver solución'); ok(await lit() >= 3, 'conducción');
 // Ritmo: golpear justo donde toca, con un retraso constante.
 await go('juego-ritmo-A'); await wait(200);
