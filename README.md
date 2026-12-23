@@ -2,7 +2,7 @@
 
 https://albertofemenias.github.io/pianoodle/
 
-App web en español para aprender a improvisar y acompañar al piano, sin partituras: una ruta de 21 niveles, chuletas para el atril, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
+App web en español para aprender a improvisar y acompañar al piano, sin partituras: una ruta de 22 niveles, chuletas para el atril, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
 
 No necesita cuentas ni servidor. El progreso se guarda en el navegador, funciona sin conexión y se puede instalar.
 

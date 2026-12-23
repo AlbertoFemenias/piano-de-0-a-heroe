@@ -277,7 +277,7 @@
   "tag": "Clásico",
   "difficulty": "Medio",
   "minutes": 15,
-  "level": 16,
+  "level": 17,
   "hook": "Una ola de notas que sube de la izquierda a la derecha: suena difícil y es repetir una forma.",
   "music": {"custom": "I vi IV V", "key": 0, "lh": "rioL", "rh": "rio", "bpm": 72},
   "steps": [
@@ -295,7 +295,7 @@
   "tag": "Lo-fi",
   "difficulty": "Fácil",
   "minutes": 10,
-  "level": 18,
+  "level": 19,
   "hook": "Cuatro acordes de séptima con la misma forma de mano, bajando una tecla blanca cada vez.",
   "music": {"custom": "IVmaj7 iii7 ii7 Imaj7", "key": 0, "lh": "uno", "rh": "roll", "voic": "root", "bpm": 72},
   "steps": [
@@ -313,7 +313,7 @@
   "tag": "Rock",
   "difficulty": "Fácil",
   "minutes": 10,
-  "level": 14,
+  "level": 15,
   "hook": "La izquierda del rock and roll de los 50: solo se mueve el pulgar.",
   "music": {"prog": "blues", "key": 0, "lh": "rock56", "rh": "b24", "bpm": 120, "swing": 0.33},
   "steps": [
@@ -334,7 +334,7 @@
   "tag": "Flamenco",
   "difficulty": "Medio",
   "minutes": 15,
-  "level": 20,
+  "level": 21,
   "hook": "Lam – Sol – Fa – Mi con ritmo de rumba: el sonido más español del piano.",
   "music": {"prog": "andaluza", "key": 9, "lh": "oct", "rh": "rumba", "bpm": 104},
   "steps": [
@@ -377,7 +377,7 @@
   "tag": "Cine",
   "difficulty": "Muy fácil",
   "minutes": 5,
-  "level": 20,
+  "level": 21,
   "hook": "Fa → Fam → Do: un solo dedo baja un semitono y se te pone la piel de gallina.",
   "music": {"custom": "I IV iv I", "key": 0, "lh": "red", "rh": "redonda", "bpm": 60},
   "steps": [
@@ -469,7 +469,7 @@
   "tag": "Adornos",
   "difficulty": "Muy fácil",
   "minutes": 5,
-  "level": 18,
+  "level": 19,
   "hook": "El adorno más fácil: en vez de tocar el acorde de golpe, déjalo caer de abajo arriba, como un arpa.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "uno", "rh": "roll", "bpm": 72},
   "steps": [
@@ -490,7 +490,7 @@
   "tag": "Adornos",
   "difficulty": "Fácil",
   "minutes": 10,
-  "level": 17,
+  "level": 18,
   "hook": "Alterna rápido dos notas del acorde para que el sonido no se apague: dramático y fácil.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "red", "rh": "trem", "bpm": 70},
   "steps": [
@@ -512,7 +512,7 @@
   "tag": "Adornos",
   "difficulty": "Fácil",
   "minutes": 10,
-  "level": 17,
+  "level": 18,
   "hook": "La nota más aguda del acorde sube un paso, vuelve, baja un paso y vuelve: una melodía instantánea.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "uno", "rh": "bord", "bpm": 72},
   "steps": [
@@ -534,7 +534,7 @@
   "tag": "Adornos",
   "difficulty": "Medio",
   "minutes": 15,
-  "level": 17,
+  "level": 18,
   "hook": "Cuatro notas rápidas de la escala que suben y caen justo en la nota de arriba del siguiente acorde.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "red", "rh": "carr", "bpm": 66},
   "steps": [
@@ -552,7 +552,7 @@
   "tag": "Adornos",
   "difficulty": "Fácil",
   "minutes": 10,
-  "level": 17,
+  "level": 18,
   "hook": "Resbala desde la tecla de al lado hasta la tercera del acorde: el sabor del blues, el soul y el góspel.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "redonda", "fills": ["grace"], "every": true, "bpm": 76},
   "steps": [
@@ -570,7 +570,7 @@
   "tag": "Adornos",
   "difficulty": "Medio",
   "minutes": 15,
-  "level": 17,
+  "level": 18,
   "hook": "Al terminar cada vuelta, un arpegio rápido que desemboca en el primer acorde.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "balada", "rh": "redonda", "fills": ["casc"], "bpm": 72},
   "steps": [
@@ -591,7 +591,7 @@
   "tag": "Adornos",
   "difficulty": "Fácil",
   "minutes": 10,
-  "level": 17,
+  "level": 18,
   "hook": "En el último tiempo, la izquierda toca la tecla de al lado del siguiente bajo: el acorde llega solo.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "redonda", "fills": ["crom"], "every": true, "bpm": 76},
   "steps": [
@@ -608,7 +608,7 @@
   "tag": "Adornos",
   "difficulty": "Fácil",
   "minutes": 10,
-  "level": 17,
+  "level": 18,
   "hook": "Cada acorde empieza con una nota «en el aire» que luego se resuelve: suena a himno y a pop de estadio.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "bloque", "fills": ["sus"], "every": true, "bpm": 80},
   "steps": [
@@ -625,7 +625,7 @@
   "tag": "Adornos",
   "difficulty": "Reto",
   "minutes": 20,
-  "level": 17,
+  "level": 18,
   "hook": "Notas de adorno, carrerillas y bajo cromático a la vez: así suena un pianista acompañando.",
   "music": {"custom": "I V vi IV", "key": 0, "lh": "oct", "rh": "carr", "fills": ["grace", "crom"], "every": true, "bpm": 66},
   "steps": [

@@ -55,10 +55,10 @@
   "original": "4 MUST-KNOW Passing Chord Techniques",
   "author": "Birds Piano Academy",
   "lang": "inglés",
-  "about": "Cómo colar un acorde entre dos acordes para que la progresión del pop suene más rica. De aquí sale el nivel de acordes de paso.",
+  "about": "Cómo colar un acorde entre dos acordes para que la progresión del pop suene más rica. De aquí salen los dos niveles de acordes de paso.",
   "learn": ["El acorde vecino, sin mover el bajo", "Acordes con la 3.ª en el bajo", "Disminuidos a medio tono", "Dominantes secundarios"],
   "ready": "pasovecino",
-  "steps": ["paso0", "pasovecino", "pasobarra", "pasodim", "pasodom", "pasop"],
+  "steps": ["paso1", "pasovecino", "pasobarra", "pasop1", "paso0", "pasodim", "pasodom", "pasop"],
   "piece": "pasop"
  }
 ]

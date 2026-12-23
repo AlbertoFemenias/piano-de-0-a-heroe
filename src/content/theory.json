@@ -587,7 +587,7 @@
   "id": "improvisar",
   "title": "Improvisar",
   "summary": "Ideas sencillas para inventar melodías que suenen bien sobre cualquier progresión.",
-  "level": 15,
+  "level": 16,
   "body": [
    {"p": "Improvisar no es tocar notas al azar: es elegir pocas notas seguras y jugar con el ritmo. Estas ideas funcionan desde el primer día:"},
    {
@@ -629,7 +629,7 @@
   "id": "cuatro",
   "title": "Acordes de cuatro notas y otros colores",
   "summary": "Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.",
-  "level": 18,
+  "level": 19,
   "body": [
    {
     "p": "Si apilas una tercera más sobre la tríada salen los acordes de **séptima**, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:"
@@ -685,7 +685,7 @@
   "id": "progresiones",
   "title": "Progresiones que funcionan",
   "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
-  "level": 19,
+  "level": 20,
   "body": [
    {
     "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"
