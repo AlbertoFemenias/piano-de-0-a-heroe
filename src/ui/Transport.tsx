@@ -11,7 +11,7 @@ export const handHas = (p: Player) => ({ L: p.notes(0).some(n => n.h === 'L'), R
 export function Hands({ player }: { player: Player }) {
   return <div class="hands" role="group" aria-label="Yo toco">
     <span class="cap">Yo toco</span>
-    <div class="seg">{HANDS.map(([v, n, c]) => <button key={n} class={c} aria-pressed={player.you.value === v} onClick={() => { player.you.value = v }}>{n}</button>)}</div>
+    <div class="seg">{HANDS.map(([v, n, c]) => <button key={n} class={c} aria-pressed={player.you.value === v} onClick={() => { player.relay.value = false; player.you.value = v }}>{n}</button>)}</div>
   </div>;
 }
 export function Speed({ player }: { player: Player }) {
@@ -29,13 +29,14 @@ export function PlayButton({ player, onPlay, big }: { player: Player; onPlay: ()
     {st === 'preparing' && pianoState.value === 'loading' ? <span class="load">{Math.round(pianoProgress.value * 100)}<small>%</small></span> : <Icon n={on ? 'stop' : 'play'} s={big ? 30 : 24} />}
   </button>;
 }
-export function Toggles({ player, guide = true, climb = false }: { player: Player; guide?: boolean; climb?: boolean }) {
+export function Toggles({ player, guide = true, climb = false, relay = false }: { player: Player; guide?: boolean; climb?: boolean; relay?: boolean }) {
   const s = settings.value;
   return <div class="toggles">
     <button class="ic" aria-pressed={player.metro.value} title="Metrónomo" onClick={() => { player.metro.value = !player.metro.value }}><Icon n="metro" /><span>Clic</span></button>
     {player.hasDrums && <button class="ic" aria-pressed={player.drums.value} title="Batería" onClick={() => { player.drums.value = !player.drums.value }}><Icon n="tambor" /><span>Batería</span></button>}
     {guide && <button class="ic" aria-pressed={s.guide} title="Oír bajito lo que me toca" onClick={() => { setSettings({ guide: !s.guide }); player.guide.value = !s.guide }}><Icon n="guia" /><span>Guía</span></button>}
     <button class="ic" aria-pressed={s.fingers} title="Número de dedo en cada nota: 1 es el pulgar" onClick={() => setSettings({ fingers: !s.fingers })}><Icon n="mano" /><span>Dedos</span></button>
+    {relay && <button class="ic" aria-pressed={player.relay.value} title="Una vuelta la derecha, otra la izquierda y después las dos" onClick={() => { player.relay.value = !player.relay.value; if (!player.relay.value) player.you.value = 'both' }}><Icon n="bucle" /><span>Turnos</span></button>}
     {climb && <button class="ic" aria-pressed={player.climb.value} title="Sube un 5 % cada dos vueltas, hasta la velocidad normal" onClick={() => { player.climb.value = !player.climb.value }}><Icon n="subir" /><span>Subir</span></button>}
   </div>;
 }

@@ -30,6 +30,7 @@ export type GameLevel = 'A' | 'B' | 'C';
 export interface Step {
   id: string; kind: StepKind; title: string; body: Block[]; goal: string; theory?: string;
   music?: MusicConfig; you?: You; speed?: number; jam?: boolean;
+  /** Por turnos: una vuelta la derecha, otra la izquierda y después las dos. */ relay?: boolean;
   quiz?: { game: GameId; level: GameLevel; n: number };
 }
 export interface Level { n: number; block: number; title: string; hook: string; outcome: string; piece: string; steps: Step[] }

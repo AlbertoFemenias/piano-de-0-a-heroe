@@ -125,7 +125,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
             const s = base + n.t, e = base + Math.min(n.t + n.s, b), k = geo.get(n.m);
             if (e < g || s > g + beats || !k) { if (s > g + beats) break; continue }
             const x = k.x * W / 100 + 1.5, w = k.w * W / 100 - 3, bottom = Math.min(H + 12, y(s) - 1), top = Math.min(y(e) + 2, bottom - 9), h = bottom - top;
-            const own = !showApp || mine(n.h), now = s <= g && e > g && playing;
+            const hand = playing ? player.handAt(pass) : you, own = !showApp || hand === 'both' || hand === n.h, now = s <= g && e > g && playing;
             c.globalAlpha = own ? (now ? 1 : .92) : .3;
             c.fillStyle = now && own ? '#fff' : HAND[n.h];
             c.beginPath(); c.roundRect(x, top, w, h, Math.min(w / 2, h / 2, 9)); c.fill();

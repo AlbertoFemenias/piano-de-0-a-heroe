@@ -29,6 +29,8 @@ export class Player {
   readonly lapBpm = signal(0);
   /** Sube un poco la velocidad cada dos vueltas hasta la original. */
   readonly climb = signal(false);
+  /** Por turnos: la primera vuelta es de la derecha, la segunda de la izquierda y las demás de las dos. */
+  readonly relay = signal(false);
   /** Índice del acorde que suena. */
   readonly chord = signal(-1);
   readonly region = signal<[number, number] | null>(null);
@@ -72,7 +74,9 @@ export class Player {
   }
   get bpm() { return Math.round(this.cfg.bpm * this.speed.value) }
   private lapStart = 0;
-  private lapDone() { if (!this.region.value && this.you.value) this.lapBpm.value = this.lapStart ? Math.min(this.lapStart, this.bpm) : this.bpm; this.lapStart = this.bpm }
+  private lapDone() { if (!this.region.value && this.you.value && (!this.relay.value || this.you.value === 'both')) this.lapBpm.value = this.lapStart ? Math.min(this.lapStart, this.bpm) : this.bpm; this.lapStart = this.bpm }
+  /** La mano que toca la persona en una vuelta. */
+  handAt(pass: number): You { return this.relay.value && !this.region.value ? (pass <= 0 ? 'R' : pass === 1 ? 'L' : 'both') : this.you.value }
   private get spb() { return 60 / (this.cfg.bpm * this.speed.value) }
   /** Pulso absoluto que se oye ahora. Negativo durante la cuenta de entrada. */
   position(): number {
@@ -102,6 +106,7 @@ export class Player {
     this.seed++;
     this.passes.clear();
     this.laps.value = 0;
+    this.you.value = this.handAt(0);
     this.lapStart = this.bpm;
     const lead = o.countIn ? this.seq.meter : 0;
     this.t0 = audioTime() + .12;
@@ -140,7 +145,7 @@ export class Player {
     if (this.active.value) void this.play({ ...this.opt, countIn: false });
   }
 
-  private silentFor(h: 'L' | 'R') { const y = this.you.value; return y === 'both' || y === h }
+  private silentFor(h: 'L' | 'R', pass: number) { const y = this.handAt(pass); return y === 'both' || y === h }
 
   private tick() {
     const ahead = document.hidden ? 1.6 : .2, spb = this.spb;
@@ -163,7 +168,7 @@ export class Player {
         if (n.t >= b - 1e-6) break;
         const g = base + n.t - a;
         if (g < from - 1e-6 || g >= until - 1e-6) continue;
-        const mute = this.silentFor(n.h);
+        const mute = this.silentFor(n.h, pass);
         if (mute && !this.guide.value) continue;
         const v = n.v * (.96 + Math.random() * .08) * (mute ? .45 : 1);
         playNote(n.m, at(g) + (Math.random() - .5) * .006, Math.min(n.d, b - n.t) * spb * .98, v);
@@ -190,6 +195,7 @@ export class Player {
       if (pass !== this.laps.value) {
         this.lapDone();
         this.laps.value = pass;
+        this.you.value = this.handAt(pass);
         if (this.climb.value && !this.region.value && pass % 2 === 0 && this.speed.value < 1) this.setSpeed(Math.min(1, Math.round((this.speed.value + .05) * 20) / 20));
       }
       let i = this.chord.value;

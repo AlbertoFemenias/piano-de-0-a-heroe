@@ -70,6 +70,14 @@ describe('contenido', () => {
     const own = /impro|imp3|imp5|una|responde|acomp|adorna|respiralib|posturas|vecinolib/;
     for (const l of LEVELS.slice(0, 19)) expect(l.steps.some(s => s.music && (own.test(s.music.rh) || s.id === 'impro2')), l.title).toBe(true);
   });
+  test('las piezas se tocan con las dos manos, con un paso antes para juntarlas', () => {
+    for (const l of LEVELS.slice(0, -1)) {
+      const end = pieceOf(l), hands = l.steps.filter(s => s !== end && s.you === 'both');
+      if (end.id !== 'imprblues') expect(end.you, l.title).toBe('both');
+      for (const s of hands) if (s.relay) expect(buildSequence(s.music!).ends, s.id).toBe(false);
+      if (l.n > 3) expect(hands.length + (end.relay ? 1 : 0) + (l.n < 10 ? 1 : 0), l.title).toBeGreaterThan(0);
+    }
+  });
   test('la teoría va en el orden de la ruta', () => { const n = CHAPTERS.map(c => c.level); expect(n).toEqual([...n].sort((x, y) => x - y)) });
   test('los enlaces a teoría y los retos existen', () => {
     const ch = new Set(CHAPTERS.map(c => c.id));
