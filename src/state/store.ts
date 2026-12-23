@@ -94,6 +94,12 @@ export function update(change: (s: AppState) => Partial<AppState>) {
 export const flushNow = () => { if (pending) { clearTimeout(pending); flush() } };
 window.addEventListener('pagehide', flushNow);
 document.addEventListener('visibilitychange', () => { if (document.hidden) flushNow() });
+/** El día en curso. Se mira al volver a la app y cada minuto: si se queda abierta de noche, Hoy pasa al día nuevo. */
+export const dayNow = signal(today());
+const tick = () => { dayNow.value = today() };
+document.addEventListener('visibilitychange', tick);
+window.addEventListener('focus', tick);
+window.setInterval(tick, 60000);
 // Otra pestaña ha guardado: se adopta su versión para no pisarla.
 window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { const s = normalize(JSON.parse(e.newValue)); if (s) state.value = s } catch { /* se ignora */ } });
 

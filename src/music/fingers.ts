@@ -4,7 +4,7 @@
  * Si no cabe, se busca el camino con menos estiramientos y saltos.
  */
 type Hand = 'L' | 'R';
-interface Item { t: number; m: number; h: Hand; ci: number; f?: number }
+interface Item { t: number; m: number; h: Hand; ci: number; f?: number; /** dedo que pide el texto */ fx?: number; /** melodía de una nota: la mano no se recoloca en cada acorde */ line?: boolean }
 
 /** Dedos para un grupo de teclas de grave a agudo, sin mover la mano. Devuelve null si no cabe. */
 export function handShape(ms: number[], h: Hand): number[] | null {
@@ -18,7 +18,8 @@ export function handShape(ms: number[], h: Hand): number[] | null {
   else if (n === 3) f = g[0] <= 3 && g[1] <= 3 && span <= 5 ? [1, 2, 3] : g[1] <= 2 ? [1, 4, 5] : h === 'R' ? (g[1] >= 5 && g[0] < 5 ? [1, 2, 5] : [1, 3, 5]) : (g[1] >= 5 ? [1, g[0] <= 2 ? 2 : 3, 5] : [1, 3, 5]);
   else if (n === 4) {
     const near = [3.5, 2, 2, 2], cost = (c: number[]) => g.reduce((s, x, i) => { let w = 0; for (let k = c[i]; k < c[i + 1]; k++) w += near[k - 1]; return s + Math.abs(x - w) }, 0);
-    f = [[1, 2, 3, 5], [1, 2, 4, 5], [1, 3, 4, 5], [1, 2, 3, 4]].reduce((a, b) => (cost(b) < cost(a) - .01 ? b : a));
+    // Acorde de séptima en su sitio, tecla sí y tecla no: 1-2-3-5, como en el nivel del jazz.
+    f = g.every(x => x === 3 || x === 4) ? [1, 2, 3, 5] : [[1, 2, 3, 5], [1, 2, 4, 5], [1, 3, 4, 5], [1, 2, 3, 4]].reduce((a, b) => (cost(b) < cost(a) - .01 ? b : a));
   } else f = [1, 2, 3, 4, 5];
   if (n === 1) return f;
   if (h === 'R') return f;
@@ -61,17 +62,35 @@ function path(groups: number[][], h: Hand): number[][] {
   return best.reduce((a, b) => (b.c < a.c ? b : a)).p;
 }
 
+/** Melodías: mientras las notas de varios acordes quepan en una mano quieta, cada tecla conserva su dedo. */
+function lines<T extends Item>(notes: T[]) {
+  for (const n of notes) if (n.fx) n.f = n.fx;
+  const by = new Map<number, T[]>();
+  for (const n of notes) if (n.line && !n.f) (by.get(n.ci) || by.set(n.ci, []).get(n.ci)!).push(n);
+  let run: T[] = [];
+  const keys = (a: T[]) => [...new Set(a.map(n => n.m))].sort((x, y) => x - y);
+  const fits = (k: number[]) => k.length <= 5 && k[k.length - 1] - k[0] <= 9 && !!handShape(k, 'R');
+  const flush = () => { const k = keys(run), s = run.length && fits(k) ? handShape(k, 'R') : null; if (s) run.forEach(n => { n.f = s[k.indexOf(n.m)] }); run = [] };
+  for (const g of by.values()) { if (run.length && !fits(keys([...run, ...g]))) flush(); run.push(...g) }
+  flush();
+}
+
 /** Pone el dedo a cada nota. Las notas llegan ordenadas por tiempo. */
 export function addFingers<T extends Item>(notes: T[]): T[] {
   const slots = new Map<string, T[]>();
   for (const n of notes) { const k = n.ci + n.h; (slots.get(k) || slots.set(k, []).get(k)!).push(n) }
-  for (const ns of slots.values()) {
+  lines(notes);
+  for (const all of slots.values()) {
+    const ns = all.filter(n => !n.f);
+    if (!ns.length) continue;
     const h = ns[0].h, ms = [...new Set(ns.map(n => n.m))].sort((a, b) => a - b);
     // Acordes enteros que se desplazan (inversiones seguidas): la mano se mueve, cada uno con sus dedos naturales.
     const blocks = [...new Set(ns.map(n => n.t))].map(t => ns.filter(x => x.t === t).map(x => x.m)).filter(b => b.length >= 3);
     const moves = blocks.length > 0 && ms.length > 3 && (ms[ms.length - 1] - ms[0] > 12 || (blocks.flat().length === ns.length && blocks.some(b => Math.min(...b) !== Math.min(...blocks[0]))));
     const shape = moves ? null : handShape(ms, h);
-    if (shape) { ns.forEach(n => { n.f = shape[ms.indexOf(n.m)] }); continue }
+    // Una octava se toca con pulgar y meñique: si la posición fija no lo permite, la mano se mueve.
+    const octave = shape && [...new Set(ns.map(n => n.t))].some(t => { const g = ns.filter(x => x.t === t).sort((a, b) => a.m - b.m); return g.length > 1 && g[g.length - 1].m - g[0].m === 12 && Math.abs(shape[ms.indexOf(g[0].m)] - shape[ms.indexOf(g[g.length - 1].m)]) < 4 });
+    if (shape && !octave) { ns.forEach(n => { n.f = shape[ms.indexOf(n.m)] }); continue }
     const at: T[][] = [];
     for (const n of ns) { const g = at[at.length - 1]; if (g && Math.abs(g[0].t - n.t) < .02) g.push(n); else at.push([n]) }
     at.forEach(g => g.sort((a, b) => a.m - b.m));

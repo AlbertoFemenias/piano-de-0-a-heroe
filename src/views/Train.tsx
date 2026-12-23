@@ -1,14 +1,14 @@
 import type { GameId, GameLevel } from '../content';
 import { GAMES, LEVEL_NAMES } from '../state/games';
 import { GAME_TITLES } from '../state/session';
-import { state, today } from '../state/store';
+import { state, dayNow } from '../state/store';
 import { Icon } from '../ui/icons';
 import { leave } from '../ui/router';
 import { Game } from './Game';
 import { Missing } from './Step';
 
 export function Train() {
-  const s = state.value, due = Object.values(s.items).filter(i => i.box === 0 || i.due <= today()).length;
+  const s = state.value, due = Object.values(s.items).filter(i => i.box === 0 || i.due <= dayNow.value).length;
   return <div class="page wide">
     <h1>Entrenar</h1>
     <p class="lead">Rondas de ocho preguntas, unos dos minutos. {due > 0 ? `Tienes ${due} ${due === 1 ? 'cosa pendiente' : 'cosas pendientes'} de repaso: saldrán primero.` : 'La app recuerda lo que te cuesta y te lo pregunta más.'}</p>

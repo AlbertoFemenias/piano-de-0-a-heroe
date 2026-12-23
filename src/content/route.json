@@ -408,7 +408,7 @@
      "kind": "play",
      "title": "Salto de octava",
      "body": [
-      {"p": "El más fácil de todos. Acorde en 1, 2 y 3; en el 4, salta a la fundamental una octava más arriba y baja a la 5.ª: en Do, **Do agudo y Sol**. Da un empujón hacia el acorde siguiente."}
+      {"p": "El más fácil de todos. Acorde en 1, 2 y 3; en el 4, salta a la fundamental una octava más arriba y baja a la 5.ª: en Do, **Do agudo y Sol**. El acorde va con los dedos **1-2-3**: así el 5 queda libre para el salto. Da un empujón hacia el acorde siguiente."}
      ],
      "goal": "Dos vueltas sin retrasarte en el salto.",
      "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "hop", "bpm": 76},

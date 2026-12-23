@@ -10,6 +10,8 @@ export interface Ev {
   d: number;
   n: number[];
   v: number;
+  /** Dedos que pide el texto del paso, de grave a agudo. Sin ellos, los elige `fingers.ts`. */
+  f?: number[];
 }
 export interface Ctx {
   seq: Sequence;
@@ -314,7 +316,7 @@ export const RIGHT: Record<string, Pattern> = {
         s2 = sUp(c, t),
         f5 = t + 7;
       return [ev(0, 0.9, c.V, 0.62), ev(1, 0.9, c.V, 0.55)].concat(
-        [f5 + 12, s2 + 12, t + 12, f5, s2, t].map((m, k) => ev(2 + k / 3, 2 - k / 3, [m], 0.5 - k * 0.02))
+        [f5 + 12, s2 + 12, t + 12, f5, s2, t].map((m, k) => ev(2 + k / 3, 2 - k / 3, [m], 0.5 - k * 0.02)).map((e, k) => ({ ...e, f: [3 - k % 3] }))
       );
     }
   },
@@ -425,7 +427,7 @@ export const RIGHT: Record<string, Pattern> = {
           k = Math.max(0, Math.min(pool.length - 1, n));
         }
         c.mem.melody = pool[k];
-        return ev(t, 6 - t, [pool[k]], j ? 0.48 : 0.55);
+        return { ...ev(t, 6 - t, [pool[k]], j ? 0.48 : 0.55), f: [dom ? Math.max(1, k) : k + 1] };
       });
     }
   },
@@ -464,7 +466,7 @@ export const RIGHT: Record<string, Pattern> = {
   roll: {
     n: 'Acorde rodado (lo-fi)',
     f: c => {
-      const r = (t: number, d: number, v: number) => c.V.map((m, k) => ev(t + k * 0.07, d - k * 0.07, [m], v));
+      const r = (t: number, d: number, v: number) => c.V.map((m, k) => ({ ...ev(t + k * 0.07, d - k * 0.07, [m], v), ...(c.V.length === 4 ? { f: [[1, 2, 3, 5][k]] } : {}) }));
       return r(0, 2.4, 0.55).concat(r(2.5, 1.5, 0.48));
     }
   },
@@ -589,13 +591,14 @@ export const RIGHT: Record<string, Pattern> = {
     n: 'Improvisa con tres notas (6 tiempos)',
     f: c => {
       const dom = c.chord.c.deg === 4, a = above(c.seq.key.pc, 59), p = [a, sUp(c, a), sUp(c, sUp(c, a))];
-      return melody(c, [[[2, 1], [3, 1], [4, 2]], [[2, 1.5], [3.5, 0.5], [4, 2]], [[2, 0.5], [2.5, 0.5], [3, 1], [4, 2]], [[2, 2], [4, 2]]], dom ? [p[0] - 1, ...p.slice(0, 2)] : p.slice(0, 3));
+      const q = dom ? [p[0] - 1, ...p.slice(0, 2)] : p.slice(0, 3);
+      return melody(c, [[[2, 1], [3, 1], [4, 2]], [[2, 1.5], [3.5, 0.5], [4, 2]], [[2, 0.5], [2.5, 0.5], [3, 1], [4, 2]], [[2, 2], [4, 2]]], q).map(e => ({ ...e, f: [q.indexOf(e.n[0]) + 1] }));
     }
   },
   acomp: { n: 'Técnica a tu gusto (ejemplo)', f: c => RIGHT[c.pick(['bloque', 'partido', 'arpeg', 'alterna', 'fuera'])].f(c) },
   adorna: { n: 'Adornos a tu gusto (ejemplo)', f: c => RIGHT[c.pick(['bloque', 'bloque', 'hop', 'sus2f', 'turn'])].f(c) },
   adorna2: { n: 'Adornos con descansos (ejemplo)', f: c => RIGHT[c.i % 2 ? c.pick(['redonda', 'turn', 'sus2r', 'cascsus']) : 'redonda'].f(c) },
-  respiralib: { n: 'Respira a tu gusto (ejemplo)', f: c => breathe(c, c.V, [c.pick([-1, 1, 0]), c.pick([-1, 0, 1]), c.pick([-1, 1]), 0]).map((n, i) => ev(i, 1, n, i ? 0.5 : 0.62)) },
+  respiralib: { n: 'Respira a tu gusto (ejemplo)', f: c => breathe(c, c.V, [c.pick([-1, 1, 0]), c.pick([-1, 0, 1]), c.pick([-1, 1]), 0]).map((n, i) => ({ ...ev(i, 1, n, i ? 0.5 : 0.62), ...(n.length === 3 ? { f: [1, n[1] < c.V[1] ? 2 : n[1] > c.V[1] ? 4 : 3, 5] } : {}) })) },
   posturas: {
     n: 'Posiciones a tu gusto (ejemplo)',
     f: c => {

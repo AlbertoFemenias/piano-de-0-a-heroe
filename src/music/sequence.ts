@@ -171,7 +171,7 @@ function applyFills(out: Raw[], c: Ctx, seq: Sequence) {
   }
   if (F.includes('casc')) {
     cut('R', last); cut('L', last);
-    c.V.map(m => m - 12).concat(c.V).slice(-6).forEach((m, k) => out.push({ t: last + k / 6, d: 1 - k / 6, n: [m], v: .42 + k * .05, h: 'R' }));
+    c.V.map(m => m - 12).concat(c.V).slice(-6).forEach((m, k) => out.push({ t: last + k / 6, d: 1 - k / 6, n: [m], v: .42 + k * .05, h: k < 2 ? 'L' : 'R' }));
   }
 }
 
@@ -213,7 +213,7 @@ export function notesOf(seq: Sequence, cfg: MusicConfig, seed = 1): Note[] {
     }
     for (const e of raw) {
       const t0 = swingTime(x.start + e.t, cfg.swing || 0), t1 = swingTime(x.start + e.t + e.d, cfg.swing || 0);
-      for (const m of new Set(e.n)) notes.push({ t: t0, d: Math.max(.05, t1 - t0), s: 0, m, v: e.v, h: e.h, ci: i, label: e.L?.[m] || nameInChord(m, x.tn, seq.key) });
+      for (const m of new Set(e.n)) notes.push({ t: t0, d: Math.max(.05, t1 - t0), s: 0, m, v: e.v, h: e.h, ci: i, ...(e.f && e.f.length === e.n.length ? { fx: e.f[e.n.indexOf(m)] } : {}), ...(/^(impro|improsi|improt|una|responde|frase.)$/.test(x.rhp) && e.h === 'R' ? { line: true } : {}), label: e.L?.[m] || nameInChord(m, x.tn, seq.key) });
     }
   });
   notes.sort((a, b) => a.t - b.t || a.m - b.m);

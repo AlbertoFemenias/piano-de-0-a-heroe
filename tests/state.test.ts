@@ -32,6 +32,11 @@ describe('estado', () => {
 });
 
 describe('sesión de hoy', () => {
+  test('el último paso de la ruta no sale dos veces en la misma sesión', () => {
+    const last = ALL_STEPS[ALL_STEPS.length - 1].step.id, s = doneUpTo(99), done = { ...s.done }; delete done[last];
+    const ids = sessionFor({ ...s, done, session: { date: '2026-01-05', ids: [last] } }, '2026-01-05').map(i => i.id);
+    expect(ids.filter(i => i === last).length).toBe(1);
+  });
   test('el primer día es solo tocar', () => {
     const it = sessionFor({ ...blank(), started: true }, '2026-01-05');
     expect(it.map(i => i.role)).toEqual(['new', 'new']); expect(it[0].id).toBe('impro');

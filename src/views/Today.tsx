@@ -1,7 +1,7 @@
 /** Hoy: la sesión del día, la semana y tus piezas. */
 import { PIECES, progressOf } from '../content/pieces';
 import { sessionFor, type SessionItem } from '../state/session';
-import { addDays, state, streakOf, today } from '../state/store';
+import { addDays, dayNow, state, streakOf } from '../state/store';
 import { ALL_STEPS } from '../content';
 import { Icon } from '../ui/icons';
 import { LevelRow } from '../ui/levels';
@@ -12,7 +12,7 @@ const ROLE: Record<SessionItem['role'], string> = { warmup: 'Calentar', new: 'Ap
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 export function Today() {
-  const s = state.value, day = today(), items = sessionFor(s, day), did = s.session.date === day ? s.session.ids : [];
+  const s = state.value, day = dayNow.value, items = sessionFor(s, day), did = s.session.date === day ? s.session.ids : [];
   const next = items.find(i => !did.includes(i.id));
   const streak = streakOf(s.days, day), total = Object.keys(s.done).length;
   // Primero las que tienen partes abiertas por aprender; después, las que ya salen.

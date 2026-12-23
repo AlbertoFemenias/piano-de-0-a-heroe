@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { chordName, chordTones, inversionName, nearestVoicing, noteName, parseRoman, spellInKey, tonic, toneName, movement } from '../src/music/theory';
 import { buildSequence, hasFill, keyRange, notesOf, swingTime } from '../src/music/sequence';
+import { ALL_STEPS } from '../src/content';
 import { addFingers, handShape } from '../src/music/fingers';
 import { LEFT, RIGHT } from '../src/music/patterns';
 import { PROGRESSIONS } from '../src/music/progressions';
@@ -36,6 +37,27 @@ describe('dedos', () => {
     const R = (...m: number[]) => handShape(m, 'R')!.join(''), L = (...m: number[]) => handShape(m, 'L')!.join('');
     expect([R(60, 64, 67), R(64, 67, 72), R(67, 72, 76), R(65, 69, 72, 76), R(62, 64, 65)]).toEqual(['135', '125', '135', '1235', '123']);
     expect([L(48, 52, 55), L(52, 55, 60), L(55, 60, 64), L(48, 55, 60), L(48, 55, 62), L(48, 60), L(48, 55, 57)]).toEqual(['531', '531', '521', '521', '521', '51', '521']);
+  });
+  const fing = (id: string, seed = 1) => { const m = ALL_STEPS.find(x => x.step.id === id)!.step.music!, q = buildSequence(m); return { q, n: notesOf(q, m, seed) } };
+  test('los dedos en pantalla son los que pide el texto', () => {
+    const r = (id: string, ci: number, seed = 1) => fing(id, seed).n.filter(n => n.h === 'R' && n.ci === ci);
+    for (let ci = 0; ci < 4; ci++) expect(r('curso2-8', ci).filter(n => n.t % 4 >= 2).map(n => n.f).join('')).toBe('321321');
+    for (let ci = 0; ci < 4; ci++) expect(r('formabaja', ci).slice(0, 4).map(n => n.f).join('')).toBe('1235');
+    for (let seed = 1; seed < 40; seed++) for (const n of fing('curso1-7', seed).n) if (n.h === 'R') expect(n.f).toBe(n.label === 'Do♯' ? 1 : ['Re', 'Mi', 'Fa', 'Sol', 'La'].indexOf(n.label) + 1);
+  });
+  test('al improvisar en una posición, cada tecla conserva su dedo toda la vuelta', () => {
+    for (const id of ['libre2', 'libre7', 'libre8', 'libre9', 'libre15', 'libre17']) for (let seed = 1; seed < 40; seed++) {
+      const by = new Map<number, Set<number>>();
+      for (const n of fing(id, seed).n) if (n.h === 'R') (by.get(n.m) || by.set(n.m, new Set()).get(n.m)!).add(n.f!);
+      for (const [m, f] of by) expect(f.size, `${id} ${m}`).toBe(1);
+    }
+  });
+  test('las octavas a la vez van con pulgar y meñique', () => {
+    for (const { step } of ALL_STEPS) if (step.music) {
+      const g = new Map<string, { m: number; f?: number }[]>();
+      for (const n of fing(step.id).n) { const k = n.t.toFixed(3) + n.h; (g.get(k) || g.set(k, []).get(k)!).push(n) }
+      for (const ns of g.values()) { ns.sort((a, b) => a.m - b.m); const a = ns[0], b = ns[ns.length - 1]; if (b.m - a.m === 12) expect([a.f, b.f].sort().join(''), step.id).toBe('15') }
+    }
   });
   test('cada nota tiene dedo y dos notas a la vez nunca comparten dedo', () => {
     for (const lh of Object.keys(LEFT)) for (const rh of Object.keys(RIGHT)) for (const key of [0, 6]) {

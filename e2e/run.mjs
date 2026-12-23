@@ -107,6 +107,8 @@ await click('Llevar esta parte'); ok(await p.$('.toks'), 'llevar a Crear');
 await go('crear'); const before = (await p.$$('.toks li')).length; await p.click('.add .bor'); await wait(100); ok((await p.$$('.toks li')).length === before + 1, 'añadir acorde');
 const sel = await p.$$('.pick select');
 for (const s of sel) { const vals = await s.evaluate(e => [...e.options].map(o => o.value)); for (const v of vals.slice(0, 40)) { await s.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event('change', { bubbles: true })) }, v); await wait(15) } }
+{ const pk = async (l, v) => { await p.evaluate((l, v) => { const e = [...document.querySelectorAll('.pick')].find(x => x.innerText.startsWith(l)).querySelector('select'); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })) }, l, v); await wait(60) };
+  await pk('Compás', '3'); await pk('O parte', 'blues'); await wait(250); ok((await state()).draft.drums === 'balada', 'la batería cambia con el compás'); }
 await click('Guardar esta jam'); await p.type('#jamname', 'Prueba'); await click('Guardar'); ok((await state()).jams[0]?.name === 'Prueba', 'guardar jam');
 await p.reload(); await wait(600); ok((await text('.rep b')) === 'Prueba', 'la jam sigue tras recargar'); { const j = (await state()).jams[0].id; await go('chuleta-jam-' + j); ok((await text('h1')) === 'Prueba' && (await p.$$('.way')).length > 3, 'chuleta de una jam') }
 

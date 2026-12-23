@@ -53,7 +53,8 @@ export function sessionFor(s: AppState, day: string): SessionItem[] {
   }
   const fresh = ALL_STEPS.filter(x => doneToday.includes(x.step.id)).map(x => x);
   const want = 2, next: StepRef[] = [...fresh];
-  let probe: AppState = s;
+  // Lo que ya está en la sesión de hoy no se propone dos veces, aunque siga sin hacerse.
+  let probe: AppState = { ...s, done: { ...s.done, ...Object.fromEntries(fresh.map(x => [x.step.id, day])) } };
   while (next.length < want) {
     const n = nextStep(probe);
     if (!n) break;

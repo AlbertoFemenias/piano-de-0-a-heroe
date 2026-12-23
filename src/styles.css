@@ -285,11 +285,11 @@ button.where{display:flex;align-items:center;gap:6px;border:0;background:none;mi
 .key{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px;flex-wrap:wrap}.key .holes{margin:0}.key .holes:not(:first-child){margin-left:12px}
 .partlist{display:grid;gap:8px;width:100%}.partlist li{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:var(--soft)}.partlist li[aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)}.partlist li[data-open=false]{background:none;box-shadow:inset 0 0 0 1.500px var(--line)}.partlist li[data-open=false][aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)}
 .partlist .pt{display:grid;gap:2px;text-align:left;border:0;background:none;padding:0;color:inherit;min-height:44px;align-content:center}.partlist .pt b{font:700 19px/1.2 var(--head)}.partlist .hands2 i{display:inline-block;width:12px;height:7px;border-radius:9px;margin-right:6px;background:var(--sun)}.partlist .hands2 i.l{background:var(--sky)}.partlist .hands2{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--mute)}.partlist .need2,.partlist .hands2{font-size:15px}
-.videos{display:grid;gap:34px;padding-top:10px}.videos li{display:grid;gap:16px;align-items:start}.videos .screen{aspect-ratio:16/9;background:var(--dark);border-radius:14px;overflow:hidden}.videos .screen>*{width:100%;height:100%;border:0;display:block}
+.videos{display:grid;gap:34px;padding-top:10px}.videos>li{display:grid;gap:16px;align-items:start}.videos .screen{aspect-ratio:16/9;background:var(--dark);border-radius:14px;overflow:hidden}.videos .screen>*{width:100%;height:100%;border:0;display:block}
 .videos .screen>button,.videos .screen>a{position:relative;padding:0;background:none}.videos img{width:100%;height:100%;object-fit:cover;display:block}.videos .screen .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;padding-left:3px}.videos .about{display:grid;gap:10px;justify-items:start}.videos .items{gap:4px;width:100%}.videos .about>*{max-width:62ch}
 .nav .inside{display:none}.nav a[data-has=true]{color:var(--red)}
 @media(max-width:560px){.rep a:has(>.t):has(.holes){flex-wrap:wrap}.rep a>.t{flex:1 1 70%}.rep .st{max-width:none;text-align:left;padding-left:32px;flex:0 0 100%}}
-@media(min-width:860px){.videos li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}}
+@media(min-width:860px){.videos>li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}}
 .print{display:none}.modes p{margin-top:12px}
 /* En papel, cada chuleta cabe en dos caras de A4: delante, los acordes y los patrones; detrás, los adornos y el plan. */
 @media print{@page{size:A4;margin:10mm 11mm}:root{color-scheme:light!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
