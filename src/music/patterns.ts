@@ -79,6 +79,8 @@ const poolOf = (c: Ctx): number[] => {
   const sp = c.seq.scale.map(v => mod(c.seq.key.pc + v, 12));
   return range(17).map(k => 66 + k).filter(m => sp.includes(m % 12));
 };
+/** 1–3–5–3 en corcheas; `d` es lo que dura cada nota: entera es ligado; corta, picado. */
+const broken = (c: Ctx, d: number) => range(8).map(i => ev(i * 0.5, d, [[c.V[0], c.V[1], c.V[2], c.V[1]][i % 4]], i % 4 ? 0.48 : 0.6));
 /** Melodías escritas, compás a compás: pulso, duración y tecla. */
 type Bar = [number, number, number][];
 const TUNES: Record<'a' | 'b', Bar[]> = {
@@ -160,6 +162,10 @@ export const LEFT: Record<string, Pattern> = {
   },
   ripLb: { n: 'Fundamental en octava, larga', f: c => [ev(0, c.M || 4, [c.B, c.B + 12], 0.65)] },
   rioL: { n: 'Río 1–5–8 (sigue la derecha)', f: c => [ev(0, 4, [c.B], 0.7), ev(0.5, 3.5, [c.P5], 0.55), ev(1, 3, [c.O], 0.58)] },
+  bloqueL: { n: 'Acorde en negras', f: c => range(4).map(i => ev(i, 0.9, [c.B, c.T3, c.P5], i % 2 ? 0.42 : 0.54)) },
+  rotoL: { n: 'Acorde roto 1–3–5–3', f: c => range(8).map(i => ev(i * 0.5, 0.5, [[c.B, c.T3, c.P5, c.T3][i % 4]], i % 4 ? 0.42 : 0.58)) },
+  fueraL: { n: 'Las de fuera y la de en medio', f: c => range(8).map(i => ev(i * 0.5, 0.5, i % 2 ? [c.T3] : [c.B, c.P5], i % 2 ? 0.42 : 0.52)) },
+  tamborL: { n: 'Tambor: graves en 3+3+2', f: c => [0, 1.5, 3].map(t => ev(t, 0.42, [c.B, c.P5], t ? 0.68 : 0.8)) },
   triada: { n: 'Tríada larga', f: c => [ev(0, 4, [c.B, c.T3, c.P5], 0.6)] },
   relevoL: { n: 'Relevo: el bajo empieza', f: c => [ev(0, 2, [c.B, c.O], 0.7), ev(2, 2, [c.O], 0.58)] },
   escalonL: {
@@ -531,6 +537,10 @@ export const RIGHT: Record<string, Pattern> = {
       return range(12).map(i => ev(i / 3, 1 / 3, [down[i % 3]], i % 3 ? 0.42 : 0.6));
     }
   },
+  fuera: { n: 'Las de fuera y la de en medio', f: c => range(8).map(i => ev(i * 0.5, 0.5, i % 2 ? c.V.slice(1, -1) : [c.V[0], c.V[c.V.length - 1]], i % 2 ? 0.44 : 0.56)) },
+  subebaja: { n: 'Acorde roto: sube y baja', f: c => broken(c, 0.5) },
+  ligapica: { n: 'Ligado y picado, por turnos', f: c => broken(c, c.i % 2 ? 0.16 : 0.5) },
+  tamborR: { n: 'Tambor: el acorde rellena', f: c => [0.5, 1, 2, 2.5, 3.5].map(t => ev(t, 0.42, c.V, t % 1 ? 0.5 : 0.44)) },
   alterna: {
     n: 'Dos notas que se turnan (1–3)',
     f: c => {
@@ -582,7 +592,7 @@ export const RIGHT: Record<string, Pattern> = {
       return melody(c, [[[2, 1], [3, 1], [4, 2]], [[2, 1.5], [3.5, 0.5], [4, 2]], [[2, 0.5], [2.5, 0.5], [3, 1], [4, 2]], [[2, 2], [4, 2]]], dom ? [p[0] - 1, ...p.slice(0, 2)] : p.slice(0, 3));
     }
   },
-  acomp: { n: 'Técnica a tu gusto (ejemplo)', f: c => RIGHT[c.pick(['bloque', 'partido', 'arpeg', 'alterna'])].f(c) },
+  acomp: { n: 'Técnica a tu gusto (ejemplo)', f: c => RIGHT[c.pick(['bloque', 'partido', 'arpeg', 'alterna', 'fuera'])].f(c) },
   adorna: { n: 'Adornos a tu gusto (ejemplo)', f: c => RIGHT[c.pick(['bloque', 'bloque', 'hop', 'sus2f', 'turn'])].f(c) },
   adorna2: { n: 'Adornos con descansos (ejemplo)', f: c => RIGHT[c.i % 2 ? c.pick(['redonda', 'turn', 'sus2r', 'cascsus']) : 'redonda'].f(c) },
   respiralib: { n: 'Respira a tu gusto (ejemplo)', f: c => breathe(c, c.V, [c.pick([-1, 1, 0]), c.pick([-1, 0, 1]), c.pick([-1, 1]), 0]).map((n, i) => ev(i, 1, n, i ? 0.5 : 0.62)) },
@@ -640,6 +650,9 @@ export const RIGHT: Record<string, Pattern> = {
 /** Patrones que suenan secos: no llevan pedal. */
 export const DRY = new Set([
   'oct8',
+  'tamborL',
+  'tamborR',
+  'ligapica',
   'rock56',
   'boogie',
   'walk',

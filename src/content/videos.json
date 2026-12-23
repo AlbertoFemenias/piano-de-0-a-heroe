@@ -99,5 +99,32 @@
    "mareap"
   ],
   "piece": "mareap"
+ },
+ {
+  "yt": "r50gZr4dLdQ",
+  "title": "Tres maneras de tocar un acorde",
+  "original": "Transform Boring Chords Into BEAUTIFUL Piano Playing",
+  "author": "Pro Piano Series (Steve Rosen)",
+  "lang": "inglés",
+  "about": "Acordes en bloque, rotos y en vaivén, y lo que pasa al mezclarlos entre las dos manos. De aquí sale el nivel «Tres maneras, dos manos».",
+  "learn": [
+   "El tambor a dos manos",
+   "Las de fuera contra la de en medio",
+   "Ligado y picado",
+   "Una técnica distinta en cada mano"
+  ],
+  "ready": "texfuera",
+  "steps": [
+   "texfuera",
+   "tres1",
+   "ligapica",
+   "vaiveniz",
+   "mezcla1",
+   "mezcla2",
+   "tambor",
+   "libremix",
+   "tresp"
+  ],
+  "piece": "tresp"
  }
 ]

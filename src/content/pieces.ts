@@ -47,6 +47,7 @@ export const PIECES: Piece[] = [
   sheet('baja', 'El bajo que desciende', 'La izquierda cuenta la historia', 'posiciones'),
   route('adornp', 'Balada con adornos en las dos manos', 'Cascadas, roces y un bajo que camina', 'posiciones'),
   sheet('lofi', 'Lo-fi para dejar en bucle', 'Séptimas suaves y mucho aire', 'formabaja'),
+  route('tresp', 'Engranajes', 'Las manos se van cambiando los papeles', 'mezcla1'),
   route('pasop1', 'La balada en movimiento', 'Los cuatro acordes del pop, con acordes de paso', 'posiciones'),
   route('pasop', 'La balada con aire de góspel', 'La misma balada, con más tensión en cada cambio', 'posiciones'),
   sheet('jazz', 'Jazz: la frase ii–V–I', 'El bajo camina y la derecha responde', 'iivi'),

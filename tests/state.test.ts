@@ -60,14 +60,14 @@ describe('sesión de hoy', () => {
     expect(sessionFor(s, '2026-01-04').some(i => i.role === 'review')).toBe(false);
   });
   test('con toda la ruta hecha sigue habiendo sesión', () => {
-    const s = doneUpTo(27); expect(nextStep(s)).toBeNull();
+    const s = doneUpTo(28); expect(nextStep(s)).toBeNull();
     expect(sessionFor(s, '2026-01-05').map(i => i.role)).toEqual(['warmup', 'train', 'free']);
   });
   test('si empiezas más adelante, continúa desde ahí', () => {
     expect(nextStep({ ...blank(), last: pieceOf(LEVELS[4]).id })?.level.n).toBe(6);
   });
   test('el juego del día existe siempre', () => {
-    for (let l = 1; l <= 26; l++) for (let d = 1; d < 29; d++) { const g = gameFor(l, `2026-01-${String(d).padStart(2, '0')}`); expect(GAMES[g.game].levels[g.level]).toBeTruthy() }
+    for (let l = 1; l <= 27; l++) for (let d = 1; d < 29; d++) { const g = gameFor(l, `2026-01-${String(d).padStart(2, '0')}`); expect(GAMES[g.game].levels[g.level]).toBeTruthy() }
   });
 });
 

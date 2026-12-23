@@ -25,10 +25,13 @@ import { ChordStrip, Hands, PlayButton, Speed, Toggles } from '../ui/Transport';
 const improvises = (rh: string) => ['impro', 'imp5', 'mix6', 'improsi', 'improt', 'una', 'responde', 'imp3', 'fraseV'].includes(rh);
 
 /** Escenario de una pieza con todos sus controles. */
-export function Performance({ player, romans, onPlay, relay }: { player: Player; romans: boolean; onPlay?: () => void; relay?: boolean }) {
+export function Performance({ player, romans, onPlay, relay, mix }: { mix?: boolean; player: Player; romans: boolean; onPlay?: () => void; relay?: boolean }) {
   const range = useMemo(() => keyRange([...player.notes(0), ...player.notes(1), ...(Array.isArray(player.cfg.pool) ? player.cfg.pool.map(m => ({ m })) : [])]), [player]);
   const sung = player.seq.chords.some(c => c.ly), notes = useSignal(false), reading = sung && !notes.value;
-  const play = () => { onPlay?.(); void player.play({ countIn: settings.value.countIn, guide: settings.value.guide }) };
+  const play = () => {
+    // Otro orden cada vez, sin repetir la que abría.
+    if (mix && player.cfg.arr) { const a = player.cfg.arr, first = 1 + Math.floor(Math.random() * (a.length - 1)), rest = a.filter((_, i) => i !== first).sort(() => Math.random() - .5); player.load({ ...player.cfg, arr: [a[first], ...rest] }) }
+    onPlay?.(); void player.play({ countIn: settings.value.countIn, guide: settings.value.guide }) };
   const cfg = player.cfg, st = player.status.value, sec = player.seq.chords[Math.max(0, player.chord.value)];
   const scale = (cfg.arr ? improvises(sec.rhp) : improvises(cfg.rh) || cfg.rh === 'none') && player.you.value && player.you.value !== 'L'
     ? { chord: cfg.pool === 'acorde', keys: Array.isArray(cfg.pool) ? cfg.pool : undefined, root: player.seq.key.pc, iv: cfg.rh === 'none' && player.seq.chords.length === 1 ? [0, 2, 4, 7, 9] : player.seq.scale } : null;
@@ -38,7 +41,7 @@ export function Performance({ player, romans, onPlay, relay }: { player: Player;
     return () => window.removeEventListener('keydown', f);
   }, [player]);
   return <div class="perf" data-letra={reading}>
-    {(cfg.arr || st !== 'stopped') && <p class="now">{cfg.arr && <><b>{sec.sec}</b> {sec.rhp === 'none' ? 'solo la izquierda' : (RIGHT[sec.rhp] || RIGHT.none).n.toLowerCase()}</>}{!cfg.arr && <b>{st === 'counting' ? 'Prepárate' : `Vuelta ${player.laps.value + 1}`}</b>}{!cfg.arr && player.relay.value && <> {['solo la derecha', 'solo la izquierda'][player.laps.value] || 'las dos juntas'}</>}</p>}
+    {(cfg.arr || st !== 'stopped') && <p class="now">{cfg.arr && <><b>{sec.sec}</b> {mix ? '' : sec.rhp === 'none' ? 'solo la izquierda' : (RIGHT[sec.rhp] || RIGHT.none).n.toLowerCase()}</>}{!cfg.arr && <b>{st === 'counting' ? 'Prepárate' : `Vuelta ${player.laps.value + 1}`}</b>}{!cfg.arr && player.relay.value && <> {['solo la derecha', 'solo la izquierda'][player.laps.value] || 'las dos juntas'}</>}</p>}
     <ChordStrip player={player} romans={romans} />
     {reading && <Letra player={player} />}
     <Stage key={String(reading)} player={player} range={range} romans={romans} scale={scale} roll={!reading} blind={reading} />
@@ -141,7 +144,7 @@ function StepBody({ data }: { data: StepRef }) {
         {following && <a class="prev" href={'#paso-' + following.id}>{done ? 'Siguiente paso' : 'Saltar por ahora'}</a>}</div>}
     </div>
     {step.quiz ? <div class="field quizfield"><Game game={step.quiz.game} level={step.quiz.level} target={{ kind: 'streak', n: step.quiz.n, stepId: step.id }} onPass={() => complete()} /></div>
-      : player ? <div class="field"><Performance player={player} romans={romans} relay={step.relay} /></div>
+      : player ? <div class="field"><Performance player={player} romans={romans} relay={step.relay} mix={step.mix} /></div>
         : <div class="field demo"><Demo model={model} range={range} romans={romans} /></div>}
   </article>;
 }

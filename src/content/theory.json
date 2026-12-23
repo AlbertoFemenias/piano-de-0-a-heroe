@@ -346,6 +346,8 @@
      {"l": "Síncopa", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "sinc", "bpm": 92}}
     ]
    },
+   {"h": "Bloque, roto y vaivén"},
+   {"p": "Cualquier acorde se puede tocar **en bloque**, todas las notas a la vez; **roto**, de una en una; o **en vaivén**, unas notas contra otras. Si cada mano elige una, salen nueve combinaciones con los mismos acordes. Y todas cambian según las toques **ligadas**, sin huecos, o **picadas**, cortas."},
    {"h": "El pedal"},
    {
     "p": "El pedal derecho, o de **sustain**, deja sonar las notas aunque sueltes las teclas. El truco es el **pedal sincopado**: toca el acorde nuevo y justo **después** levanta el pedal y vuelve a pisarlo. Si lo cambias antes, se corta el sonido; si no lo cambias, se mezclan los acordes. En los ritmos secos (rock, boogie, rumba) se usa poco o nada. En la app, la marca de pedal junto al teclado te dice cuándo."
@@ -608,7 +610,7 @@
   "id": "improvisar",
   "title": "Improvisar",
   "summary": "Ideas sencillas para inventar melodías que suenen bien sobre cualquier progresión.",
-  "level": 20,
+  "level": 21,
   "body": [
    {"p": "Improvisar no es tocar notas al azar: es elegir pocas notas seguras y jugar con el ritmo. Estas ideas funcionan desde el primer día:"},
    {
@@ -650,7 +652,7 @@
   "id": "cuatro",
   "title": "Acordes de cuatro notas y otros colores",
   "summary": "Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.",
-  "level": 23,
+  "level": 24,
   "body": [
    {
     "p": "Si apilas una tercera más sobre la tríada salen los acordes de **séptima**, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:"
@@ -706,7 +708,7 @@
   "id": "progresiones",
   "title": "Progresiones que funcionan",
   "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
-  "level": 24,
+  "level": 25,
   "body": [
    {
     "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"

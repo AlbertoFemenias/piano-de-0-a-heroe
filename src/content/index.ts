@@ -32,6 +32,7 @@ export interface Step {
   id: string; kind: StepKind; title: string; body: Block[]; goal: string; theory?: string;
   music?: MusicConfig; you?: You; speed?: number; jam?: boolean;
   /** Por turnos: una vuelta la derecha, otra la izquierda y después las dos. */ relay?: boolean;
+  /** Las partes salen en otro orden cada vez que se toca. */ mix?: boolean;
   quiz?: { game: GameId; level: GameLevel; n: number };
 }
 export interface Level { n: number; block: number; title: string; hook: string; outcome: string; piece: string; steps: Step[] }
