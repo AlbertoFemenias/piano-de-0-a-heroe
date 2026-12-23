@@ -6,7 +6,7 @@ const route = JSON.parse(readFileSync('src/content/route.json', 'utf8')), theory
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
 const p = await browser.newPage(), errors = [];
 let fails = 0;
-p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text()));
+p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && !/ytimg/.test(m.location()?.url || '') && errors.push(m.text()));
 const ok = (c, t) => { if (!c) { fails++; console.log('FALLA', t) } else if (process.env.V) console.log('bien', t) };
 const go = async h => { await p.evaluate(x => { location.hash = x }, h); await wait(90) };
 const text = s => p.$eval(s, e => e.textContent).catch(() => null);
@@ -28,7 +28,7 @@ for (const l of route.levels) for (const s of l.steps) {
   if (s.music) { await p.click('.play.big'); await p.waitForFunction(() => document.querySelector('.step').dataset.playing === 'true', { timeout: 9000 }).catch(() => ok(false, 'suena ' + s.id)); if (l.n % 4 === 1) { await wait(2600 + (s.music.meter || 4) * 60000 / s.music.bpm / (s.speed || 1)); ok(await lit() > 0 || s.you === 'both', 'teclas ' + s.id) } await p.click('.play.big'); await wait(30) }
   const n = (await p.$$('.read .ex')).length;
   for (let i = 0; i < n; i++) { const link = await p.evaluate(j => { const b = document.querySelectorAll('.read .ex')[j]; if (!b.hasAttribute('aria-pressed')) return true; b.click(); return false }, i); if (!link) await wait(45) }
-  if (n) { await wait(500); ok(await lit() > 0 || s.id === 'plist', 'ejemplo ' + s.id) }
+  if (n && !(await p.$$eval('.read .ex', e => e.every(x => !x.hasAttribute('aria-pressed'))))) { await wait(500); ok(await lit() > 0 || s.id === 'plist', 'ejemplo ' + s.id) }
 }
 await go('paso-impro'); await click('Lo tengo'); ok((await state()).done.impro, 'marcar un paso');
 ok((await text('.read h1')) === 'El mapa del teclado', 'pasa al siguiente');
@@ -47,8 +47,13 @@ await go('hoy'); await go('paso-curso2-0'); ok(await p.$eval('.k[data-mid]', e =
   await go('paso-rumba-x'); await go('paso-curso2-0'); await p.click('button.where'); await wait(150); ok(await p.$('dialog[open]'), 'panel de niveles'); await click('Tu primera improvisación'); ok((await text('.read h1')) === 'Tu primera improvisación' && !(await p.$('dialog[open]')), 'saltar desde el panel');
   await go('ruta'); await p.click('.jump a:nth-child(12)'); await wait(100); ok((await text('h1')).startsWith('12.'), 'fila de niveles'); await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('piano-heroe.v2')); void s }) }
 for (const s of route.levels[0].steps) { await go('paso-' + s.id); await click('Lo tengo') }
-ok((await text('.levelend h1')) === 'Nivel 1 terminado', 'fin de nivel'); await click('Tocar la pieza'); ok(await p.$('.step.piece .perf'), 'pieza');
-await go('hoy'); ok((await text('.rep b'))?.includes('Improvisación'), 'repertorio');
+ok((await text('.levelend h1')) === 'Nivel 1 terminado', 'fin de nivel'); await click('Tocar la pieza'); ok(await p.$('.partlist') && await p.$('.perf'), 'pieza');
+await go('hoy'); ok((await p.$$eval('.rep b', e => e.map(x => x.textContent))).some(x => x.includes('Improvisación')), 'tus piezas en Hoy');
+await go('piezas'); ok((await p.$$('.pieces .rep li')).length >= 18, 'lista de piezas');
+for (const id of await p.$$eval('.pieces .rep a:first-child', e => e.map(x => x.getAttribute('href').slice(1)).filter(x => x.startsWith('pieza-')))) { await go(id); ok(await p.$('.partlist li') && await p.$('.perf'), id) }
+await go('pieza-texp'); await p.click('.partlist li:nth-child(4) .pt'); await wait(150); await p.click('.play.big'); await wait(3500); ok(/Estribillo/.test(await text('.now')), 'suena solo esa parte'); await p.click('.play.big');
+await go('paso-texarpeg'); await click('Lo tengo'); ok(/Se abre/.test(await text('.toast')), 'aviso de parte nueva'); await go('pieza-texp'); await click('Solo lo que sé'); ok((await p.$$('.partlist li[data-open=true]')).length === 3, 'partes abiertas'); await p.click('.partlist input'); await wait(200); ok((await state()).parts.texp?.length === 1, 'marcar una parte');
+await go('videos'); ok((await p.$$('.videos li')).length >= 4 && await p.$eval('.videos a.btn', e => e.getAttribute('href').startsWith('#paso-')), 'vídeos'); await go('paso-curso2-3'); await click('Vídeo:'); ok((await text('h1')) === 'Vídeos', 'del paso al vídeo'); await go('mas'); ok((await p.$$('.rep li')).length === 3, 'más');
 
 // Reto: acertar cinco seguidas leyendo la pregunta.
 const PC = { Do: 0, 'Re♭': 1, 'Do♯': 1, Re: 2, 'Mi♭': 3, Mi: 4, Fa: 5, 'Fa♯': 6, 'Sol♯': 8, Sol: 7, 'La♭': 8, La: 9, 'Si♭': 10, Si: 11 };
@@ -82,7 +87,7 @@ for (const c of ['pop', 'anos50', 'epica', 'ambiente', 'rock', 'blues', 'lofi', 
 await go('chuleta-pop'); await p.select('.tools select', '7'); await wait(100); ok((await p.$$eval('.acc b', e => e.map(x => x.textContent).join(' '))) === 'Sol Re Mim Do', 'chuleta en otra tonalidad');
 ok(await p.$('.know') && await p.$('.learn'), 'lo que sabes y lo que falta'); await p.click('.learn'); await wait(100); ok(await p.$('.read h1'), 'enlace a la lección');
 await go('paso-balada158'); await click('Chuleta:'); ok((await text('h1')) === 'Los cuatro acordes del pop', 'del paso a su chuleta'); await click('Volver a lo que tocabas'); ok((await text('.read h1')) === 'Tu balada 1–5–8', 'y vuelta');
-await go('paso-sieteestilos'); await click('Cinco maneras'); await wait(200); ok((await text('h1')) === 'Cinco maneras de romper un acorde' && (await p.$$('.read .chips button')).length === 5, 'patrones del vídeo'); await p.click('.bar .ic'); await wait(200); ok((await text('h1')) === 'Siete estilos', 'del patrón, vuelta al paso');
+await go('paso-cancion1'); await click('Cinco maneras'); await wait(200); ok((await text('h1')) === 'Cinco maneras de romper un acorde' && (await p.$$('.read .chips button')).length === 5, 'patrones del vídeo'); await p.click('.bar .ic'); await wait(200); ok((await text('h1')) === 'Tu primera canción entera', 'del patrón, vuelta al paso');
 // Impresas, dos caras de A4 como mucho.
 for (const id of await (async () => { await go('chuletas'); return p.$$eval('.sheets a', e => e.map(x => x.getAttribute('href').slice(1))) })()) {
   await go(id); await wait(150); const pages = Buffer.from(await p.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page\b/g)?.length; ok(pages === 2, `${id} se imprime en ${pages} caras`);
@@ -102,7 +107,7 @@ await p.reload(); await wait(600); ok((await text('.rep b')) === 'Prueba', 'la j
 
 await go('ajustes'); await click('Copiar mi código'); const code = await p.$eval('textarea', e => e.value); ok(code.startsWith('PIANO2.'), 'código');
 await click('Borrar mi progreso'); await click('Sí, borrar'); ok(!Object.keys((await state()).done).length, 'borrar'); 
-await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === route.levels[0].steps.length + 1, 'cargar código');
+await p.$eval('textarea', (e, c) => { e.value = c; e.dispatchEvent(new Event('input', { bubbles: true })) }, code); await wait(80); await click('Cargar código'); await click('Sí, sustituir'); ok(Object.keys((await state()).done).length === route.levels[0].steps.length + 2, 'cargar código');
 await go('noexiste'); ok((await text('h1')) === 'Esta página no existe', 'enlace roto');
 
 await p.evaluate(() => navigator.serviceWorker?.ready); await wait(2500); await p.setOfflineMode(true); await p.reload(); await wait(1500);

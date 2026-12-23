@@ -1,5 +1,6 @@
 /** La sesión de hoy: qué tocar, en qué orden y por qué. Función pura del estado. */
-import { ALL_STEPS, LEVELS, pieceOf, type GameId, type GameLevel, type Level, type StepRef } from '../content';
+import { ALL_STEPS, LEVELS, pieceOf, stepById, type GameId, type GameLevel, type Level, type StepRef } from '../content';
+import { suggestion } from '../content/pieces';
 import type { AppState } from './store';
 
 export interface SessionItem {
@@ -18,11 +19,13 @@ export const repertoire = (s: AppState) => LEVELS.filter(l => s.done[pieceOf(l).
 
 /** El juego que toca según el nivel, rotando de un día a otro. */
 export function gameFor(level: number, day: string): { game: GameId; level: GameLevel } {
-  const menu: { game: GameId; level: GameLevel }[] = [{ game: 'ritmo', level: level >= 9 ? 'B' : 'A' }];
-  if (level >= 3) menu.push({ game: 'oido', level: level >= 14 ? 'C' : 'A' }, { game: 'construye', level: level >= 14 ? 'C' : level >= 8 ? 'B' : 'A' });
-  if (level >= 7) menu.push({ game: 'nombra', level: level >= 8 ? 'B' : 'A' });
-  if (level >= 8) menu.push({ game: 'conduccion', level: 'A' });
-  if (level >= 7) menu.push({ game: 'progresiones', level: level >= 17 ? 'B' : 'A' });
+  // Cada juego entra después del paso que lo presenta, esté en el nivel que esté.
+  const past = (id: string) => level > stepById(id)!.level.n, at = (id: string) => level >= stepById(id)!.level.n;
+  const menu: { game: GameId; level: GameLevel }[] = [{ game: 'ritmo', level: at('retoritmo') ? 'B' : 'A' }];
+  if (at('retoear')) menu.push({ game: 'oido', level: past('retoearc') ? 'C' : 'A' }, { game: 'construye', level: past('retoearc') ? 'C' : past('retoinv') ? 'B' : 'A' });
+  if (past('retowhat')) menu.push({ game: 'nombra', level: past('retoinv') ? 'B' : 'A' });
+  if (past('retovoice')) menu.push({ game: 'conduccion', level: 'A' });
+  if (past('retoprog4')) menu.push({ game: 'progresiones', level: past('retoprog') ? 'B' : 'A' });
   const n = Number(day.replace(/-/g, '')) % 9973;
   return menu[n % menu.length];
 }
@@ -62,6 +65,9 @@ export function sessionFor(s: AppState, day: string): SessionItem[] {
     const g = gameFor(level, day);
     out.push({ id: 'train-' + g.game, role: 'train', title: GAME_TITLES[g.game], reason: 'Una ronda corta con lo que más te cuesta', route: `juego-${g.game}-${g.level}` });
   }
-  if (level >= 4) out.push({ id: 'free', role: 'free', title: 'Toca por gusto', reason: 'Improvisa encima de la jam: aquí no hay notas malas', route: 'jam' });
+  // Tocar por gusto: un día una parte nueva de una pieza, otro día la jam.
+  const part = suggestion(s);
+  if (part && level >= 3 && Number(day.slice(-2)) % 2 === 0) out.push({ id: 'free', role: 'free', title: part.piece.title, reason: part.piece.parts.length > 1 ? `Aprende una parte de esta pieza: ${part.part.lab}` : 'Ya puedes tocar esta pieza', route: 'pieza-' + part.piece.id });
+  else if (level >= 4) out.push({ id: 'free', role: 'free', title: 'Toca por gusto', reason: 'Improvisa encima de la jam: aquí no hay notas malas', route: 'jam' });
   return out;
 }

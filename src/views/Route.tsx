@@ -9,7 +9,7 @@ export function RouteView() {
   const s = state.value, cur = currentLevel(s), next = nextStep(s);
   return <div class="page wide">
     <h1>La ruta</h1>
-    <p class="lead">Diecisiete niveles. Cada uno trae una idea nueva y acaba en una pieza que ya puedes tocar. Van en orden, pero nada está cerrado: si algo te suena, salta, y vuelve atrás cuando quieras.</p>
+    <p class="lead">{LEVELS.length} niveles. Cada uno trae una idea nueva y acaba en una pieza que ya puedes tocar. Van en orden, pero nada está cerrado: si algo te suena, salta, y vuelve atrás cuando quieras.</p>
     <LevelRow />
     {next && <p><a class="btn" href={'#paso-' + next.step.id}>Seguir: {next.step.title}</a></p>}
     {BLOCKS.map((b, i) => <section class="block" key={i}>

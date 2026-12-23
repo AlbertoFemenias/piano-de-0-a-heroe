@@ -20,15 +20,20 @@ export interface AppState {
   days: Record<string, number>; items: Record<string, Item>; scores: Record<string, Score>;
   session: { date: string; ids: string[] }; last: string | null; pieces: Record<string, string>;
   tempos: Record<string, Tempo>;
+  /** Versión del orden de la ruta: si cambia, se busca el siguiente paso desde el principio. */
+  route: number;
+  /** Partes de cada pieza marcadas como «Me sale». */
+  parts: Record<string, number[]>;
   jams: SavedJam[]; draft: MusicConfig | null; read: string[]; settings: Settings;
 }
 
+const ROUTE = 2;
 const KEY = 'piano-heroe.v2', OLD_KEY = 'piano0h';
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const addDays = (iso: string, n: number) => { const [y, m, d] = iso.split('-').map(Number); return today(new Date(y, m - 1, d + n, 12)) };
 
 export const blank = (): AppState => ({
-  v: 2, started: false, done: {}, bestRun: {}, days: {}, items: {}, scores: {}, session: { date: '', ids: [] }, last: null, pieces: {}, tempos: {},
+  v: 2, started: false, done: {}, bestRun: {}, days: {}, items: {}, scores: {}, session: { date: '', ids: [] }, last: null, pieces: {}, tempos: {}, route: ROUTE, parts: {},
   jams: [], draft: null, read: [],
   settings: { instrument: 'grand', volume: .85, reverb: .25, theme: 'auto', names: 'do', computerKeys: true, guide: false, countIn: true, fingers: true }
 });
@@ -37,8 +42,9 @@ export const blank = (): AppState => ({
 export function normalize(raw: unknown): AppState | null {
   if (!raw || typeof raw !== 'object' || (raw as AppState).v !== 2) return null;
   const b = blank(), s = raw as Partial<AppState>, out = { ...b, ...s, settings: { ...b.settings, ...(s.settings || {}) } };
-  for (const k of ['done', 'bestRun', 'days', 'items', 'scores', 'pieces', 'tempos'] as const) if (!out[k] || typeof out[k] !== 'object') (out as Record<string, unknown>)[k] = {};
+  for (const k of ['done', 'bestRun', 'days', 'items', 'scores', 'pieces', 'tempos', 'parts'] as const) if (!out[k] || typeof out[k] !== 'object') (out as Record<string, unknown>)[k] = {};
   for (const k of ['jams', 'read'] as const) if (!Array.isArray(out[k])) (out as Record<string, unknown>)[k] = [];
+  if (s.route !== ROUTE) { out.last = null; out.route = ROUTE }
   if (!out.session || !Array.isArray(out.session.ids)) out.session = b.session;
   return out;
 }
@@ -110,6 +116,8 @@ export function addPractice(seconds: number) {
   update(s => { const d = today(); return { days: { ...s.days, [d]: Math.round((s.days[d] || 0) + seconds) } } });
 }
 export const touchPiece = (id: string) => update(s => ({ pieces: { ...s.pieces, [id]: today() } }));
+
+export const togglePart = (id: string, i: number) => update(s => { const l = s.parts[id] || []; return { parts: { ...s.parts, [id]: l.includes(i) ? l.filter(x => x !== i) : [...l, i] } } });
 
 /** Días seguidos con práctica hasta hoy (o hasta ayer, si hoy aún no se ha tocado). */
 export function streakOf(days: Record<string, number>, now = today()): number {

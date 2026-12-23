@@ -43,7 +43,9 @@ export interface PatternCard {
 export interface Style { id: string; name: string; desc: string; music: MusicConfig }
 
 export const BLOCKS = route.blocks;
-export const LEVELS = route.levels as unknown as Level[];
+/** En los textos, {n:paso} es el número del nivel donde está ese paso: así cambiar el orden no deja menciones viejas. */
+const LEVEL_OF = new Map(route.levels.flatMap(l => l.steps.map(s => [s.id, l.n] as const)));
+export const LEVELS = JSON.parse(JSON.stringify(route.levels).replace(/\{n:([\w-]+)\}/g, (_, id: string) => { if (!LEVEL_OF.has(id)) throw new Error('No existe el paso ' + id); return String(LEVEL_OF.get(id)) })) as Level[];
 export const CHAPTERS = theory as unknown as Chapter[];
 export const GLOSSARY = glossary as Term[];
 export const PATTERNS = patterns as unknown as PatternCard[];
@@ -52,6 +54,8 @@ export const STYLES = styles as unknown as Style[];
 export interface StepRef { level: Level; step: Step; index: number }
 export const ALL_STEPS: StepRef[] = LEVELS.flatMap(level => level.steps.map((step, index) => ({ level, step, index })));
 export const stepById = (id: string) => ALL_STEPS.find(s => s.step.id === id);
+/** Los números romanos se ven desde el nivel que los explica. */
+export const ROMANS_FROM = stepById('familia')!.level.n;
 export const chapterById = (id: string) => CHAPTERS.find(c => c.id === id);
 export const KIND_NAMES: Record<StepKind, string> = {
   play: 'Toca', learn: 'Entiende', listen: 'Escucha', quiz: 'Reto', piece: 'Pieza', jam: 'Crea'

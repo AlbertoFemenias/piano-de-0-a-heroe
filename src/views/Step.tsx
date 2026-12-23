@@ -1,13 +1,16 @@
 /** Un paso de la ruta o una pieza: texto, objetivo y escenario para tocarlo. */
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
-import { ALL_STEPS, chapterById, KIND_NAMES, LEVELS, pieceOf, stepById, type StepRef } from '../content';
+import { ALL_STEPS, chapterById, KIND_NAMES, LEVELS, pieceOf, stepById, type StepRef, ROMANS_FROM } from '../content';
 import { Player, stopAll } from '../audio/player';
 import { RIGHT } from '../music/patterns';
 import { keyRange, type MusicConfig } from '../music/sequence';
 import { completeStep, isDone, markSession, saveTempo, settings, state, touchPiece, undoStep, type Tempo } from '../state/store';
 import { nextStep } from '../state/session';
+import { opened, pieceById } from '../content/pieces';
+import { videoFor } from '../content/videos';
 import { Game } from './Game';
+import { PieceParts } from './Pieces';
 import { Icon } from '../ui/icons';
 import { rangeOf, StageModel } from '../ui/model';
 import { sheetFor } from '../content/sheets';
@@ -47,7 +50,7 @@ export function Performance({ player, romans, onPlay }: { player: Player; romans
 
 const sheetMin = (m?: MusicConfig) => sheetFor(m)?.level ?? 99;
 /** Batería que acompaña bien a cada paso; empieza apagada. */
-const grooveFor = (m: MusicConfig) => m.meter === 6 ? 'seis' : m.prog === 'blues' ? 'shuffle' : m.prog === 'jazz' ? 'jazz' : m.prog === 'andaluza' ? 'rumba' : m.rh === 'cont' ? 'reggae' : m.rh === 'roll' ? 'lofi' : m.bpm > 100 ? 'rock' : m.rh === 'sinc' || m.lh === 'tresillo' ? 'pop' : 'balada';
+export const grooveFor = (m: MusicConfig) => m.meter === 6 ? 'seis' : m.prog === 'blues' ? 'shuffle' : m.prog === 'jazz' ? 'jazz' : m.prog === 'andaluza' ? 'rumba' : m.rh === 'cont' ? 'reggae' : m.rh === 'roll' ? 'lofi' : m.bpm > 100 ? 'rock' : m.rh === 'sinc' || m.lh === 'tresillo' ? 'pop' : 'balada';
 
 function makePlayer(ref: StepRef, piece: boolean) {
   const { step } = ref, m = step.music!, p = new Player({ ...m, drums: grooveFor(m) });
@@ -69,16 +72,19 @@ function StepBody({ data }: { data: StepRef }) {
   const range = useMemo(() => rangeOf(step.body), []);
   const finished = useSignal(false);
   useEffect(() => () => { model.clear(); stopAll() }, []);
-  const romans = level.n >= 6, playing = !!player?.active.value, done = isDone(step.id);
+  const romans = level.n >= ROMANS_FROM, playing = !!player?.active.value, done = isDone(step.id);
   const following = level.steps[index + 1], pos = ALL_STEPS.indexOf(data), before = ALL_STEPS[pos - 1]?.step;
   const bpm = player?.lapBpm.value || 0, mark = state.value.tempos[step.id];
 
   const sheet = level.n >= sheetMin(step.music) ? sheetFor(step.music) : undefined;
 
+  const video = videoFor(step.id);
+
   const complete = () => {
     stopAll(); model.clear();
-    const wasDone = isDone(step.id);
+    const wasDone = isDone(step.id), before = state.peek();
     completeStep(step.id);
+    const parts = opened(before, state.peek()), fresh = parts.length ? ` Se abre «${parts[0].part.lab}», de ${parts[0].piece.title}${parts.length > 1 ? `, y ${parts.length - 1} ${parts.length > 2 ? 'partes' : 'parte'} más` : ''}.` : '';
     if (bpm) saveTempo(step.id, bpm);
     if (step.kind === 'piece') touchPiece(step.id);
     if (!following && !wasDone) { finished.value = true; return }
@@ -86,7 +92,7 @@ function StepBody({ data }: { data: StepRef }) {
     const n = following || (wasDone ? ALL_STEPS[pos + 1]?.step : nextStep(state.value)?.step);
     if (!n) { go('hoy'); return }
     const at = bpm && step.music ? ` a ${bpm} ppm${bpm < step.music.bpm ? ` (el original va a ${step.music.bpm})` : ', el tempo original'}` : '';
-    if (!wasDone) toast(`Paso hecho${at}.`, () => { undoStep(step.id); go('paso-' + step.id) });
+    if (!wasDone) toast(`Paso hecho${at}.${fresh}`, () => { undoStep(step.id); go('paso-' + step.id) });
     else if (at) toast(`Repasado${at}.`);
     go('paso-' + n.id);
   };
@@ -107,6 +113,7 @@ function StepBody({ data }: { data: StepRef }) {
       {step.music && <TempoLine full={step.music.bpm} t={mark} />}
       {step.theory && <p><a href={'#teoria-' + step.theory}>Más detalle en Teoría: {chapterById(step.theory)!.title}</a></p>}
       {sheet && <p><a href={'#chuleta-' + sheet.id}>Chuleta: {sheet.title}</a></p>}
+      {video && <p><a href="#videos">Vídeo: {video.title}</a></p>}
       {step.jam && <p><button class="btn alt" onClick={() => go('crear')}>Abrir el Jam para crear</button></p>}
       {!step.quiz && <div class="next"><button class="btn go" onClick={complete}><Icon n="check" /> {done && !bpm ? 'Siguiente paso' : bpm ? `Lo tengo a ${bpm} ppm` : 'Lo tengo'}</button>
         {before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}</div>}
@@ -141,7 +148,7 @@ function LevelEnd({ data }: { data: StepRef }) {
     <div class="rain" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={`--x:${(i * 37) % 100};--d:${(i * 13) % 11};--h:${2 + (i * 7) % 6};--c:${i % 3}`} />)}</div>
     <div>
       <h1>Nivel {level.n} terminado</h1>
-      <p class="big">«{level.piece}» ya está en tu repertorio.{state.value.tempos[step.id] ? ` La has tocado a ${state.value.tempos[step.id].last} ppm.` : ''}</p>
+      <p class="big">«{level.piece}» ya es tuya. La tienes en <a href="#piezas">Piezas</a>.{state.value.tempos[step.id] ? ` La has tocado a ${state.value.tempos[step.id].last} ppm.` : ''}</p>
       {next ? <p>Ahora viene {next.title.charAt(0).toLowerCase() + next.title.slice(1)}. Al final tocarás {next.outcome}.</p> : <p>Has llegado al final de la ruta. Sigue con tu repertorio, el Jam y la sesión de cada día: la música empieza ahora.</p>}
       <div class="row">
         {next && <button class="btn sun" onClick={() => go('paso-' + next.steps[0].id)}>Empezar el nivel {next.n}</button>}
@@ -156,13 +163,15 @@ function LevelEnd({ data }: { data: StepRef }) {
 export function PieceView({ id }: { id: string }) {
   const ref = stepById(id), player = useMemo(() => (ref?.step.music ? makePlayer(ref, true) : null), [id]);
   useEffect(() => () => stopAll(), []);
+  const piece = pieceById(id);
+  if (piece) return <PieceParts piece={piece} />;
   if (!ref || !LEVELS.some(l => pieceOf(l).id === id)) return <Missing />;
   const bpm = player?.lapBpm.value || 0, t = state.value.tempos[id], full = ref.step.music?.bpm || 0;
   const end = () => { if (bpm) saveTempo(id, bpm); touchPiece(id); markSession('warm-' + id); toast(bpm ? `Pieza repasada a ${bpm} ppm.` : 'Pieza repasada.'); leave('hoy') };
   return <article class="step piece" data-playing={!!player?.active.value}>
     <header class="bar"><button class="ic" aria-label="Salir de la pieza" onClick={() => leave('hoy')}><Icon n="close" /></button>
       <p class="where">{ref.level.piece}{t && full > 0 && <small> {t.last} de {full} ppm</small>}</p>{sheetFor(ref.step.music) && <a class="btn small alt" href={'#chuleta-' + sheetFor(ref.step.music)!.id}>Chuleta</a>}<button class="btn small go" onClick={end}><Icon n="check" s={18} /> {bpm ? `Hecho a ${bpm}` : 'Hecho'}</button></header>
-    {player ? <div class="field"><Performance player={player} romans={ref.level.n >= 6} onPlay={() => touchPiece(id)} /></div>
+    {player ? <div class="field"><Performance player={player} romans={ref.level.n >= ROMANS_FROM} onPlay={() => touchPiece(id)} /></div>
       : <div class="read"><h1>{ref.level.piece}</h1><p>Esta pieza es tuya: la creaste en el Jam. Ábrelo y elige una de tus jams guardadas.</p><p><a class="btn" href="#crear">Abrir el Jam</a></p></div>}
   </article>;
 }

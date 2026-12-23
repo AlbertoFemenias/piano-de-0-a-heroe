@@ -3,7 +3,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { audioTime, pianoReady, playNote, startAudio } from '../audio/engine';
 import { Player, stopAll } from '../audio/player';
-import { CHAPTERS, GLOSSARY, PATTERNS, chapterById } from '../content';
+import { CHAPTERS, GLOSSARY, PATTERNS, chapterById, ROMANS_FROM } from '../content';
 import { chordLong, chordName, chordTones, INTERVAL_NAMES, INVERSIONS, inversionVoicing, parseRoman, QUALITIES, range, romanText, tonic, toneName, type Tone } from '../music/theory';
 import { handShape } from '../music/fingers';
 import { settings, state, update } from '../state/store';
@@ -68,9 +68,9 @@ export function PatternView({ id }: { id: string }) {
     <div class="read"><h1>{p.title}</h1><p class="lead">{p.hook}</p>
       {p.variants && <><h3>Versiones</h3><div class="chips">{p.variants.map((x, i) => <button key={x.name} aria-pressed={i === v.value} onClick={() => { stopAll(); v.value = i }}>{x.name}</button>)}</div><p>{p.variants[v.value].note}</p></>}
       <div class="prose"><h3>Cómo se toca</h3><ol class="items">{p.steps.map((s, i) => <li key={i}><span><Rich t={s} /></span></li>)}</ol><h3>Por qué funciona</h3><p><Rich t={p.why} /></p><h3>Para seguir</h3><ul class="items">{p.ideas.map((s, i) => <li key={i}><span><Rich t={s} /></span></li>)}</ul></div>
-      {p.source && <p class="mute">Inspirado en la lección <a href={p.source.url} target="_blank" rel="noopener">{p.source.title}</a>, de {p.source.author} (vídeo en inglés).</p>}
+      {p.source && <p class="mute">Inspirado en la lección <a href={p.source.url} target="_blank" rel="noopener">{p.source.title}</a>, de {p.source.author} (vídeo en inglés). <a href="#videos">Más vídeos</a></p>}
       <p><button class="btn alt" onClick={() => { const { arr, end, ...b } = player.cfg; void arr; void end; update(() => ({ draft: b })); go('crear') }}>Llevar al Jam</button></p></div>
-    <div class="field"><Performance key={v.value} player={player} romans={p.level >= 6} /></div>
+    <div class="field"><Performance key={v.value} player={player} romans={p.level >= ROMANS_FROM} /></div>
   </article>;
 }
 

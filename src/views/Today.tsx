@@ -1,11 +1,12 @@
-/** Hoy: la sesión del día, la semana y el repertorio. */
-import { LEVELS, pieceOf } from '../content';
-import { repertoire, sessionFor, type SessionItem } from '../state/session';
+/** Hoy: la sesión del día, la semana y tus piezas. */
+import { PIECES, progressOf } from '../content/pieces';
+import { sessionFor, type SessionItem } from '../state/session';
 import { addDays, state, streakOf, today } from '../state/store';
 import { ALL_STEPS } from '../content';
 import { Icon } from '../ui/icons';
 import { LevelRow } from '../ui/levels';
 import { go } from '../ui/router';
+import { PieceRow } from './Pieces';
 
 const ROLE: Record<SessionItem['role'], string> = { warmup: 'Calentar', new: 'Aprender', train: 'Entrenar', free: 'Disfrutar' };
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -13,11 +14,12 @@ const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', '
 export function Today() {
   const s = state.value, day = today(), items = sessionFor(s, day), did = s.session.date === day ? s.session.ids : [];
   const next = items.find(i => !did.includes(i.id));
-  const streak = streakOf(s.days, day), total = Object.keys(s.done).length, pieces = repertoire(s);
+  const streak = streakOf(s.days, day), total = Object.keys(s.done).length;
+  // Primero las que tienen partes abiertas por aprender; después, las que ya salen.
+  const mine = PIECES.map(p => progressOf(s, p)).filter(x => x.open).sort((a, b) => Number(a.done === a.total) - Number(b.done === b.total) || (s.pieces[b.piece.id] || '').localeCompare(s.pieces[a.piece.id] || ''));
   const nowD = new Date(), monday = addDays(day, -((nowD.getDay() + 6) % 7)), week = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   const most = Math.max(15, ...week.map(d => (s.days[d] || 0) / 60));
   const mins = Math.round((s.days[day] || 0) / 60);
-  const tempo = (l: (typeof LEVELS)[number]) => { const t = s.tempos[pieceOf(l).id], f = pieceOf(l).music?.bpm; return t && f ? `${t.last} de ${f} ppm` : `Nivel ${l.n}` };
   return <div class="today">
     <section class="band">
       <div class="wrap">
@@ -48,9 +50,9 @@ export function Today() {
       </section>
     </div>
     <section class="wrap">
-      <h2>Tu repertorio</h2>
-      {pieces.length ? <ul class="rep">{pieces.map(l => <li key={l.n}><a href={'#pieza-' + pieceOf(l).id}><Icon n="play" s={18} /><b>{l.piece}</b><span>{tempo(l)}</span></a></li>)}</ul>
-        : <p>Cada nivel termina en una pieza, y se queda aquí para que la toques cuando quieras. La primera: {LEVELS[0].piece.toLowerCase()}.</p>}
+      <h2>Tus piezas</h2>
+      {mine.length ? <><ul class="rep">{mine.slice(0, 4).map(x => <PieceRow key={x.piece.id} x={x} />)}</ul><p><a href="#piezas">Ver todas las piezas</a></p></>
+        : <p>Las piezas se aprenden por partes y se van abriendo con lo que sabes. La primera, en el nivel 1. <a href="#piezas">Verlas todas</a></p>}
     </section>
   </div>;
 }

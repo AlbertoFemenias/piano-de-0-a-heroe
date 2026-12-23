@@ -1,0 +1,52 @@
+[
+ {
+  "yt": "PC7SJbtTyOA",
+  "title": "Un patrón ambiental que relaja",
+  "original": "Learn This Relaxing Ambient Piano Pattern in 8 Minutes",
+  "author": "Birds Piano Academy",
+  "lang": "inglés",
+  "about": "Izquierda en quintas y tres notas en la derecha, en compás de 6. De aquí sale la pieza ambiental en Re menor.",
+  "learn": ["Quintas con la izquierda", "Tres notas que encajan en todo", "Quintas y terceras para variar", "Improvisar con cinco notas"],
+  "ready": "curso1-0",
+  "steps": ["curso1-0", "curso1-1", "curso1-2", "curso1-3", "curso1-4", "curso1-5", "curso1-6", "curso1-7", "curso1-8"],
+  "pattern": "vid1",
+  "piece": "curso1-8"
+ },
+ {
+  "yt": "Gcht0ISD2mw",
+  "title": "Adornos y rellenos para tus acordes",
+  "original": "How to Add Fills, Runs and Embellishments to Chords",
+  "author": "Birds Piano Academy",
+  "lang": "inglés",
+  "about": "Los mismos cuatro acordes, Do – Lam – Fa – Sol, con gestos pequeños entre uno y otro. Son los adornos de la ruta.",
+  "learn": ["Relleno sus2, lento y rápido", "Giro en el tiempo 4", "Salto de octava", "Apoyaturas y cascada"],
+  "ready": "curso2-6",
+  "steps": ["curso2-6", "curso2-3", "curso2-5", "curso2-4", "curso2-7", "curso2-8", "curso2-9"],
+  "pattern": "vid2",
+  "piece": "curso2-9"
+ },
+ {
+  "yt": "vqYyMB7LCQ4",
+  "title": "La onda: suena a años de piano",
+  "original": "Play This & People Will Think You've Been Playing for Years",
+  "author": "Birds Piano Academy",
+  "lang": "inglés",
+  "about": "Una sola forma de las dos manos que se desplaza por las teclas blancas y suena como una ola.",
+  "learn": ["Repartir un acorde entre las dos manos", "Dieciséis notas por compás sin mover la forma", "Versión para manos pequeñas"],
+  "ready": "balada158",
+  "steps": [],
+  "pattern": "vid3"
+ },
+ {
+  "yt": "tMFfsepP1Ek",
+  "title": "Cinco maneras de romper un acorde",
+  "original": "Piano Chord Patterns: A Beginners Secret Weapon",
+  "author": "Birds Piano Academy",
+  "lang": "inglés",
+  "about": "Cinco patrones a dos manos con acordes de tres notas, para no tocar siempre igual.",
+  "learn": ["El relevo entre las dos manos", "Dos notas fijas", "Círculos de arriba abajo", "Escalones y vaivén"],
+  "ready": "cancion1",
+  "steps": [],
+  "pattern": "vid4"
+ }
+]

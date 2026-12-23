@@ -298,10 +298,73 @@
   ]
  },
  {
+  "id": "acompanar",
+  "title": "Acompañar: patrones, pedal y dinámica",
+  "summary": "Repartir el trabajo entre las manos, usar el pedal sin emborronar y tocar con matices.",
+  "level": 4,
+  "body": [
+   {
+    "p": "Acompañar es convertir una progresión en música. Lo habitual es repartir: la **izquierda** lleva el bajo y el ritmo, y la **derecha**, los acordes o la melodía. Cambiando solo el patrón de una mano, la misma progresión suena a balada, a rock o a jazz."
+   },
+   {"h": "Patrones de izquierda"},
+   {
+    "li": [
+     {
+      "t": "**Notas largas:** la fundamental al empezar cada acorde.",
+      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]
+     },
+     {
+      "t": "**Octavas:** fundamental y octava.",
+      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "redonda", "bpm": 84}}]
+     },
+     {
+      "t": "**1–5–8:** fundamental, quinta y octava en corcheas.",
+      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76}}]
+     },
+     {
+      "t": "**Alberti:** fundamental, quinta, tercera, quinta: el estilo clásico.",
+      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "alberti", "rh": "redonda", "bpm": 76}}]
+     },
+     {
+      "t": "**Boogie-woogie** y **bajo caminante:** blues y jazz.",
+      "ex": [
+       {"l": "Boogie", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}},
+       {"l": "Caminante", "k": "music", "cfg": {"prog": "jazz", "key": 0, "lh": "walk", "rh": "redonda", "bpm": 92, "swing": 0.33}}
+      ]
+     }
+    ]
+   },
+   {"h": "Ritmos de derecha"},
+   {
+    "p": "Acorde largo para baladas, negras en bloque para empujar, corcheas para el rock, arpegios para fluir y síncopa para el pop. Si la izquierda se mueve mucho, la derecha mejor tranquila, y al revés."
+   },
+   {
+    "ex": [
+     {"l": "Arpegio", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "arpeg", "bpm": 84}},
+     {"l": "Corcheas", "k": "music", "cfg": {"prog": "rock", "key": 7, "lh": "oct", "rh": "corch", "bpm": 120}},
+     {"l": "Síncopa", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "sinc", "bpm": 92}}
+    ]
+   },
+   {"h": "El pedal"},
+   {
+    "p": "El pedal derecho, o de **sustain**, deja sonar las notas aunque sueltes las teclas. El truco es el **pedal sincopado**: toca el acorde nuevo y justo **después** levanta el pedal y vuelve a pisarlo. Si lo cambias antes, se corta el sonido; si no lo cambias, se mezclan los acordes. En los ritmos secos (rock, boogie, rumba) se usa poco o nada. En la app, la marca de pedal junto al teclado te dice cuándo."
+   },
+   {"h": "Dinámica"},
+   {
+    "p": "La **dinámica** es el volumen: _p_ (piano, suave), _mf_ (mezzoforte, medio fuerte) y _f_ (forte, fuerte). El **crescendo** va subiendo poco a poco y el **diminuendo**, bajando. Un buen truco: la melodía, un poco más fuerte que el acompañamiento."
+   },
+   {"h": "Rellenos y adornos"},
+   {
+    "p": "Entre acorde y acorde caben gestos cortos: notas de adorno, suspendidos que resuelven, giros, carrerillas o cascadas. Usan notas del acorde o de la tonalidad, así que no chocan. Los tienes todos en la Biblioteca, en Patrones."
+   },
+   {"ex": [{"l": "Ver todos los patrones", "k": "go", "to": "patrones"}]}
+  ]
+ },
+ {
   "id": "escalas",
   "title": "Escalas: mayor, menor, pentatónica y blues",
   "summary": "Las escalas de las que salen los acordes y las melodías, y cómo sacarlas empezando en cualquier nota.",
-  "level": 5,
+  "level": 7,
   "body": [
    {
     "p": "Una **escala** es una serie de notas en orden, de una nota a su octava. Cada tipo de escala tiene un dibujo fijo de tonos (T) y semitonos (S), así que, sabiendo el dibujo, puedes sacarla empezando en cualquier tecla."
@@ -364,7 +427,7 @@
   "id": "tonalidad",
   "title": "Tonalidades y armaduras",
   "summary": "Qué significa tocar en Sol o en La menor, qué es la armadura y cómo transportar.",
-  "level": 5,
+  "level": 7,
   "body": [
    {
     "p": "Tocar **en una tonalidad** es usar las notas de su escala con una de ellas como casa: la **tónica**. En Sol mayor la casa es Sol, y todas las notas son blancas salvo el Fa, que pasa a Fa♯."
@@ -415,7 +478,7 @@
   "id": "grados",
   "title": "Grados, funciones y cadencias",
   "summary": "Por qué unos acordes suenan a casa y otros a tensión, y qué significan los números romanos.",
-  "level": 6,
+  "level": 8,
   "body": [
    {
     "p": "Si construyes una tríada sobre cada nota de la escala mayor, usando solo notas de la escala, salen siete acordes: la **familia** de la tonalidad. Se numeran con **grados** en números romanos: mayúscula para mayor, minúscula para menor y ° para disminuido."
@@ -481,7 +544,7 @@
   "id": "inversiones",
   "title": "Inversiones y cómo enlazar acordes",
   "summary": "Cambiar el orden de las notas para mover la mano lo mínimo, y qué significa Do/Mi.",
-  "level": 7,
+  "level": 12,
   "body": [
    {
     "p": "Un acorde no tiene por qué tocarse con la fundamental abajo. Una **inversión** es el mismo acorde con otra nota abajo: Do–Mi–Sol, Mi–Sol–Do y Sol–Do–Mi son todos Do mayor."
@@ -521,73 +584,10 @@
   ]
  },
  {
-  "id": "acompanar",
-  "title": "Acompañar: patrones, pedal y dinámica",
-  "summary": "Repartir el trabajo entre las manos, usar el pedal sin emborronar y tocar con matices.",
-  "level": 8,
-  "body": [
-   {
-    "p": "Acompañar es convertir una progresión en música. Lo habitual es repartir: la **izquierda** lleva el bajo y el ritmo, y la **derecha**, los acordes o la melodía. Cambiando solo el patrón de una mano, la misma progresión suena a balada, a rock o a jazz."
-   },
-   {"h": "Patrones de izquierda"},
-   {
-    "li": [
-     {
-      "t": "**Notas largas:** la fundamental al empezar cada acorde.",
-      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]
-     },
-     {
-      "t": "**Octavas:** fundamental y octava.",
-      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "redonda", "bpm": 84}}]
-     },
-     {
-      "t": "**1–5–8:** fundamental, quinta y octava en corcheas.",
-      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76}}]
-     },
-     {
-      "t": "**Alberti:** fundamental, quinta, tercera, quinta: el estilo clásico.",
-      "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "alberti", "rh": "redonda", "bpm": 76}}]
-     },
-     {
-      "t": "**Boogie-woogie** y **bajo caminante:** blues y jazz.",
-      "ex": [
-       {"l": "Boogie", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}},
-       {"l": "Caminante", "k": "music", "cfg": {"prog": "jazz", "key": 0, "lh": "walk", "rh": "redonda", "bpm": 92, "swing": 0.33}}
-      ]
-     }
-    ]
-   },
-   {"h": "Ritmos de derecha"},
-   {
-    "p": "Acorde largo para baladas, negras en bloque para empujar, corcheas para el rock, arpegios para fluir y síncopa para el pop. Si la izquierda se mueve mucho, la derecha mejor tranquila, y al revés."
-   },
-   {
-    "ex": [
-     {"l": "Arpegio", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "arpeg", "bpm": 84}},
-     {"l": "Corcheas", "k": "music", "cfg": {"prog": "rock", "key": 7, "lh": "oct", "rh": "corch", "bpm": 120}},
-     {"l": "Síncopa", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "sinc", "bpm": 92}}
-    ]
-   },
-   {"h": "El pedal"},
-   {
-    "p": "El pedal derecho, o de **sustain**, deja sonar las notas aunque sueltes las teclas. El truco es el **pedal sincopado**: toca el acorde nuevo y justo **después** levanta el pedal y vuelve a pisarlo. Si lo cambias antes, se corta el sonido; si no lo cambias, se mezclan los acordes. En los ritmos secos (rock, boogie, rumba) se usa poco o nada. En la app, la marca de pedal junto al teclado te dice cuándo."
-   },
-   {"h": "Dinámica"},
-   {
-    "p": "La **dinámica** es el volumen: _p_ (piano, suave), _mf_ (mezzoforte, medio fuerte) y _f_ (forte, fuerte). El **crescendo** va subiendo poco a poco y el **diminuendo**, bajando. Un buen truco: la melodía, un poco más fuerte que el acompañamiento."
-   },
-   {"h": "Rellenos y adornos"},
-   {
-    "p": "Entre acorde y acorde caben gestos cortos: notas de adorno, suspendidos que resuelven, giros, carrerillas o cascadas. Usan notas del acorde o de la tonalidad, así que no chocan. Los tienes todos en la Biblioteca, en Patrones."
-   },
-   {"ex": [{"l": "Ver todos los patrones", "k": "go", "to": "patrones"}]}
-  ]
- },
- {
   "id": "improvisar",
   "title": "Improvisar",
   "summary": "Ideas sencillas para inventar melodías que suenen bien sobre cualquier progresión.",
-  "level": 11,
+  "level": 15,
   "body": [
    {"p": "Improvisar no es tocar notas al azar: es elegir pocas notas seguras y jugar con el ritmo. Estas ideas funcionan desde el primer día:"},
    {
@@ -629,7 +629,7 @@
   "id": "cuatro",
   "title": "Acordes de cuatro notas y otros colores",
   "summary": "Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.",
-  "level": 13,
+  "level": 18,
   "body": [
    {
     "p": "Si apilas una tercera más sobre la tríada salen los acordes de **séptima**, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:"
@@ -685,7 +685,7 @@
   "id": "progresiones",
   "title": "Progresiones que funcionan",
   "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
-  "level": 17,
+  "level": 20,
   "body": [
    {
     "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"

@@ -1,9 +1,9 @@
 {
  "blocks": [
-  {"title": "Los cimientos", "desc": "El teclado, el ritmo, los acordes básicos y las tonalidades."},
-  {"title": "Acordes como un pianista", "desc": "La familia de acordes, las inversiones, la mano izquierda y el ritmo."},
-  {"title": "Estilo, blues e improvisación", "desc": "El blues, inventar melodías y el color de las séptimas."},
-  {"title": "Suena a pianista", "desc": "Rellenos, acordes prestados y tu propia música."}
+  {"title": "Suena bien desde el principio", "desc": "Tus primeros acordes, varias maneras de tocarlos y los primeros adornos."},
+  {"title": "De los acordes a las canciones", "desc": "La mano izquierda, las tonalidades, la familia de acordes y tu primera canción entera."},
+  {"title": "Toca con soltura", "desc": "Inversiones, síncopa, blues e improvisación."},
+  {"title": "Tu propio estilo", "desc": "Adornos de pianista, acordes con color, flamenco y tu propia música."}
  ],
  "levels": [
   {
@@ -19,9 +19,7 @@
      "kind": "play",
      "title": "Tu primera improvisación",
      "body": [
-      {
-       "p": "Nada de teoría todavía. La app pone una base suave y tú tocas **solo teclas negras** con la mano derecha: las que quieras, en el orden que quieras. Empieza con notas largas y despacio. Si no sabes qué tocar, sigue las notas amarillas."
-      }
+      {"p": "Nada de teoría todavía. La app pone una base suave y tú tocas **solo teclas negras** con la mano derecha: las que quieras, en el orden que quieras. Empieza con notas largas y despacio. Si no sabes qué tocar, sigue las notas amarillas."}
      ],
      "goal": "Dos minutos sin parar. Aquí no existen las notas equivocadas.",
      "music": {"custom": "I", "key": 6, "lh": "quinta", "rh": "impro", "bpm": 80},
@@ -33,25 +31,11 @@
      "kind": "learn",
      "title": "El mapa del teclado",
      "body": [
-      {
-       "p": "Las teclas negras van en grupos de **dos y tres**: son tu mapa. La tecla blanca justo a la izquierda de cada grupo de dos es **Do**. A partir de ahí, las blancas se llaman **Do, Re, Mi, Fa, Sol, La y Si**, y vuelven a empezar."
-      },
-      {
-       "ex": [
-        {
-         "l": "Do Re Mi Fa Sol La Si Do",
-         "k": "notes",
-         "notes": [[60, "Do"], [62, "Re"], [64, "Mi"], [65, "Fa"], [67, "Sol"], [69, "La"], [71, "Si"], [72, "Do"]]
-        }
-       ]
-      },
-      {
-       "p": "De un Do al siguiente hay una **octava**: la misma nota, más aguda. El Do del centro del teclado es el **Do central**, y la mano derecha suele empezar ahí."
-      },
+      {"p": "Las teclas negras van en grupos de **dos y tres**: son tu mapa. La tecla blanca justo a la izquierda de cada grupo de dos es **Do**. A partir de ahí, las blancas se llaman **Do, Re, Mi, Fa, Sol, La y Si**, y vuelven a empezar."},
+      {"ex": [{"l": "Do Re Mi Fa Sol La Si Do", "k": "notes", "notes": [[60, "Do"], [62, "Re"], [64, "Mi"], [65, "Fa"], [67, "Sol"], [69, "La"], [71, "Si"], [72, "Do"]]}]},
+      {"p": "De un Do al siguiente hay una **octava**: la misma nota, más aguda. El Do del centro del teclado es el **Do central**, y la mano derecha suele empezar ahí."},
       {"ex": [{"l": "Tres Do en tres octavas", "k": "notes", "notes": [[48, "Do"], [60, "Do central"], [72, "Do"]]}]},
-      {
-       "p": "Las teclas negras toman el nombre de sus vecinas: la de encima de Do es **Do♯** (sostenido, más agudo) y también **Re♭** (bemol, más grave). Es la misma tecla con dos nombres."
-      }
+      {"p": "Las teclas negras toman el nombre de sus vecinas: la de encima de Do es **Do♯** (sostenido, más agudo) y también **Re♭** (bemol, más grave). Es la misma tecla con dos nombres."}
      ],
      "goal": "Encuentra todos los Do de tu teclado y luego todos los Fa.",
      "theory": "teclado"
@@ -61,32 +45,11 @@
      "kind": "learn",
      "title": "Cómo colocar las manos",
      "body": [
-      {
-       "p": "Los dedos se numeran igual en las dos manos: el **1** es el pulgar y el **5**, el meñique. Las manos son un espejo, así que los pulgares se miran."
-      },
+      {"p": "Los dedos se numeran igual en las dos manos: el **1** es el pulgar y el **5**, el meñique. Las manos son un espejo, así que los pulgares se miran."},
       {"hands": true},
-      {
-       "li": [
-        {"t": "**Mano redonda.** Como si sujetaras una naranja: dedos curvados y muñeca a la altura de las teclas."},
-        {"t": "**Toca con la yema,** y el pulgar, con el lado de la punta."},
-        {"t": "**Suelta los hombros.** Si algo duele o se pone duro, para y sacude las manos."}
-       ]
-      },
+      {"li": [{"t": "**Mano redonda.** Como si sujetaras una naranja: dedos curvados y muñeca a la altura de las teclas."}, {"t": "**Toca con la yema,** y el pulgar, con el lado de la punta."}, {"t": "**Suelta los hombros.** Si algo duele o se pone duro, para y sacude las manos."}]},
       {"p": "Pon un dedo en cada tecla blanca, con el pulgar en el Do central. La mano no se mueve: solo bajan los dedos."},
-      {
-       "ex": [
-        {
-         "l": "Cinco dedos, derecha",
-         "k": "notes",
-         "notes": [[60, "Do 1"], [62, "Re 2"], [64, "Mi 3"], [65, "Fa 4"], [67, "Sol 5"], [65, "Fa 4"], [64, "Mi 3"], [62, "Re 2"], [60, "Do 1"]]
-        },
-        {
-         "l": "Cinco dedos, izquierda",
-         "k": "notes",
-         "notes": [[48, "Do 5"], [50, "Re 4"], [52, "Mi 3"], [53, "Fa 2"], [55, "Sol 1"], [53, "Fa 2"], [52, "Mi 3"], [50, "Re 4"], [48, "Do 5"]]
-        }
-       ]
-      },
+      {"ex": [{"l": "Cinco dedos, derecha", "k": "notes", "notes": [[60, "Do 1"], [62, "Re 2"], [64, "Mi 3"], [65, "Fa 4"], [67, "Sol 5"], [65, "Fa 4"], [64, "Mi 3"], [62, "Re 2"], [60, "Do 1"]]}, {"l": "Cinco dedos, izquierda", "k": "notes", "notes": [[48, "Do 5"], [50, "Re 4"], [52, "Mi 3"], [53, "Fa 2"], [55, "Sol 1"], [53, "Fa 2"], [52, "Mi 3"], [50, "Re 4"], [48, "Do 5"]]}]},
       {"p": "En la app, el número dentro de cada nota es el dedo. Si te distrae, quítalo con el botón **Dedos**."}
      ],
      "goal": "Sube y baja cinco teclas con cada mano, despacio y con todas las notas igual de fuertes.",
@@ -97,9 +60,7 @@
      "kind": "piece",
      "title": "Improvisa con las dos manos",
      "body": [
-      {
-       "p": "Tu primera pieza. Con la izquierda, **Fa♯ y Do♯ a la vez** (meñique y pulgar), largas: vuelve a tocarlas cada vez que caigan las notas azules. Con la derecha, teclas negras a tu gusto. Dos ideas: repite una frase corta de tres notas cambiándole el final, y termina tus frases en Fa♯, que suena a «casa»."
-      }
+      {"p": "Tu primera pieza. Con la izquierda, **Fa♯ y Do♯ a la vez** (meñique y pulgar), largas: vuelve a tocarlas cada vez que caigan las notas azules. Con la derecha, teclas negras a tu gusto. Dos ideas: repite una frase corta de tres notas cambiándole el final, y termina tus frases en Fa♯, que suena a «casa»."}
      ],
      "goal": "Un minuto con las dos manos sin parar. Grábate con el móvil y escúchate.",
      "music": {"custom": "I", "key": 6, "lh": "quinta", "rh": "none", "bpm": 80},
@@ -121,9 +82,7 @@
      "kind": "play",
      "title": "La mano quieta",
      "body": [
-      {
-       "p": "Calentamos el oído. Pon la mano derecha sobre **Sol, Do y Re** y tócalas una a una (Sol, Do, Re, Do) sin moverla nunca. La app cambia las notas graves por debajo: escucha cómo tus mismas tres notas cambian de color."
-      }
+      {"p": "Calentamos el oído. Pon la mano derecha sobre **Sol, Do y Re** y tócalas una a una (Sol, Do, Re, Do) sin moverla nunca. La app cambia las notas graves por debajo: escucha cómo tus mismas tres notas cambian de color."}
      ],
      "goal": "Dos vueltas. Fíjate en qué momento te gusta más.",
      "music": {"custom": "vi IV I V", "key": 0, "lh": "quinta", "rh": "drone", "bpm": 64},
@@ -135,28 +94,10 @@
      "kind": "learn",
      "title": "Pulso, compás y figuras",
      "body": [
-      {
-       "p": "El **pulso** es el latido regular de la música, lo que marcas con el pie. Los pulsos se agrupan en **compases**: casi todo lo que vas a tocar va de 4 en 4, y el **1** es el más fuerte."
-      },
-      {
-       "ex": [
-        {
-         "l": "Escucha y cuenta 1 2 3 4",
-         "k": "music",
-         "cfg": {"key": 0, "lh": "red", "rh": "drone", "bpm": 72, "custom": "vi IV I V"},
-         "metro": true
-        }
-       ]
-      },
-      {
-       "p": "Cada nota dura un número de pulsos: la **redonda** 4, la **blanca** 2, la **negra** 1 y la **corchea** medio. Dos corcheas caben en un pulso y se cuentan **«1 y 2 y 3 y 4 y»**: el número cae en el pulso y la «y» justo en medio."
-      },
-      {
-       "ex": [
-        {"l": "Negras", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone", "bpm": 72, "custom": "vi IV I V"}, "metro": true},
-        {"l": "Corcheas", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone8", "bpm": 72, "custom": "vi IV I V"}, "metro": true}
-       ]
-      }
+      {"p": "El **pulso** es el latido regular de la música, lo que marcas con el pie. Los pulsos se agrupan en **compases**: casi todo lo que vas a tocar va de 4 en 4, y el **1** es el más fuerte."},
+      {"ex": [{"l": "Escucha y cuenta 1 2 3 4", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone", "bpm": 72, "custom": "vi IV I V"}, "metro": true}]},
+      {"p": "Cada nota dura un número de pulsos: la **redonda** 4, la **blanca** 2, la **negra** 1 y la **corchea** medio. Dos corcheas caben en un pulso y se cuentan **«1 y 2 y 3 y 4 y»**: el número cae en el pulso y la «y» justo en medio."},
+      {"ex": [{"l": "Negras", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone", "bpm": 72, "custom": "vi IV I V"}, "metro": true}, {"l": "Corcheas", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "drone8", "bpm": 72, "custom": "vi IV I V"}, "metro": true}]}
      ],
      "goal": "Marca el pulso con el pie y cuenta en voz alta: primero negras, luego corcheas.",
      "theory": "ritmo"
@@ -166,9 +107,7 @@
      "kind": "play",
      "title": "Corcheas con la mano quieta",
      "body": [
-      {
-       "p": "Las mismas tres notas, **Sol, Do y Re**, pero ahora en corcheas: dos notas por pulso. Cuenta «1 y 2 y 3 y 4 y» en voz alta y toca justo cuando dices cada número y cada «y»."
-      }
+      {"p": "Las mismas tres notas, **Sol, Do y Re**, pero ahora en corcheas: dos notas por pulso. Cuenta «1 y 2 y 3 y 4 y» en voz alta y toca justo cuando dices cada número y cada «y»."}
      ],
      "goal": "Dos vueltas contando en voz alta sin acelerarte.",
      "music": {"custom": "vi IV I V", "key": 0, "lh": "quinta", "rh": "drone8", "bpm": 64},
@@ -180,9 +119,7 @@
      "kind": "quiz",
      "title": "El pulso en tus manos",
      "body": [
-      {
-       "p": "Suena un ritmo de cuatro pulsos y tú lo repites dando golpes en la pantalla o en la barra espaciadora. No importa ir rápido: importa caer justo en el sitio."
-      }
+      {"p": "Suena un ritmo de cuatro pulsos y tú lo repites dando golpes en la pantalla o en la barra espaciadora. No importa ir rápido: importa caer justo en el sitio."}
      ],
      "goal": "3 ritmos seguidos bien, en el juego Ritmo, nivel Básico.",
      "quiz": {"game": "ritmo", "level": "A", "n": 3}
@@ -192,9 +129,7 @@
      "kind": "piece",
      "title": "Tu pieza: la mano quieta, con ritmo",
      "body": [
-      {
-       "p": "Las dos manos. La izquierda toca una sola nota larga por compás: **La, Fa, Do y Sol**. La derecha, la mano quieta en corcheas. Empieza en Lenta y sube a Media cuando no tengas que pensarlo."
-      }
+      {"p": "Las dos manos. La izquierda toca una sola nota larga por compás: **La, Fa, Do y Sol**. La derecha, la mano quieta en corcheas. Empieza en Lenta y sube a Media cuando no tengas que pensarlo."}
      ],
      "goal": "Cuatro vueltas seguidas sin parar.",
      "music": {"custom": "vi IV I V", "key": 0, "lh": "uno", "rh": "drone8", "bpm": 64},
@@ -218,7 +153,7 @@
      "body": [
       {"p": "En el piano todo se mide en **semitonos**: de una tecla a la de al lado, contando también las negras. Dos semitonos forman un **tono**."},
       {"ex": [{"l": "Semitono: Mi → Fa", "k": "notes", "notes": [[64, "Mi"], [65, "Fa"]]}, {"l": "Tono: Do → Re", "k": "notes", "notes": [[60, "Do"], [62, "Re"]]}]},
-      {"p": "Entre las cinco teclas negras nunca hay un semitono, siempre un tono o más. Por eso en el nivel 1 no podías fallar: forman la **escala pentatónica**, la escala sin choques."},
+      {"p": "Entre las cinco teclas negras nunca hay un semitono, siempre un tono o más. Por eso en el nivel {n:impro2} no podías fallar: forman la **escala pentatónica**, la escala sin choques."},
       {"ex": [{"l": "Las cinco teclas negras", "k": "notes", "notes": [[66, "Fa♯"], [68, "Sol♯"], [70, "La♯"], [73, "Do♯"], [75, "Re♯"], [78, "Fa♯"]]}]},
       {"p": "Contar semitonos es lo único que necesitas para construir cualquier acorde. Es lo que viene ahora."}
      ],
@@ -230,17 +165,8 @@
      "kind": "learn",
      "title": "Mayor y menor",
      "body": [
-      {
-       "p": "Un acorde básico, una **tríada**, son tres notas tocando una tecla blanca sí y otra no: **1, 3 y 5**. Do–Mi–Sol es Do mayor. La nota del medio decide el carácter: en el **mayor** hay 4 semitonos y luego 3; en el **menor**, 3 y luego 4."
-      },
-      {
-       "ex": [
-        {"l": "Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0},
-        {"l": "Dom", "k": "chord", "root": [0, 0], "q": "min", "inv": 0},
-        {"l": "Re", "k": "chord", "root": [1, 0], "q": "maj", "inv": 0},
-        {"l": "Rem", "k": "chord", "root": [1, 0], "q": "min", "inv": 0}
-       ]
-      },
+      {"p": "Un acorde básico, una **tríada**, son tres notas tocando una tecla blanca sí y otra no: **1, 3 y 5**. Do–Mi–Sol es Do mayor. La nota del medio decide el carácter: en el **mayor** hay 4 semitonos y luego 3; en el **menor**, 3 y luego 4."},
+      {"ex": [{"l": "Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0}, {"l": "Dom", "k": "chord", "root": [0, 0], "q": "min", "inv": 0}, {"l": "Re", "k": "chord", "root": [1, 0], "q": "maj", "inv": 0}, {"l": "Rem", "k": "chord", "root": [1, 0], "q": "min", "inv": 0}]},
       {"p": "Truco: para pasar de mayor a menor, **baja la nota del medio un semitono**. Se escriben «Do» y «Dom»."}
      ],
      "goal": "Toca Do y Dom en tu piano y escucha la diferencia de color.",
@@ -250,7 +176,9 @@
      "id": "retoear",
      "kind": "quiz",
      "title": "Oído: ¿alegre o triste?",
-     "body": [{"p": "La app toca un acorde y tú decides si es mayor o menor. Fíate de la sensación: el mayor suena luminoso; el menor, más triste."}],
+     "body": [
+      {"p": "La app toca un acorde y tú decides si es mayor o menor. Fíate de la sensación: el mayor suena luminoso; el menor, más triste."}
+     ],
      "goal": "5 aciertos seguidos en el juego Oído, nivel Básico.",
      "quiz": {"game": "oido", "level": "A", "n": 5}
     },
@@ -280,7 +208,9 @@
      "id": "curso2-1",
      "kind": "play",
      "title": "Ritmo base",
-     "body": [{"p": "El mismo acorde en cada tiempo: 1, 2, 3, 4. Así, tal cual, ya se acompañan muchas canciones."}],
+     "body": [
+      {"p": "El mismo acorde en cada tiempo: 1, 2, 3, 4. Así, tal cual, ya se acompañan muchas canciones."}
+     ],
      "goal": "Cuatro vueltas sin parar.",
      "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76},
      "you": "R",
@@ -290,7 +220,9 @@
      "id": "curso2-2",
      "kind": "piece",
      "title": "Tu pieza: los cuatro acordes con las dos manos",
-     "body": [{"p": "Añade tú la izquierda: la fundamental con su octava (meñique y pulgar) al empezar cada acorde, larga. Do, La, Fa y Sol. Si no llegas a la octava, toca solo la nota de abajo."}],
+     "body": [
+      {"p": "Añade tú la izquierda: la fundamental con su octava (meñique y pulgar) al empezar cada acorde, larga. Do, La, Fa y Sol. Si no llegas a la octava, toca solo la nota de abajo."}
+     ],
      "goal": "Dos vueltas con las dos manos.",
      "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76},
      "you": "both",
@@ -301,6 +233,150 @@
   {
    "n": 4,
    "block": 0,
+   "title": "Los mismos acordes, otra música",
+   "hook": "Ya tienes cuatro acordes. Ahora aprendes a tocarlos de varias maneras, para que una pieza tenga partes tranquilas y partes fuertes en vez de sonar siempre igual.",
+   "outcome": "tu primera pieza con estrofa y estribillo",
+   "piece": "Cuatro acordes con estrofa y estribillo",
+   "steps": [
+    {
+     "id": "texturas",
+     "kind": "listen",
+     "title": "Una pieza que no aburre",
+     "body": [
+      {"p": "Los mismos cuatro acordes, Do – Lam – Fa – Sol, tocados de dos maneras. Primero todo igual; después, cambiando la forma de tocarlos en cada vuelta."},
+      {"ex": [{"l": "Todo igual", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "arr": [{"lab": "Todo igual", "lh": "red", "rh": "bloque", "n": 3, "t": "Siempre lo mismo."}]}}, {"l": "Cambiando", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "arr": [{"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 1, "t": "Suave."}, {"lab": "Sube", "lh": "red", "rh": "partido", "n": 1, "t": "Más movimiento."}, {"lab": "Estribillo", "lh": "red", "rh": "corch", "n": 1, "t": "Con fuerza."}]}}]},
+      {"p": "No hay ni un acorde nuevo. Lo único que cambia es **en qué orden y con cuánta fuerza** tocas las mismas notas. A cada manera la llamamos **técnica**, y en este nivel aprendes tres."}
+     ],
+     "goal": "Escucha las dos versiones y di en qué momento cambia la segunda."
+    },
+    {
+     "id": "texpartido",
+     "kind": "play",
+     "title": "Técnica 1: el acorde partido",
+     "body": [
+      {"p": "En vez de tocar las tres notas a la vez, repártelas: el **pulgar** en el pulso y las **otras dos juntas** en la «y». En Do: **Do, Mi+Sol, Do, Mi+Sol**… Cuenta «1 y 2 y 3 y 4 y»."},
+      {"p": "La mano no cambia de sitio: es la misma forma que ya conoces."}
+     ],
+     "goal": "Dos vueltas con el pulgar siempre en el pulso.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "partido", "bpm": 76},
+     "you": "R",
+     "speed": 0.6,
+     "theory": "acompanar"
+    },
+    {
+     "id": "texarpeg",
+     "kind": "play",
+     "title": "Técnica 2: el arpegio",
+     "body": [
+      {"p": "Ahora las notas, de una en una: suben y bajan como una ola. En Do: **Do, Mi, Sol, Do agudo, Sol, Mi, Do, Mi**, con los dedos 1, 2, 3 y 5. La mano se abre un poco para llegar a la octava."},
+      {"p": "Es la técnica tranquila: tócala flojito y, si tienes pedal, písalo y cámbialo con cada acorde."}
+     ],
+     "goal": "Dos vueltas muy suaves, con todas las notas igual de largas.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "arpeg", "bpm": 72},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "texcorch",
+     "kind": "play",
+     "title": "Técnica 3: corcheas con fuerza",
+     "body": [
+      {"p": "Vuelve al acorde entero, pero ocho veces por compás: «1 y 2 y 3 y 4 y». Los números, más fuertes; las «y», más flojas. Mueve la muñeca, no los dedos."},
+      {"p": "Es la técnica del estribillo: la que llena."}
+     ],
+     "goal": "Una vuelta sin que se te canse la mano. Si se tensa, baja el tempo.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "corch", "bpm": 84},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "texp",
+     "kind": "piece",
+     "title": "Tu pieza: estrofa y estribillo",
+     "body": [
+      {"p": "Una pieza entera con lo que ya sabes: **Intro** con acordes largos → **Estrofa** en arpegio, suave → **Sube** con el acorde partido → **Estribillo** en corcheas, fuerte → **Final** otra vez con acordes largos."},
+      {"p": "El contraste es el truco: cuanto más suave la estrofa, más grande parece el estribillo."}
+     ],
+     "goal": "La pieza entera tocando tú la derecha. Cuando te salga, con las dos manos.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "redonda", "bpm": 80, "end": "I", "arr": [{"lab": "Intro", "lh": "red", "rh": "redonda", "n": 1, "t": "Acordes largos, sin prisa."}, {"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 2, "t": "En arpegio, suave."}, {"lab": "Sube", "lh": "red", "rh": "partido", "n": 1, "t": "Acorde partido: empieza a crecer."}, {"lab": "Estribillo", "lh": "red", "rh": "corch", "n": 2, "t": "Corcheas, con fuerza."}, {"lab": "Final", "lh": "red", "rh": "redonda", "n": 1, "t": "Vuelve la calma."}]},
+     "you": "R",
+     "speed": 0.8
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "block": 0,
+   "title": "Tus primeros adornos",
+   "hook": "Los gestos pequeños entre acorde y acorde que hacen que suene a pianista. Aprendes los tres más fáciles y los metes en una pieza.",
+   "outcome": "Do – Lam – Fa – Sol con saltos, sus2 y giros",
+   "piece": "Cuatro acordes con adornos",
+   "steps": [
+    {
+     "id": "antesdesp",
+     "kind": "listen",
+     "title": "Antes y después",
+     "body": [
+      {"p": "Los mismos cuatro acordes, primero sin rellenos y después con ellos."},
+      {"ex": [{"l": "Sin rellenos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "bloque", "bpm": 84, "custom": "I vi IV V", "voic": "root"}}, {"l": "Con rellenos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "mix4", "bpm": 84, "custom": "I vi IV V", "voic": "root"}}]},
+      {"p": "Los **adornos** (también se llaman rellenos) son gestos cortos al final del compás o antes de cambiar de acorde. Usan notas del acorde o de sus alrededores, así que nunca chocan."}
+     ],
+     "goal": "Escucha las dos versiones y fíjate en qué pasa en los tiempos 3 y 4.",
+     "theory": "acompanar"
+    },
+    {
+     "id": "curso2-6",
+     "kind": "play",
+     "title": "Salto de octava",
+     "body": [
+      {"p": "El más fácil de todos. Acorde en 1, 2 y 3; en el 4, salta a la fundamental una octava más arriba y baja a la 5.ª: en Do, **Do agudo y Sol**. Da un empujón hacia el acorde siguiente."}
+     ],
+     "goal": "Dos vueltas sin retrasarte en el salto.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "hop", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "curso2-3",
+     "kind": "play",
+     "title": "El primer adorno: sus2",
+     "body": [
+      {"p": "En los tiempos 1 y 2, el acorde. En el 3 y el 4, pártelo y cambia la nota de en medio, la 3.ª, por la que tiene justo debajo, la 2.ª: por eso se llama **sus2**. El orden es arriba, medio, abajo y otra vez arriba. En Do: **Sol, Re, Do, Sol**. En Lam: Mi, Si, La, Mi. En Fa: Do, Sol, Fa, Do. En Sol: Re, La, Sol, Re."}
+     ],
+     "goal": "Dos vueltas con el relleno en los cuatro acordes.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2f", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "curso2-5",
+     "kind": "play",
+     "title": "Giro en el tiempo 4",
+     "body": [
+      {"p": "Acorde en los tiempos 1, 2 y 3. En el 4, desde la 5.ª del acorde: sube un paso, vuelve, baja un paso y cae en el acorde siguiente. En Do: **Sol, La, Sol, Fa** → Lam."}
+     ],
+     "goal": "Dos vueltas sin perder el tiempo.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "turn", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "rell1p",
+     "kind": "piece",
+     "title": "Tu pieza: estrofa, estribillo y adornos",
+     "body": [
+      {"p": "Las técnicas del nivel {n:texp} con tus tres adornos nuevos: **Intro** en arpegio → **Estrofa** con saltos de octava → **Sube** con el acorde partido → **Estribillo** con sus2 → **Giros** para despedirte, y un Do final."}
+     ],
+     "goal": "Entera tocando tú la derecha; después, con las dos manos.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76, "end": "I", "arr": [{"lab": "Intro", "lh": "red", "rh": "arpeg", "n": 1, "t": "Suave."}, {"lab": "Estrofa", "lh": "red", "rh": "hop", "n": 2, "t": "El salto, en el tiempo 4."}, {"lab": "Sube", "lh": "red", "rh": "partido", "n": 1, "t": "Sin adornos: descansa el oído."}, {"lab": "Estribillo", "lh": "red", "rh": "sus2f", "n": 2, "t": "El sus2 en los tiempos 3 y 4."}, {"lab": "Giros", "lh": "red", "rh": "turn", "n": 1, "t": "Un giro en cada tiempo 4."}]},
+     "you": "R",
+     "speed": 0.8
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "block": 1,
    "title": "La izquierda en quintas",
    "hook": "Aprendes la forma más útil de la mano izquierda, la quinta, y con ella montas la primera parte de una pieza ambiental.",
    "outcome": "la primera parte de una pieza ambiental, con las dos manos",
@@ -311,20 +387,9 @@
      "kind": "learn",
      "title": "La quinta y el compás de 6",
      "body": [
-      {
-       "p": "Una **quinta** son dos notas separadas por 7 semitonos, como Re y La o Do y Sol. Con la izquierda se toca con meñique y pulgar, y **la forma de la mano no cambia nunca**: solo la desplazas. Se llama acorde de quinta (Re5): no es ni mayor ni menor, suena abierto."
-      },
-      {
-       "ex": [
-        {"l": "Re5", "k": "together", "notes": [[50, "Re"], [57, "La"]]},
-        {"l": "Si♭5", "k": "together", "notes": [[46, "Si♭"], [53, "Fa"]]},
-        {"l": "Sol5", "k": "together", "notes": [[43, "Sol"], [50, "Re"]]},
-        {"l": "La5", "k": "together", "notes": [[45, "La"], [52, "Mi"]]}
-       ]
-      },
-      {
-       "p": "La pieza de este nivel va en **compás de 6**: cuentas 1-2-3-4-5-6 y vuelves a empezar. El 1 es el tiempo fuerte. Y está en **Re menor**, un color más melancólico: en el nivel 5 verás qué significa."
-      }
+      {"p": "Una **quinta** son dos notas separadas por 7 semitonos, como Re y La o Do y Sol. Con la izquierda se toca con meñique y pulgar, y **la forma de la mano no cambia nunca**: solo la desplazas. Se llama acorde de quinta (Re5): no es ni mayor ni menor, suena abierto."},
+      {"ex": [{"l": "Re5", "k": "together", "notes": [[50, "Re"], [57, "La"]]}, {"l": "Si♭5", "k": "together", "notes": [[46, "Si♭"], [53, "Fa"]]}, {"l": "Sol5", "k": "together", "notes": [[43, "Sol"], [50, "Re"]]}, {"l": "La5", "k": "together", "notes": [[45, "La"], [52, "Mi"]]}]},
+      {"p": "La pieza de este nivel va en **compás de 6**: cuentas 1-2-3-4-5-6 y vuelves a empezar. El 1 es el tiempo fuerte. Y está en **Re menor**, un color más melancólico: en el nivel {n:transpp} verás qué significa."}
      ],
      "goal": "Encuentra las cuatro quintas en tu piano sin mirar la app.",
      "theory": "triadas"
@@ -358,9 +423,7 @@
      "kind": "play",
      "title": "Tres notas en la derecha",
      "body": [
-      {
-       "p": "La app toca la izquierda y tú la derecha: **Re, Mi y Fa**, junto al Do central, en los tiempos 3, 4 y 5, con los dedos 1, 2 y 3. Las mismas tres notas en los cuatro acordes: encajan en todos, y en el nivel 5 verás por qué."
-      }
+      {"p": "La app toca la izquierda y tú la derecha: **Re, Mi y Fa**, junto al Do central, en los tiempos 3, 4 y 5, con los dedos 1, 2 y 3. Las mismas tres notas en los cuatro acordes: encajan en todos, y en el nivel {n:transpp} verás por qué."}
      ],
      "goal": "Dos vueltas siguiendo las notas amarillas.",
      "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "tres0", "voic": "root", "bpm": 88},
@@ -372,9 +435,7 @@
      "kind": "play",
      "title": "El toque especial en La",
      "body": [
-      {
-       "p": "Sobre el último acorde, La, el Fa choca un poco. Cámbialo: **Re, Do♯ y Mi**. El Do♯ es la única tecla negra de la pieza: hace que La suene mayor y con ganas de volver a Re."
-      }
+      {"p": "Sobre el último acorde, La, el Fa choca un poco. Cámbialo: **Re, Do♯ y Mi**. El Do♯ es la única tecla negra de la pieza: hace que La suene mayor y con ganas de volver a Re."}
      ],
      "goal": "Escucha la diferencia con el paso anterior y toca dos vueltas con el cambio.",
      "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "tres", "voic": "root", "bpm": 88},
@@ -386,9 +447,7 @@
      "kind": "piece",
      "title": "Tu pieza: la parte A con las dos manos",
      "body": [
-      {
-       "p": "Ahora tú las dos manos; la app solo marca el camino. La izquierda toca en 1 y 2, la derecha en 3, 4 y 5: las manos nunca coinciden, se pasan el turno. Si tienes pedal, písalo todo el compás y cámbialo con cada acorde."
-      }
+      {"p": "Ahora tú las dos manos; la app solo marca el camino. La izquierda toca en 1 y 2, la derecha en 3, 4 y 5: las manos nunca coinciden, se pasan el turno. Si tienes pedal, písalo todo el compás y cámbialo con cada acorde."}
      ],
      "goal": "Cuatro vueltas seguidas en velocidad Lenta; luego, en Media.",
      "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "tres", "voic": "root", "bpm": 88},
@@ -398,8 +457,8 @@
    ]
   },
   {
-   "n": 5,
-   "block": 0,
+   "n": 7,
+   "block": 1,
    "title": "La escala mayor y las tonalidades",
    "hook": "Por qué Do mayor va solo con teclas blancas y Sol mayor lleva un Fa♯. Con eso puedes llevar cualquier canción a otra tonalidad.",
    "outcome": "tus cuatro acordes en otra tonalidad",
@@ -410,29 +469,10 @@
      "kind": "learn",
      "title": "La escala mayor",
      "body": [
-      {
-       "p": "Una **escala** son las notas de una tonalidad en orden. La mayor sigue siempre el mismo dibujo de pasos: **tono, tono, semitono, tono, tono, tono, semitono** (T T S T T T S)."
-      },
-      {
-       "ex": [{"l": "Do mayor", "k": "notes", "notes": [[60, "Do"], [62, "Re"], [64, "Mi"], [65, "Fa"], [67, "Sol"], [69, "La"], [71, "Si"], [72, "Do"]]}]
-      },
-      {
-       "p": "En Do ese dibujo cae justo en las teclas blancas: los semitonos están entre Mi–Fa y Si–Do, donde no hay tecla negra. Si empiezas en otra nota, el dibujo te obliga a usar alguna negra:"
-      },
-      {
-       "ex": [
-        {
-         "l": "Sol mayor: un Fa♯",
-         "k": "notes",
-         "notes": [[67, "Sol"], [69, "La"], [71, "Si"], [72, "Do"], [74, "Re"], [76, "Mi"], [78, "Fa♯"], [79, "Sol"]]
-        },
-        {
-         "l": "Fa mayor: un Si♭",
-         "k": "notes",
-         "notes": [[65, "Fa"], [67, "Sol"], [69, "La"], [70, "Si♭"], [72, "Do"], [74, "Re"], [76, "Mi"], [77, "Fa"]]
-        }
-       ]
-      },
+      {"p": "Una **escala** son las notas de una tonalidad en orden. La mayor sigue siempre el mismo dibujo de pasos: **tono, tono, semitono, tono, tono, tono, semitono** (T T S T T T S)."},
+      {"ex": [{"l": "Do mayor", "k": "notes", "notes": [[60, "Do"], [62, "Re"], [64, "Mi"], [65, "Fa"], [67, "Sol"], [69, "La"], [71, "Si"], [72, "Do"]]}]},
+      {"p": "En Do ese dibujo cae justo en las teclas blancas: los semitonos están entre Mi–Fa y Si–Do, donde no hay tecla negra. Si empiezas en otra nota, el dibujo te obliga a usar alguna negra:"},
+      {"ex": [{"l": "Sol mayor: un Fa♯", "k": "notes", "notes": [[67, "Sol"], [69, "La"], [71, "Si"], [72, "Do"], [74, "Re"], [76, "Mi"], [78, "Fa♯"], [79, "Sol"]]}, {"l": "Fa mayor: un Si♭", "k": "notes", "notes": [[65, "Fa"], [67, "Sol"], [69, "La"], [70, "Si♭"], [72, "Do"], [74, "Re"], [76, "Mi"], [77, "Fa"]]}]},
       {"p": "**Dedos con la derecha, en Do:** 1-2-3, el pulgar pasa por debajo, y 1-2-3-4-5."}
      ],
      "goal": "Toca la escala de Do y la de Sol con la derecha, subiendo y bajando.",
@@ -443,30 +483,11 @@
      "kind": "learn",
      "title": "Qué es una tonalidad",
      "body": [
-      {
-       "p": "Tocar **en Sol mayor** es usar las notas de su escala, con Sol como casa: cada Fa pasa a ser Fa♯. Esas alteraciones fijas se llaman **armadura**."
-      },
-      {
-       "ex": [
-        {"l": "En Do", "k": "prog", "key": 0, "steps": [["I"], ["IV"], ["V"], ["I"]], "smooth": true},
-        {"l": "Lo mismo en Sol", "k": "prog", "key": 7, "steps": [["I"], ["IV"], ["V"], ["I"]], "smooth": true}
-       ]
-      },
-      {
-       "p": "Cada tonalidad mayor tiene una **relativa menor** con sus mismas notas, que empieza tres semitonos más abajo: Do mayor y La menor, Fa mayor y Re menor. Por eso la pieza en Re menor del nivel 4 lleva Si♭."
-      },
-      {
-       "ex": [
-        {
-         "l": "La menor: las notas de Do",
-         "k": "notes",
-         "notes": [[69, "La"], [71, "Si"], [72, "Do"], [74, "Re"], [76, "Mi"], [77, "Fa"], [79, "Sol"], [81, "La"]]
-        }
-       ]
-      },
-      {
-       "p": "Las más fáciles para empezar: **Do** (ninguna alteración), **Sol** (Fa♯), **Fa** (Si♭) y **Re** (Fa♯ y Do♯), y sus relativas menores: Lam, Mim, Rem y Sim."
-      }
+      {"p": "Tocar **en Sol mayor** es usar las notas de su escala, con Sol como casa: cada Fa pasa a ser Fa♯. Esas alteraciones fijas se llaman **armadura**."},
+      {"ex": [{"l": "En Do", "k": "prog", "key": 0, "steps": [["I"], ["IV"], ["V"], ["I"]], "smooth": true}, {"l": "Lo mismo en Sol", "k": "prog", "key": 7, "steps": [["I"], ["IV"], ["V"], ["I"]], "smooth": true}]},
+      {"p": "Cada tonalidad mayor tiene una **relativa menor** con sus mismas notas, que empieza tres semitonos más abajo: Do mayor y La menor, Fa mayor y Re menor. Por eso la pieza en Re menor del nivel {n:curso1-4} lleva Si♭."},
+      {"ex": [{"l": "La menor: las notas de Do", "k": "notes", "notes": [[69, "La"], [71, "Si"], [72, "Do"], [74, "Re"], [76, "Mi"], [77, "Fa"], [79, "Sol"], [81, "La"]]}]},
+      {"p": "Las más fáciles para empezar: **Do** (ninguna alteración), **Sol** (Fa♯), **Fa** (Si♭) y **Re** (Fa♯ y Do♯), y sus relativas menores: Lam, Mim, Rem y Sim."}
      ],
      "goal": "Di sin mirar qué tecla negra lleva Sol mayor y cuál lleva Fa mayor.",
      "theory": "tonalidad"
@@ -476,9 +497,7 @@
      "kind": "play",
      "title": "Los cuatro acordes en Sol",
      "body": [
-      {
-       "p": "Llevar una canción a otra tonalidad se llama **transportar**: todas las notas se mueven la misma distancia. De Do a Sol hay 7 semitonos, así que Do – Lam – Fa – Sol pasa a ser **Sol – Mim – Do – Re**. Ojo: el Re lleva Fa♯, la alteración de Sol mayor."
-      }
+      {"p": "Llevar una canción a otra tonalidad se llama **transportar**: todas las notas se mueven la misma distancia. De Do a Sol hay 7 semitonos, así que Do – Lam – Fa – Sol pasa a ser **Sol – Mim – Do – Re**. Ojo: el Re lleva Fa♯, la alteración de Sol mayor."}
      ],
      "goal": "Dos vueltas en Sol con la derecha, cambiando justo a tiempo.",
      "music": {"custom": "I vi IV V", "key": 7, "voic": "root", "lh": "red", "rh": "redonda", "bpm": 76},
@@ -490,23 +509,21 @@
      "kind": "piece",
      "title": "Tu pieza: los cuatro acordes en Sol",
      "body": [
-      {
-       "p": "Las dos manos en Sol mayor: acordes en negras con la derecha y la fundamental con su octava, larga, con la izquierda. Cuando te salga, pruébalo tú solo en Fa mayor: **Fa – Rem – Si♭ – Do**."
-      }
+      {"p": "Tus cuatro acordes en Sol mayor con las técnicas que ya sabes: una parte tranquila en arpegio y otra más llena, en negras. La izquierda toca la fundamental con su octava, larga. Cuando te salga, pruébalo tú solo en Fa mayor: **Fa – Rem – Si♭ – Do**."}
      ],
-     "goal": "Cuatro vueltas seguidas en Sol.",
-     "music": {"custom": "I vi IV V", "key": 7, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76},
+     "goal": "Las dos partes seguidas, dos veces.",
+     "music": {"custom": "I vi IV V", "key": 7, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76, "arr": [{"lab": "Tranquila", "lh": "red", "rh": "arpeg", "n": 2, "t": "En arpegio, suave."}, {"lab": "Llena", "lh": "red", "rh": "bloque", "n": 2, "t": "En negras, con más fuerza."}]},
      "you": "both",
      "speed": 0.8
     }
    ]
   },
   {
-   "n": 6,
+   "n": 8,
    "block": 1,
    "title": "Los acordes de la familia",
    "hook": "Descubres qué acordes son «de la familia» en cada tonalidad y tocas la progresión de cientos de canciones.",
-   "outcome": "una balada con los cuatro acordes más famosos del pop",
+   "outcome": "una balada con estrofa y estribillo y los cuatro acordes más famosos del pop",
    "piece": "Balada pop (primera versión)",
    "steps": [
     {
@@ -517,7 +534,7 @@
       {"p": "Escucha esta progresión: **Do – Sol – Lam – Fa**. Es la de Let It Be, Someone Like You y cientos de éxitos."},
       {"ex": [{"l": "La del pop", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84, "voic": "root"}}]},
       {"p": "No es la única que se repite. Ya has tocado otras dos, y la cuarta es la del rock. Con estas cuatro reconocerás media radio:"},
-      {"ex": [{"l": "Pop épico (nivel 2)", "k": "music", "cfg": {"custom": "vi IV I V", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84, "voic": "smooth"}}, {"l": "Años 50 (nivel 3)", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84, "voic": "smooth"}}, {"l": "Rock clásico", "k": "music", "cfg": {"custom": "I IV V IV", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84, "voic": "smooth"}}]}
+      {"ex": [{"l": "Pop épico (nivel {n:quietap})", "k": "music", "cfg": {"custom": "vi IV I V", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84, "voic": "smooth"}}, {"l": "Años 50 (nivel {n:curso2-2})", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84, "voic": "smooth"}}, {"l": "Rock clásico", "k": "music", "cfg": {"custom": "I IV V IV", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84, "voic": "smooth"}}]}
      ],
      "goal": "Escucha las cuatro y tararea encima. En este nivel tocas la primera."
     },
@@ -527,33 +544,11 @@
      "title": "Los 7 acordes de Do",
      "body": [
       {"p": "Si construyes una tríada sobre cada nota de la escala de Do usando solo teclas blancas, salen siete acordes: la **familia** de Do."},
-      {
-       "ex": [
-        {"l": "I Do", "k": "prog", "key": 0, "steps": [["I"]]},
-        {"l": "ii Rem", "k": "prog", "key": 0, "steps": [["ii"]]},
-        {"l": "iii Mim", "k": "prog", "key": 0, "steps": [["iii"]]},
-        {"l": "IV Fa", "k": "prog", "key": 0, "steps": [["IV"]]},
-        {"l": "V Sol", "k": "prog", "key": 0, "steps": [["V"]]},
-        {"l": "vi Lam", "k": "prog", "key": 0, "steps": [["vi"]]},
-        {"l": "vii° Si°", "k": "prog", "key": 0, "steps": [["vii°"]]}
-       ]
-      },
-      {
-       "p": "El patrón se repite en **todas** las tonalidades mayores: mayor, menor, menor, mayor, mayor, menor y **disminuido** (dos terceras menores: suena tenso). Por eso se numeran con **grados**, en números romanos (mayúscula para mayor, minúscula para menor): «I–V–vi–IV» es Do–Sol–Lam–Fa en Do y Sol–Re–Mim–Do en Sol."
-      },
-      {
-       "ex": [
-        {"l": "I–V–vi–IV en Do", "k": "prog", "key": 0, "steps": [["I"], ["V"], ["vi"], ["IV"]], "smooth": true},
-        {"l": "En Sol", "k": "prog", "key": 7, "steps": [["I"], ["V"], ["vi"], ["IV"]], "smooth": true}
-       ]
-      },
+      {"ex": [{"l": "I Do", "k": "prog", "key": 0, "steps": [["I"]]}, {"l": "ii Rem", "k": "prog", "key": 0, "steps": [["ii"]]}, {"l": "iii Mim", "k": "prog", "key": 0, "steps": [["iii"]]}, {"l": "IV Fa", "k": "prog", "key": 0, "steps": [["IV"]]}, {"l": "V Sol", "k": "prog", "key": 0, "steps": [["V"]]}, {"l": "vi Lam", "k": "prog", "key": 0, "steps": [["vi"]]}, {"l": "vii° Si°", "k": "prog", "key": 0, "steps": [["vii°"]]}]},
+      {"p": "El patrón se repite en **todas** las tonalidades mayores: mayor, menor, menor, mayor, mayor, menor y **disminuido** (dos terceras menores: suena tenso). Por eso se numeran con **grados**, en números romanos (mayúscula para mayor, minúscula para menor): «I–V–vi–IV» es Do–Sol–Lam–Fa en Do y Sol–Re–Mim–Do en Sol."},
+      {"ex": [{"l": "I–V–vi–IV en Do", "k": "prog", "key": 0, "steps": [["I"], ["V"], ["vi"], ["IV"]], "smooth": true}, {"l": "En Sol", "k": "prog", "key": 7, "steps": [["I"], ["V"], ["vi"], ["IV"]], "smooth": true}]},
       {"p": "Cada grado tiene un papel: el **I** es la casa, el **IV** sale de casa y el **V** crea una tensión que pide volver."},
-      {
-       "ex": [
-        {"l": "Casa, salida, tensión, casa", "k": "prog", "key": 0, "steps": [["I"], ["IV"], ["V"], ["I"]], "smooth": true},
-        {"l": "Final sorpresa: V → vi", "k": "prog", "key": 0, "steps": [["I"], ["IV"], ["V"], ["vi"]], "smooth": true}
-       ]
-      }
+      {"ex": [{"l": "Casa, salida, tensión, casa", "k": "prog", "key": 0, "steps": [["I"], ["IV"], ["V"], ["I"]], "smooth": true}, {"l": "Final sorpresa: V → vi", "k": "prog", "key": 0, "steps": [["I"], ["IV"], ["V"], ["vi"]], "smooth": true}]}
      ],
      "goal": "Toca los 7 acordes de Do subiendo, solo con teclas blancas.",
      "theory": "grados"
@@ -563,9 +558,7 @@
      "kind": "play",
      "title": "La derecha: acordes largos",
      "body": [
-      {
-       "p": "Do (Do–Mi–Sol), Sol (Sol–Si–Re), Lam (La–Do–Mi) y Fa (Fa–La–Do), todos con los dedos 1-3-5. Un acorde por compás: cambia justo en el tiempo 1. La app toca el bajo."
-      }
+      {"p": "Do (Do–Mi–Sol), Sol (Sol–Si–Re), Lam (La–Do–Mi) y Fa (Fa–La–Do), todos con los dedos 1-3-5. Un acorde por compás: cambia justo en el tiempo 1. La app toca el bajo."}
      ],
      "goal": "Cuatro vueltas cambiando a tiempo.",
      "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "uno", "rh": "redonda", "bpm": 76},
@@ -587,9 +580,7 @@
      "kind": "play",
      "title": "Añade la izquierda",
      "body": [
-      {
-       "p": "La izquierda toca solo la **fundamental**, larga: Do, Sol, La y Fa. Si te cuesta, toca primero la izquierda sola un par de vueltas."
-      }
+      {"p": "La izquierda toca solo la **fundamental**, larga: Do, Sol, La y Fa. Si te cuesta, toca primero la izquierda sola un par de vueltas."}
      ],
      "goal": "Dos vueltas con las dos manos.",
      "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "uno", "rh": "redonda", "bpm": 76},
@@ -600,7 +591,9 @@
      "id": "retowhat",
      "kind": "quiz",
      "title": "¿Qué acorde es?",
-     "body": [{"p": "Entrena el ojo: la app marca tres notas y tú dices qué acorde es. Busca la nota de abajo y comprueba si el acorde es mayor o menor."}],
+     "body": [
+      {"p": "Entrena el ojo: la app marca tres notas y tú dices qué acorde es. Busca la nota de abajo y comprueba si el acorde es mayor o menor."}
+     ],
      "goal": "5 aciertos seguidos en ¿Qué acorde es?, nivel Básico.",
      "quiz": {"game": "nombra", "level": "A", "n": 5}
     },
@@ -609,20 +602,230 @@
      "kind": "piece",
      "title": "Tu balada, cantando encima",
      "body": [
-      {
-       "p": "Acordes en negras con la derecha y la fundamental con su octava en la izquierda. Tararea o canta una melodía encima: ya estás acompañando."
-      }
+      {"p": "La balada, con estrofa y estribillo: acorde partido en la estrofa y negras firmes en el estribillo. La izquierda toca la fundamental con su octava. Tararea o canta una melodía encima: ya estás acompañando."}
      ],
-     "goal": "Cuatro vueltas seguidas. Prueba también a empezar en Lam: suena épica.",
-     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80},
+     "goal": "La balada entera, dos veces. Prueba también a empezar en Lam: suena épica.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "end": "I", "arr": [{"lab": "Estrofa", "lh": "red", "rh": "partido", "n": 2, "t": "Acorde partido, suave."}, {"lab": "Estribillo", "lh": "red", "rh": "bloque", "n": 2, "t": "Negras firmes."}]},
      "you": "both",
      "speed": 0.8
     }
    ]
   },
   {
-   "n": 7,
+   "n": 9,
    "block": 1,
+   "title": "La izquierda que se mueve",
+   "hook": "La izquierda deja de esperar y empieza a llevar el ritmo. Con un solo patrón, tus acordes suenan a canción.",
+   "outcome": "la balada con la izquierda en arpegio 1–5–8 y pedal",
+   "piece": "Balada pop 1–5–8",
+   "steps": [
+    {
+     "id": "ochoiz",
+     "kind": "listen",
+     "title": "Ocho izquierdas",
+     "body": [
+      {"p": "Estos son los patrones de izquierda más usados, todos sobre los mismos cuatro acordes salvo los dos últimos. No tienes que aprenderlos todos: escucha y quédate con tus favoritos para más adelante."},
+      {"li": [{"t": "**Notas largas.** La fundamental al empezar cada acorde.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]}, {"t": "**Octavas pulsadas.** Fundamental y octava en los tiempos 1 y 3.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "redonda", "bpm": 84}}]}, {"t": "**Balada 1–5–8.** Fundamental, quinta y octava en corcheas.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76}}]}, {"t": "**Bajo Alberti.** Fundamental, quinta, tercera, quinta: el acompañamiento de Mozart.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "alberti", "rh": "redonda", "bpm": 76}}]}, {"t": "**Bajo y acorde.** Ragtime y country.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oompa", "rh": "none", "bpm": 100}}]}, {"t": "**Tresillo 3+3+2.** Pop actual y música latina.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]}, {"t": "**Boogie-woogie.** El motor del rock and roll.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}}]}, {"t": "**Bajo caminante.** Jazz y soul.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "jazz", "key": 0, "lh": "walk", "rh": "redonda", "bpm": 92, "swing": 0.33}}]}]},
+      {"p": "En este nivel vamos a por la más útil: la 1–5–8."}
+     ],
+     "goal": "Escucha las ocho y elige tu favorita.",
+     "theory": "acompanar"
+    },
+    {
+     "id": "iz158",
+     "kind": "play",
+     "title": "Izquierda 1–5–8, sola",
+     "body": [
+      {"p": "Tú la izquierda y la app la derecha. Fundamental, quinta, octava y vuelta a la quinta, en corcheas, con los dedos 5–2–1–2: **Do–Sol–Do–Sol**, dos veces por compás. Luego la misma forma en Sol, La y Fa."}
+     ],
+     "goal": "Cuatro vueltas sin mirar el teclado.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "balada", "rh": "redonda", "bpm": 72},
+     "you": "L",
+     "speed": 0.6
+    },
+    {
+     "id": "pedal",
+     "kind": "learn",
+     "title": "El pedal sin emborronar",
+     "body": [
+      {"p": "El pedal derecho mantiene las notas sonando. El truco es el **pedal sincopado**: toca el acorde nuevo, y justo **después** levanta el pedal y vuelve a pisarlo. Si lo cambias antes de tocar, se corta el sonido; si no lo cambias, se mezclan los acordes."},
+      {"ex": [{"l": "Así suena bien pedalizado", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 72}}]}
+     ],
+     "goal": "Practica el cambio de pedal entre dos acordes, muy despacio.",
+     "theory": "acompanar"
+    },
+    {
+     "id": "manosjuntas",
+     "kind": "play",
+     "title": "Manos juntas",
+     "body": [
+      {"p": "Las dos manos: la izquierda en 1–5–8 y la derecha con acordes largos, los mismos del nivel {n:balada}. Si se te traba, vuelve un momento a tocar solo la izquierda."}
+     ],
+     "goal": "Dos vueltas seguidas en velocidad Lenta.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "balada", "rh": "redonda", "bpm": 72},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "balada158",
+     "kind": "piece",
+     "title": "Tu balada 1–5–8",
+     "body": [
+      {"p": "La balada con las dos manos y el pedal. Empieza con la izquierda quieta, deja que entre el 1–5–8 y vuelve a la calma con un Do largo. Cuida el volumen: la izquierda, siempre más suave que la derecha."}
+     ],
+     "goal": "La pieza entera en velocidad Media; luego, en Normal.",
+     "music": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76, "voic": "root", "end": "I", "arr": [{"lab": "Intro", "lh": "red", "rh": "redonda", "n": 1, "t": "Todo quieto."}, {"lab": "Entra el 1–5–8", "lh": "balada", "rh": "redonda", "n": 3, "t": "La izquierda se mueve; la derecha sostiene."}, {"lab": "Calma", "lh": "red", "rh": "redonda", "n": 1, "t": "Se para otra vez."}]},
+     "you": "both",
+     "speed": 0.8,
+     "theory": "acompanar"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "block": 1,
+   "title": "Monta una canción entera",
+   "hook": "Juntas todo lo anterior: técnicas, adornos y las dos manos. Aprendes a ordenar las partes para que la canción crezca, avise y descanse.",
+   "outcome": "una canción de minuto y medio con estrofa, estribillo y final",
+   "piece": "Tu primera canción entera",
+   "steps": [
+    {
+     "id": "forma",
+     "kind": "listen",
+     "title": "Las partes de una canción",
+     "body": [
+      {"p": "Casi todas las canciones se construyen igual: una **estrofa** tranquila que cuenta algo, un **estribillo** lleno que se queda en la cabeza y, entre los dos, un **aviso** de que viene el cambio."},
+      {"ex": [{"l": "La canción de este nivel", "k": "music", "cfg": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "red", "rh": "redonda", "bpm": 84, "end": "I", "arr": [{"lab": "Intro", "lh": "red", "rh": "redonda", "n": 1, "t": "Acordes largos."}, {"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 2, "t": "Arpegio suave."}, {"lab": "Aviso", "lh": "red", "rh": "turn", "n": 1, "t": "Giros en el tiempo 4: algo va a pasar."}, {"lab": "Estribillo", "lh": "oct", "rh": "bloque", "n": 2, "t": "Octavas y negras, con fuerza."}, {"lab": "Estrofa 2", "lh": "balada", "rh": "redonda", "n": 1, "t": "Ahora se mueve la izquierda."}, {"lab": "Último estribillo", "lh": "oct", "rh": "corch", "n": 2, "t": "Lo más lleno de toda la canción."}]}}]},
+      {"li": [{"t": "**Para la estrofa:** una mano quieta y la otra en arpegio o acorde partido."}, {"t": "**Para avisar:** un adorno en la última vuelta."}, {"t": "**Para el estribillo:** las dos manos llenas y más volumen."}]},
+      {"p": "Regla fácil: de una parte a otra, **cambia una sola mano**. Suena distinto y no te pierdes."}
+     ],
+     "goal": "Escúchala entera y señala dónde empieza cada parte.",
+     "theory": "acompanar"
+    },
+    {
+     "id": "estrofa",
+     "kind": "play",
+     "title": "La estrofa y su aviso",
+     "body": [
+      {"p": "La progresión épica, ahora con acordes de verdad: **Lam – Fa – Do – Sol**. Dos vueltas en arpegio con la izquierda larga y una tercera con el giro en el tiempo 4, que avisa de que llega el estribillo."}
+     ],
+     "goal": "Las tres vueltas seguidas con las dos manos.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "red", "rh": "arpeg", "bpm": 80, "arr": [{"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 2, "t": "Arpegio suave."}, {"lab": "Aviso", "lh": "red", "rh": "turn", "n": 1, "t": "Giros en el tiempo 4."}]},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "estribillo",
+     "kind": "play",
+     "title": "El estribillo",
+     "body": [
+      {"p": "La izquierda pasa a **octavas en los tiempos 1 y 3** y la derecha marca las cuatro negras. Los mismos acordes que la estrofa, pero con el doble de fuerza. Si no llegas a la octava, toca solo la nota de abajo."}
+     ],
+     "goal": "Cuatro vueltas firmes, sin acelerar.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "oct", "rh": "bloque", "bpm": 84},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "cambio",
+     "kind": "play",
+     "title": "De la estrofa al estribillo sin parar",
+     "body": [
+      {"p": "Lo difícil de una canción no son las partes: es pasar de una a otra. Una vuelta de estrofa, una de estribillo, y otra vez. En el último compás de cada parte, piensa ya en la siguiente."}
+     ],
+     "goal": "Cuatro cambios seguidos sin pararte, aunque se escape alguna nota.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "red", "rh": "arpeg", "bpm": 80, "arr": [{"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 1, "t": "Suave."}, {"lab": "Estribillo", "lh": "oct", "rh": "bloque", "n": 1, "t": "Con fuerza."}]},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "cancion1",
+     "kind": "piece",
+     "title": "Tu primera canción entera",
+     "body": [
+      {"p": "Seis partes con solo cuatro acordes: **Intro → Estrofa → Aviso → Estribillo → Estrofa 2 → Último estribillo**, y un Do final. En la Estrofa 2 se mueve la izquierda con tu 1–5–8."},
+      {"p": "**¿Quieres más?** Hay cinco patrones a dos manos hechos con acordes como estos. Son un extra: no hacen falta para seguir."},
+      {"ex": [{"l": "Cinco maneras de romper un acorde", "k": "go", "to": "patron-vid4"}]}
+     ],
+     "goal": "La canción entera tocando tú la derecha. Cuando te salga, con las dos manos.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "red", "rh": "redonda", "bpm": 84, "end": "I", "arr": [{"lab": "Intro", "lh": "red", "rh": "redonda", "n": 1, "t": "Acordes largos."}, {"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 2, "t": "Arpegio suave."}, {"lab": "Aviso", "lh": "red", "rh": "turn", "n": 1, "t": "Giros en el tiempo 4: algo va a pasar."}, {"lab": "Estribillo", "lh": "oct", "rh": "bloque", "n": 2, "t": "Octavas y negras, con fuerza."}, {"lab": "Estrofa 2", "lh": "balada", "rh": "redonda", "n": 1, "t": "Ahora se mueve la izquierda."}, {"lab": "Último estribillo", "lh": "oct", "rh": "corch", "n": 2, "t": "Lo más lleno de toda la canción."}]},
+     "you": "R",
+     "speed": 0.8
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "block": 1,
+   "title": "Más adornos: apoyaturas y cascadas",
+   "hook": "Los adornos más vistosos y, sobre todo, cuándo usarlos para que luzcan.",
+   "outcome": "una pieza de minuto y medio con todos tus adornos",
+   "piece": "Cuatro acordes con todos los adornos",
+   "steps": [
+    {
+     "id": "donde",
+     "kind": "listen",
+     "title": "Cuándo poner un adorno",
+     "body": [
+      {"p": "Un adorno destaca porque antes no lo había. Escucha lo mismo con adornos en todas partes y con uno solo al final de cada vuelta:"},
+      {"ex": [{"l": "En todos los acordes", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "fills": ["casc"], "every": true}}, {"l": "Solo al final de la vuelta", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "fills": ["casc"]}}]},
+      {"p": "Los de este nivel son más vistosos que los del nivel {n:rell1p}, así que con uno por vuelta basta."}
+     ],
+     "goal": "Escucha las dos versiones y quédate con la que tocarías."
+    },
+    {
+     "id": "curso2-4",
+     "kind": "play",
+     "title": "El sus2, al doble de velocidad",
+     "body": [
+      {"p": "El sus2 del nivel {n:rell1p}, más rápido y con dos notas más: **Sol, Re, Do, Sol, Re, Do**. Usa el pedal para que suene unido."}
+     ],
+     "goal": "Dos vueltas en Lenta y luego en Media.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2r", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "curso2-7",
+     "kind": "play",
+     "title": "Apoyaturas sus2 / sus4",
+     "body": [
+      {"p": "Una apoyatura es una nota de fuera del acorde que se apoya en el tiempo y resbala a la de dentro. Aquí empiezas el acorde suspendido y resbalas a la 3.ª sin repetir las otras notas. En Do y Fa, desde la 2.ª: **Re→Mi** y Sol→La. En Lam y Sol, desde la 4.ª: **Re→Do** y Do→Si."}
+     ],
+     "goal": "Dos vueltas. Después, úsalo solo de vez en cuando.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bump", "bpm": 76},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
+     "id": "curso2-8",
+     "kind": "play",
+     "title": "Cascada de sus2",
+     "body": [
+      {"p": "Desde el tiempo 3, Dosus2 bajando dos octavas: **Sol, Re, Do, Sol, Re, Do**. Dedos 3, 2 y 1, y pasa el 3 por encima para seguir bajando. Vale para los cuatro acordes."}
+     ],
+     "goal": "Primero la cascada sola, muy lenta; luego dos vueltas con la app.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "cascsus", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "curso2-9",
+     "kind": "piece",
+     "title": "Tu pieza con todos los adornos",
+     "body": [
+      {"p": "Todos tus adornos en una sola pieza, con descansos en medio para que cada uno se oiga: **Intro** → **sus2** → **giros** → **descanso** en arpegio → **apoyaturas** → **cascada** → **todo mezclado**, y un Do final."}
+     ],
+     "goal": "Tócala entera tocando tú la derecha y después con las dos manos.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76, "arr": [{"lab": "Intro", "lh": "red", "rh": "redonda", "n": 1, "t": "Acordes largos."}, {"lab": "Sus2", "lh": "red", "rh": "sus2f", "n": 1, "t": "El primero que aprendiste."}, {"lab": "Giros", "lh": "red", "rh": "turn", "n": 1, "t": "En el tiempo 4."}, {"lab": "Descanso", "lh": "red", "rh": "arpeg", "n": 1, "t": "Sin adornos: respira."}, {"lab": "Apoyaturas", "lh": "red", "rh": "bump", "n": 1, "t": "Resbala a la nota buena."}, {"lab": "Cascada", "lh": "red", "rh": "cascsus", "n": 1, "t": "El grande."}, {"lab": "Todo mezclado", "lh": "red", "rh": "mix4", "n": 1, "t": "Uno distinto en cada acorde."}], "end": "I"},
+     "you": "R",
+     "speed": 1
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "block": 2,
    "title": "Inversiones: deja de saltar",
    "hook": "El truco que separa a un principiante de alguien que suena bien: cambiar de acorde casi sin mover la mano.",
    "outcome": "la balada moviendo la mano lo mínimo, como un pianista",
@@ -633,9 +836,7 @@
      "kind": "play",
      "title": "Repaso: tu balada",
      "body": [
-      {
-       "p": "Antes de cambiar nada, toca la balada del nivel 6 tal como la aprendiste. Fíjate en cuánto salta tu mano derecha de un acorde a otro: en este nivel lo vas a arreglar."
-      }
+      {"p": "Antes de cambiar nada, toca la balada del nivel {n:balada} con acordes en negras. Fíjate en cuánto salta tu mano derecha de un acorde a otro: en este nivel lo vas a arreglar."}
      ],
      "goal": "Dos vueltas seguidas.",
      "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80},
@@ -648,17 +849,7 @@
      "title": "Saltar o no saltar",
      "body": [
       {"p": "La misma progresión dos veces. Primero saltando con la mano entera; después, usando inversiones."},
-      {
-       "ex": [
-        {"l": "Saltando", "k": "prog", "key": 0, "steps": [["I", [60, 64, 67]], ["V", [67, 71, 74]], ["vi", [69, 72, 76]], ["IV", [65, 69, 72]]]},
-        {
-         "l": "Con inversiones",
-         "k": "prog",
-         "key": 0,
-         "steps": [["I", [64, 67, 72]], ["V", [62, 67, 71]], ["vi", [64, 69, 72]], ["IV", [65, 69, 72]]]
-        }
-       ]
-      },
+      {"ex": [{"l": "Saltando", "k": "prog", "key": 0, "steps": [["I", [60, 64, 67]], ["V", [67, 71, 74]], ["vi", [69, 72, 76]], ["IV", [65, 69, 72]]]}, {"l": "Con inversiones", "k": "prog", "key": 0, "steps": [["I", [64, 67, 72]], ["V", [62, 67, 71]], ["vi", [64, 69, 72]], ["IV", [65, 69, 72]]]}]},
       {"p": "¿Notas que la segunda suena más unida y que la mano apenas viaja? Eso es lo que vas a aprender."}
      ],
      "goal": "Escucha las dos versiones un par de veces y mira el teclado."
@@ -668,25 +859,10 @@
      "kind": "learn",
      "title": "Las tres posiciones",
      "body": [
-      {
-       "p": "Una **inversión** es el mismo acorde con las notas en otro orden. Do mayor sigue siendo Do, Mi y Sol; lo que cambia es cuál queda abajo."
-      },
-      {
-       "ex": [
-        {"l": "Fundamental: Do–Mi–Sol", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0},
-        {"l": "1.ª inversión: Mi–Sol–Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 1},
-        {"l": "2.ª inversión: Sol–Do–Mi", "k": "chord", "root": [0, 0], "q": "maj", "inv": 2}
-       ]
-      },
-      {
-       "p": "**Cómo sacarlas:** coge la nota de abajo y súbela una octava. **Cómo reconocerlas:** en estado fundamental las notas están igual de separadas; en una inversión aparece un hueco más grande, y la nota de arriba del hueco es la que da nombre al acorde."
-      },
-      {
-       "ex": [
-        {"l": "Do–Fa–La: es Fa", "k": "chord", "root": [3, 0], "q": "maj", "inv": 2},
-        {"l": "Do–Mi–La: es Lam", "k": "chord", "root": [5, 0], "q": "min", "inv": 1}
-       ]
-      },
+      {"p": "Una **inversión** es el mismo acorde con las notas en otro orden. Do mayor sigue siendo Do, Mi y Sol; lo que cambia es cuál queda abajo."},
+      {"ex": [{"l": "Fundamental: Do–Mi–Sol", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0}, {"l": "1.ª inversión: Mi–Sol–Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 1}, {"l": "2.ª inversión: Sol–Do–Mi", "k": "chord", "root": [0, 0], "q": "maj", "inv": 2}]},
+      {"p": "**Cómo sacarlas:** coge la nota de abajo y súbela una octava. **Cómo reconocerlas:** en estado fundamental las notas están igual de separadas; en una inversión aparece un hueco más grande, y la nota de arriba del hueco es la que da nombre al acorde."},
+      {"ex": [{"l": "Do–Fa–La: es Fa", "k": "chord", "root": [3, 0], "q": "maj", "inv": 2}, {"l": "Do–Mi–La: es Lam", "k": "chord", "root": [5, 0], "q": "min", "inv": 1}]},
       {"p": "**Dedos de la derecha:** fundamental 1-3-5, 1.ª inversión 1-2-5 y 2.ª inversión 1-3-5."}
      ],
      "goal": "Toca Do, Fa y Sol en sus tres posiciones, subiendo y bajando.",
@@ -696,7 +872,9 @@
      "id": "retoinv",
      "kind": "quiz",
      "title": "Reconoce inversiones",
-     "body": [{"p": "La app marca un acorde en cualquier posición. Busca el hueco grande: la nota de arriba del hueco es la fundamental."}],
+     "body": [
+      {"p": "La app marca un acorde en cualquier posición. Busca el hueco grande: la nota de arriba del hueco es la fundamental."}
+     ],
      "goal": "5 aciertos seguidos en ¿Qué acorde es?, nivel Inversiones.",
      "quiz": {"game": "nombra", "level": "B", "n": 5}
     },
@@ -705,22 +883,9 @@
      "kind": "learn",
      "title": "La regla de oro",
      "body": [
-      {
-       "p": "Para cambiar de acorde como un pianista: **las notas que se repiten entre los dos acordes se quedan quietas, y las demás van a la nota más cercana**."
-      },
-      {
-       "ex": [
-        {
-         "l": "Do → Fa → Sol → Do",
-         "k": "prog",
-         "key": 0,
-         "steps": [["I", [72, 76, 79]], ["IV", [72, 77, 81]], ["V", [71, 74, 79]], ["I", [72, 76, 79]]]
-        }
-       ]
-      },
-      {
-       "p": "Do (Do–Mi–Sol) → Fa (Do–Fa–La) → Sol (Si–Re–Sol) → Do. El Do se queda quieto en los dos primeros y el Sol en los dos últimos: son las **notas comunes**. Método: busca las notas comunes, déjalas donde están y mueve el resto a la nota más cercana del acorde nuevo."
-      }
+      {"p": "Para cambiar de acorde como un pianista: **las notas que se repiten entre los dos acordes se quedan quietas, y las demás van a la nota más cercana**."},
+      {"ex": [{"l": "Do → Fa → Sol → Do", "k": "prog", "key": 0, "steps": [["I", [72, 76, 79]], ["IV", [72, 77, 81]], ["V", [71, 74, 79]], ["I", [72, 76, 79]]]}]},
+      {"p": "Do (Do–Mi–Sol) → Fa (Do–Fa–La) → Sol (Si–Re–Sol) → Do. El Do se queda quieto en los dos primeros y el Sol en los dos últimos: son las **notas comunes**. Método: busca las notas comunes, déjalas donde están y mueve el resto a la nota más cercana del acorde nuevo."}
      ],
      "goal": "Aplica la regla a Do → Fa → Sol en tu piano.",
      "theory": "inversiones"
@@ -741,7 +906,9 @@
      "id": "retovoice",
      "kind": "quiz",
      "title": "Caminos cortos",
-     "body": [{"p": "La app te da un acorde de partida, en azul, y tú buscas el siguiente moviendo lo mínimo. Usa la regla de oro."}],
+     "body": [
+      {"p": "La app te da un acorde de partida, en azul, y tú buscas el siguiente moviendo lo mínimo. Usa la regla de oro."}
+     ],
      "goal": "3 aciertos perfectos seguidos en el juego Conducción.",
      "quiz": {"game": "conduccion", "level": "A", "n": 3}
     },
@@ -750,174 +917,31 @@
      "kind": "piece",
      "title": "Tu balada, versión pianista",
      "body": [
-      {
-       "p": "La balada del nivel 6, pero con la derecha en la inversión más cercana: Do (Mi–Sol–Do) → Sol (Re–Sol–Si) → Lam (Mi–La–Do) → Fa (Fa–La–Do). Primero con la app en la izquierda; después, con las dos manos."
-      }
+      {"p": "La balada, pero con la derecha en la inversión más cercana: Do (Mi–Sol–Do) → Sol (Re–Sol–Si) → Lam (Mi–La–Do) → Fa (Fa–La–Do). Primero con la izquierda larga; después entra tu 1–5–8, y al final la derecha se abre en arpegio sin moverse del sitio."}
      ],
-     "goal": "Cuatro vueltas tocando tú la derecha y dos con las dos manos.",
-     "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "red", "rh": "redonda", "bpm": 76},
+     "goal": "La pieza entera tocando tú la derecha. Después, con las dos manos.",
+     "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "red", "rh": "redonda", "bpm": 76, "end": "I", "arr": [{"lab": "Posiciones", "lh": "red", "rh": "redonda", "n": 2, "t": "Acordes largos: busca el camino corto."}, {"lab": "Con 1–5–8", "lh": "balada", "rh": "redonda", "n": 2, "t": "La derecha no cambia nada."}, {"lab": "Arpegio", "lh": "red", "rh": "arpeg", "n": 2, "t": "Las mismas posiciones, nota a nota."}]},
      "you": "R",
      "speed": 0.8
     }
    ]
   },
   {
-   "n": 8,
-   "block": 1,
-   "title": "La izquierda que se mueve",
-   "hook": "La izquierda deja de esperar y empieza a llevar el ritmo. Con un solo patrón, tus acordes suenan a canción.",
-   "outcome": "la balada con la izquierda en arpegio 1–5–8 y pedal",
-   "piece": "Balada pop 1–5–8",
-   "steps": [
-    {
-     "id": "ochoiz",
-     "kind": "listen",
-     "title": "Ocho izquierdas",
-     "body": [
-      {
-       "p": "Estos son los patrones de izquierda más usados, todos sobre los mismos cuatro acordes salvo los dos últimos. No tienes que aprenderlos todos: escucha y quédate con tus favoritos para más adelante."
-      },
-      {
-       "li": [
-        {
-         "t": "**Notas largas.** La fundamental al empezar cada acorde.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]
-        },
-        {
-         "t": "**Octavas pulsadas.** Fundamental y octava en los tiempos 1 y 3.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "redonda", "bpm": 84}}]
-        },
-        {
-         "t": "**Balada 1–5–8.** Fundamental, quinta y octava en corcheas.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76}}]
-        },
-        {
-         "t": "**Bajo Alberti.** Fundamental, quinta, tercera, quinta: el acompañamiento de Mozart.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "alberti", "rh": "redonda", "bpm": 76}}]
-        },
-        {
-         "t": "**Bajo y acorde.** Ragtime y country.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oompa", "rh": "none", "bpm": 100}}]
-        },
-        {
-         "t": "**Tresillo 3+3+2.** Pop actual y música latina.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]
-        },
-        {
-         "t": "**Boogie-woogie.** El motor del rock and roll.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}}]
-        },
-        {
-         "t": "**Bajo caminante.** Jazz y soul.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "jazz", "key": 0, "lh": "walk", "rh": "redonda", "bpm": 92, "swing": 0.33}}]
-        }
-       ]
-      },
-      {"p": "En este nivel vamos a por la más útil: la 1–5–8."}
-     ],
-     "goal": "Escucha las ocho y elige tu favorita.",
-     "theory": "acompanar"
-    },
-    {
-     "id": "iz158",
-     "kind": "play",
-     "title": "Izquierda 1–5–8, sola",
-     "body": [
-      {
-       "p": "Tú la izquierda y la app la derecha. Fundamental, quinta, octava y vuelta a la quinta, en corcheas, con los dedos 5–2–1–2: **Do–Sol–Do–Sol**, dos veces por compás. Luego la misma forma en Sol, La y Fa."
-      }
-     ],
-     "goal": "Cuatro vueltas sin mirar el teclado.",
-     "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "balada", "rh": "redonda", "bpm": 72},
-     "you": "L",
-     "speed": 0.6
-    },
-    {
-     "id": "pedal",
-     "kind": "learn",
-     "title": "El pedal sin emborronar",
-     "body": [
-      {
-       "p": "El pedal derecho mantiene las notas sonando. El truco es el **pedal sincopado**: toca el acorde nuevo, y justo **después** levanta el pedal y vuelve a pisarlo. Si lo cambias antes de tocar, se corta el sonido; si no lo cambias, se mezclan los acordes."
-      },
-      {"ex": [{"l": "Así suena bien pedalizado", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 72}}]}
-     ],
-     "goal": "Practica el cambio de pedal entre dos acordes, muy despacio.",
-     "theory": "acompanar"
-    },
-    {
-     "id": "manosjuntas",
-     "kind": "play",
-     "title": "Manos juntas",
-     "body": [
-      {
-       "p": "Las dos manos: la izquierda en 1–5–8 y la derecha con acordes largos en inversiones cercanas, las del nivel 7. Si se te traba, vuelve un momento a tocar solo la izquierda."
-      }
-     ],
-     "goal": "Dos vueltas seguidas en velocidad Lenta.",
-     "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "balada", "rh": "redonda", "bpm": 72},
-     "you": "both",
-     "speed": 0.6
-    },
-    {
-     "id": "balada158",
-     "kind": "piece",
-     "title": "Tu balada 1–5–8",
-     "body": [
-      {"p": "La balada completa con las dos manos y el pedal. Toca cuatro vueltas seguidas y termina con un Do largo. Cuida el volumen: la izquierda, más suave que la derecha, y crece un poco en la tercera vuelta."}
-     ],
-     "goal": "Cuatro vueltas seguidas en velocidad Media; luego, en Normal.",
-     "music": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76},
-     "you": "both",
-     "speed": 0.8,
-     "theory": "acompanar"
-    }
-   ]
-  },
-  {
-   "n": 9,
-   "block": 1,
+   "n": 13,
+   "block": 2,
    "title": "Ritmo: el mismo acorde, otro estilo",
-   "hook": "Con los mismos acordes, el ritmo decide si suena a balada, a pop o a reggae. Aprendes a tocar entre los pulsos.",
-   "outcome": "la balada con ritmo de síncopa pop",
+   "hook": "Hasta ahora has tocado en el pulso. Aquí aprendes a tocar entre los pulsos: lo que hace que suene a pop, a latino o a reggae.",
+   "outcome": "la balada con estrofa en arpegio y estribillo con síncopa",
    "piece": "Balada con síncopa",
    "steps": [
     {
      "id": "sieteestilos",
      "kind": "listen",
-     "title": "Siete estilos",
+     "title": "Siete ritmos, siete estilos",
      "body": [
-      {"p": "La misma progresión con siete ritmos de mano derecha:"},
-      {
-       "li": [
-        {
-         "t": "**Acorde largo.**",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]
-        },
-        {
-         "t": "**Negras en bloque.**",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "bloque", "bpm": 84}}]
-        },
-        {
-         "t": "**Corcheas pop-rock.**",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "rock", "key": 7, "lh": "oct", "rh": "corch", "bpm": 120}}]
-        },
-        {
-         "t": "**Acorde partido.**",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "partido", "bpm": 84}}]
-        },
-        {"t": "**Arpegio.**", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "doowop", "key": 0, "lh": "red", "rh": "arpeg", "bpm": 76}}]},
-        {
-         "t": "**Síncopa pop.**",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "sinc", "bpm": 92}}]
-        },
-        {
-         "t": "**Contratiempo, ska y reggae.**",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "cont", "bpm": 100}}]
-        }
-       ]
-      },
-      {"p": "Cuenta las corcheas **«1 y 2 y 3 y 4 y»**, como en el nivel 2."}, {"p": "**¿Quieres más?** Hay cinco patrones a dos manos hechos con estos mismos acordes. Son un extra: no hacen falta para seguir."}, {"ex": [{"l": "Cinco maneras de romper un acorde", "k": "go", "to": "patron-vid4"}]}
+      {"p": "La misma progresión con siete ritmos de mano derecha. Los cinco primeros ya los tocas; en este nivel vas a por los dos últimos, los que caen **entre** los pulsos:"},
+      {"li": [{"t": "**Acorde largo.**", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]}, {"t": "**Negras en bloque.**", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "bloque", "bpm": 84}}]}, {"t": "**Corcheas pop-rock.**", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "rock", "key": 7, "lh": "oct", "rh": "corch", "bpm": 120}}]}, {"t": "**Acorde partido.**", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "partido", "bpm": 84}}]}, {"t": "**Arpegio.**", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "doowop", "key": 0, "lh": "red", "rh": "arpeg", "bpm": 76}}]}, {"t": "**Síncopa pop.** Nueva.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "sinc", "bpm": 92}}]}, {"t": "**Contratiempo, ska y reggae.** Nuevo.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "cont", "bpm": 100}}]}]},
+      {"p": "Cuenta las corcheas **«1 y 2 y 3 y 4 y»**, como en el nivel {n:quietap}."}
      ],
      "goal": "Escucha los siete y cuenta en voz alta con dos de ellos.",
      "theory": "ritmo"
@@ -928,7 +952,7 @@
      "title": "El tresillo: 3+3+2",
      "body": [
       {"p": "Empieza el ritmo por la izquierda. Tres golpes que reparten el compás en 3+3+2: fundamental, quinta y octava. Es el ritmo del pop actual y de la música latina. Cuenta y toca en lo marcado: **1** y 2 **y** 3 y **4** y."},
-      {"p": "Va sobre la progresión épica, la del nivel 2: **Lam – Fa – Do – Sol**."}
+      {"p": "Va sobre la progresión épica, la del nivel {n:quietap}: **Lam – Fa – Do – Sol**."}
      ],
      "goal": "Dos vueltas con la app en la derecha.",
      "music": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "tresillo", "rh": "redonda", "bpm": 92},
@@ -940,9 +964,7 @@
      "kind": "play",
      "title": "Síncopa pop",
      "body": [
-      {
-       "p": "Ahora la derecha. Golpes que caen entre los tiempos: en el **1**, en el «2y», en el 4 y en el «4y». Dale fuerza al primero. Cuenta en voz alta y toca solo donde suena."
-      }
+      {"p": "Ahora la derecha. Golpes que caen entre los tiempos: en el **1**, en el «2y», en el 4 y en el «4y». Dale fuerza al primero. Cuenta en voz alta y toca solo donde suena."}
      ],
      "goal": "Dos vueltas sin perder el pulso.",
      "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "oct", "rh": "sinc", "bpm": 88},
@@ -966,7 +988,9 @@
      "id": "retoritmo",
      "kind": "quiz",
      "title": "Ritmos con síncopa",
-     "body": [{"p": "Los mismos golpes, ahora con notas que caen en la «y». Escucha dos veces antes de repetir y cuenta en voz alta."}],
+     "body": [
+      {"p": "Los mismos golpes, ahora con notas que caen en la «y». Escucha dos veces antes de repetir y cuenta en voz alta."}
+     ],
      "goal": "3 ritmos seguidos bien, en el juego Ritmo, nivel Medio.",
      "quiz": {"game": "ritmo", "level": "B", "n": 3}
     },
@@ -975,19 +999,17 @@
      "kind": "piece",
      "title": "Tu balada con síncopa",
      "body": [
-      {
-       "p": "Las dos manos: la izquierda con la fundamental y su octava en el 1 y el 3, y la derecha con la síncopa pop en inversiones cercanas. Cuenta en voz alta las primeras vueltas."
-      }
+      {"p": "Estrofa y estribillo otra vez: la estrofa, en arpegio; el estribillo, con la síncopa pop en la derecha y octavas en el 1 y el 3 con la izquierda. Todo en inversiones cercanas. Cuenta en voz alta las primeras vueltas."}
      ],
-     "goal": "Cuatro vueltas seguidas sin perder el pulso.",
-     "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "oct", "rh": "sinc", "bpm": 84},
+     "goal": "La pieza entera sin perder el pulso.",
+     "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "oct", "rh": "sinc", "bpm": 84, "end": "I", "arr": [{"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 2, "t": "Arpegio suave."}, {"lab": "Estribillo", "lh": "oct", "rh": "sinc", "n": 2, "t": "Síncopa, con ganas."}, {"lab": "Estrofa 2", "lh": "red", "rh": "arpeg", "n": 1, "t": "Baja otra vez."}, {"lab": "Último estribillo", "lh": "oct", "rh": "sinc", "n": 2, "t": "Y arriba."}]},
      "you": "both",
      "speed": 0.6
     }
    ]
   },
   {
-   "n": 10,
+   "n": 14,
    "block": 2,
    "title": "El blues y la séptima",
    "hook": "Doce compases, tres acordes y una nota extra que les da el sabor del blues: la base del rock and roll.",
@@ -999,18 +1021,9 @@
      "kind": "learn",
      "title": "La séptima del blues",
      "body": [
-      {
-       "p": "Si a un acorde mayor le añades una nota más, tres semitonos por encima de la quinta, tienes un acorde de **séptima**: Do7 es **Do–Mi–Sol–Si♭**. Suena con tensión, como si quisiera ir a otro sitio, y es el sonido del blues."
-      },
-      {
-       "ex": [
-        {"l": "Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0},
-        {"l": "Do7", "k": "chord", "root": [0, 0], "q": "dom7", "inv": 0},
-        {"l": "Fa7", "k": "chord", "root": [3, 0], "q": "dom7", "inv": 0},
-        {"l": "Sol7", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}
-       ]
-      },
-      {"p": "En el nivel 13 verás más acordes de cuatro notas; para el blues te bastan estos tres."}
+      {"p": "Si a un acorde mayor le añades una nota más, tres semitonos por encima de la quinta, tienes un acorde de **séptima**: Do7 es **Do–Mi–Sol–Si♭**. Suena con tensión, como si quisiera ir a otro sitio, y es el sonido del blues."},
+      {"ex": [{"l": "Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0}, {"l": "Do7", "k": "chord", "root": [0, 0], "q": "dom7", "inv": 0}, {"l": "Fa7", "k": "chord", "root": [3, 0], "q": "dom7", "inv": 0}, {"l": "Sol7", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}]},
+      {"p": "En el nivel {n:lofip} verás más acordes de cuatro notas; para el blues te bastan estos tres."}
      ],
      "goal": "Toca Do y luego Do7, y escucha qué cambia.",
      "theory": "cuatro"
@@ -1032,9 +1045,7 @@
      "kind": "play",
      "title": "La izquierda 5–6",
      "body": [
-      {
-       "p": "El meñique se queda en la fundamental y el pulgar alterna quinta y sexta: **Do+Sol, Do+Sol, Do+La, Do+La**. La misma forma en Fa y en Sol. La app toca la derecha."
-      }
+      {"p": "El meñique se queda en la fundamental y el pulgar alterna quinta y sexta: **Do+Sol, Do+Sol, Do+La, Do+La**. La misma forma en Fa y en Sol. La app toca la derecha."}
      ],
      "goal": "Los 12 compases sin parar en velocidad Lenta.",
      "music": {"prog": "blues", "key": 0, "lh": "rock56", "rh": "b24", "bpm": 120, "swing": 0.33},
@@ -1058,7 +1069,9 @@
      "id": "rockp",
      "kind": "piece",
      "title": "Tu rock and roll",
-     "body": [{"p": "Las dos manos: izquierda 5–6 y acordes cortos con la derecha en el 2 y el 4. Si se te traba, quédate en los cuatro primeros compases, que son todos de Do7, hasta que salgan solos."}],
+     "body": [
+      {"p": "Las dos manos: izquierda 5–6 y acordes cortos con la derecha en el 2 y el 4. Si se te traba, quédate en los cuatro primeros compases, que son todos de Do7, hasta que salgan solos."}
+     ],
      "goal": "Dos vueltas completas de 12 compases.",
      "music": {"prog": "blues", "key": 0, "lh": "rock56", "rh": "b24", "bpm": 120, "swing": 0.33},
      "you": "both",
@@ -1067,7 +1080,7 @@
    ]
   },
   {
-   "n": 11,
+   "n": 15,
    "block": 2,
    "title": "Improvisar: escalas que no fallan",
    "hook": "Con cinco o seis notas bien elegidas puedes inventar melodías encima de cualquier base. Empiezas sobre la balada y terminas sobre el blues.",
@@ -1078,7 +1091,9 @@
      "id": "rep11",
      "kind": "play",
      "title": "Repaso: tu rock and roll",
-     "body": [{"p": "Calienta con la pieza del nivel 10. Al final de este nivel vas a improvisar encima de ella."}],
+     "body": [
+      {"p": "Calienta con la pieza del nivel {n:rockp}. Al final de este nivel vas a improvisar encima de ella."}
+     ],
      "goal": "Una vuelta completa de 12 compases.",
      "music": {"prog": "blues", "key": 0, "lh": "rock56", "rh": "b24", "bpm": 120, "swing": 0.33},
      "you": "both",
@@ -1090,25 +1105,9 @@
      "title": "Escalas que no fallan",
      "body": [
       {"p": "La forma más fácil de improvisar es tocar con la **escala pentatónica**: cinco notas que no chocan con los acordes de la tonalidad."},
-      {
-       "ex": [
-        {"l": "Pentatónica de Do", "k": "notes", "notes": [[60, "Do"], [62, "Re"], [64, "Mi"], [67, "Sol"], [69, "La"], [72, "Do"]]},
-        {"l": "Pentatónica de La menor", "k": "notes", "notes": [[69, "La"], [72, "Do"], [74, "Re"], [76, "Mi"], [79, "Sol"], [81, "La"]]},
-        {"l": "Escala de blues", "k": "notes", "notes": [[60, "Do"], [63, "Mi♭"], [65, "Fa"], [66, "Fa♯"], [67, "Sol"], [70, "Si♭"], [72, "Do"]]}
-       ]
-      },
-      {
-       "p": "La de Do mayor y la de La menor tienen **las mismas notas**. En la de blues, el Fa♯ es la «blue note»: pásala de camino, no te quedes en ella."
-      },
-      {
-       "li": [
-        {"t": "Cae en una nota del acorde en el tiempo fuerte."},
-        {"t": "Inventa una idea corta, repítela y cámbiale solo el final."},
-        {"t": "Pregunta y respuesta: una frase sube y la otra baja."},
-        {"t": "Deja silencios: respirar también es música."},
-        {"t": "El ritmo importa más que las notas."}
-       ]
-      }
+      {"ex": [{"l": "Pentatónica de Do", "k": "notes", "notes": [[60, "Do"], [62, "Re"], [64, "Mi"], [67, "Sol"], [69, "La"], [72, "Do"]]}, {"l": "Pentatónica de La menor", "k": "notes", "notes": [[69, "La"], [72, "Do"], [74, "Re"], [76, "Mi"], [79, "Sol"], [81, "La"]]}, {"l": "Escala de blues", "k": "notes", "notes": [[60, "Do"], [63, "Mi♭"], [65, "Fa"], [66, "Fa♯"], [67, "Sol"], [70, "Si♭"], [72, "Do"]]}]},
+      {"p": "La de Do mayor y la de La menor tienen **las mismas notas**. En la de blues, el Fa♯ es la «blue note»: pásala de camino, no te quedes en ella."},
+      {"li": [{"t": "Cae en una nota del acorde en el tiempo fuerte."}, {"t": "Inventa una idea corta, repítela y cámbiale solo el final."}, {"t": "Pregunta y respuesta: una frase sube y la otra baja."}, {"t": "Deja silencios: respirar también es música."}, {"t": "El ritmo importa más que las notas."}]}
      ],
      "goal": "Toca la pentatónica de Do subiendo y bajando, y luego desordénala.",
      "theory": "improvisar"
@@ -1118,9 +1117,7 @@
      "kind": "play",
      "title": "Improvisa sobre la balada",
      "body": [
-      {
-       "p": "La app toca la balada con la izquierda 1–5–8 y te sugiere notas de la **pentatónica de Do**: Do, Re, Mi, Sol y La. Tú tocas la derecha: sigue las sugerencias o inventa, cayendo en una nota del acorde al empezar cada compás."
-      }
+      {"p": "La app toca la balada con la izquierda 1–5–8 y te sugiere notas de la **pentatónica de Do**: Do, Re, Mi, Sol y La. Tú tocas la derecha: sigue las sugerencias o inventa, cayendo en una nota del acorde al empezar cada compás."}
      ],
      "goal": "Dos minutos sin parar. Si te sobra una mano, toca tú también la izquierda 1–5–8.",
      "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "balada", "rh": "impro", "bpm": 76},
@@ -1132,9 +1129,7 @@
      "kind": "piece",
      "title": "Tu pieza: improvisa sobre el blues",
      "body": [
-      {
-       "p": "Tus nuevas armas sobre el blues del nivel 10, con la escala de blues de Do: Do, Mi♭, Fa, Fa♯, Sol y Si♭. La app toca el boogie y te sugiere notas; tú puedes seguirlas o inventar."
-      }
+      {"p": "Tus nuevas armas sobre el blues del nivel {n:rockp}, con la escala de blues de Do: Do, Mi♭, Fa, Fa♯, Sol y Si♭. La app toca el boogie y te sugiere notas; tú puedes seguirlas o inventar."}
      ],
      "goal": "Tres minutos sin parar, aunque te equivoques.",
      "music": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "impro", "bpm": 96, "swing": 0.33},
@@ -1144,10 +1139,10 @@
    ]
   },
   {
-   "n": 12,
+   "n": 16,
    "block": 2,
    "title": "Termina tu pieza ambiental",
-   "hook": "Vuelves a la pieza del nivel 4 con capas nuevas y una parte en la que la melodía la inventas tú.",
+   "hook": "Vuelves a la pieza del nivel {n:curso1-4} con capas nuevas y una parte en la que la melodía la inventas tú.",
    "outcome": "tu pieza ambiental completa, con una parte improvisada",
    "piece": "Pieza ambiental completa",
    "steps": [
@@ -1156,9 +1151,7 @@
      "kind": "play",
      "title": "Repaso: la parte A",
      "body": [
-      {
-       "p": "Antes de seguir, toca la parte A de tu pieza ambiental, la del nivel 4, con las dos manos. En este nivel le añades capas nuevas y una parte improvisada."
-      }
+      {"p": "Antes de seguir, toca la parte A de tu pieza ambiental, la del nivel {n:curso1-4}, con las dos manos. En este nivel le añades capas nuevas y una parte improvisada."}
      ],
      "goal": "Dos vueltas seguidas.",
      "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "tres", "voic": "root", "bpm": 88},
@@ -1170,9 +1163,7 @@
      "kind": "play",
      "title": "Quintas que laten",
      "body": [
-      {
-       "p": "Nueva derecha: alterna **Re y La** (pulgar y meñique) en corcheas, como un latido. Sobre La, cambia el Re por **Do♯**. Empieza lento y ve acelerando."
-      }
+      {"p": "Nueva derecha: alterna **Re y La** (pulgar y meñique) en corcheas, como un latido. Sobre La, cambia el Re por **Do♯**. Empieza lento y ve acelerando."}
      ],
      "goal": "Dos vueltas con la app en la izquierda; después, tú las dos manos.",
      "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "q5", "voic": "root", "bpm": 88},
@@ -1183,7 +1174,9 @@
      "id": "curso1-6",
      "kind": "play",
      "title": "Terceras",
-     "body": [{"p": "Las tres notas del nivel 4, ahora a dos voces: **Re+Fa, Mi+Sol, Fa+La** (dedos 1+3, 2+4, 3+5). Sobre La: Do♯+Mi, Mi+Sol, Do♯+Mi."}],
+     "body": [
+      {"p": "Las tres notas del nivel {n:curso1-4}, ahora a dos voces: **Re+Fa, Mi+Sol, Fa+La** (dedos 1+3, 2+4, 3+5). Sobre La: Do♯+Mi, Mi+Sol, Do♯+Mi."}
+     ],
      "goal": "Dos vueltas limpias, con las dos notas a la vez.",
      "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "ter", "voic": "root", "bpm": 88},
      "you": "R",
@@ -1194,9 +1187,7 @@
      "kind": "play",
      "title": "Inventa tu melodía",
      "body": [
-      {
-       "p": "La app toca la izquierda y tú improvisas con cinco notas, una por dedo y sin mover la mano: **Re, Mi, Fa, Sol y La**, más el Do♯ sobre La. Escucha antes el ejemplo de la app, que cambia cada vez. Juega sobre todo con el ritmo."
-      }
+      {"p": "La app toca la izquierda y tú improvisas con cinco notas, una por dedo y sin mover la mano: **Re, Mi, Fa, Sol y La**, más el Do♯ sobre La. Escucha antes el ejemplo de la app, que cambia cada vez. Juega sobre todo con el ritmo."}
      ],
      "goal": "Tres vueltas improvisando sin parar, aunque repitas notas.",
      "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "lh": "r5", "rh": "imp5", "voic": "root", "bpm": 88},
@@ -1218,8 +1209,67 @@
    ]
   },
   {
-   "n": 13,
-   "block": 2,
+   "n": 17,
+   "block": 3,
+   "title": "Adornos de pianista: roces, cascadas y bajo",
+   "hook": "Tres adornos que valen para cualquier canción y que ya no dependen de la posición de la mano: uno para la derecha, uno para el final de la vuelta y uno para la izquierda.",
+   "outcome": "una balada con adornos en las dos manos",
+   "piece": "Balada con adornos en las dos manos",
+   "steps": [
+    {
+     "id": "agrace",
+     "kind": "play",
+     "title": "El roce del blues",
+     "body": [
+      {"p": "Justo antes de cada acorde, roza la tecla que está debajo de la 3.ª y resbala a la 3.ª. **En Do:** Re♯ → Mi. **En Sol:** La♯ → Si. **En Lam:** Si → Do. **En Fa:** Sol♯ → La."},
+      {"p": "Es un roce, no una nota más: suéltala casi a la vez que la tocas. Es el sabor del blues y del góspel."}
+     ],
+     "goal": "Dos vueltas con el roce en los cuatro acordes.",
+     "music": {"custom": "I V vi IV", "key": 0, "voic": "smooth", "lh": "oct", "rh": "redonda", "bpm": 76, "fills": ["grace"], "every": true},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "acasc",
+     "kind": "play",
+     "title": "La cascada que cierra la vuelta",
+     "body": [
+      {"p": "Toca la balada normal, con tu 1–5–8. En el **último tiempo de la vuelta**, el 4 de Fa, sube rápido por las notas del acorde: Fa–La con la izquierda y Do–Fa–La–Do con la derecha. Aterriza en el Do del principio."}
+     ],
+     "goal": "Tres vueltas aterrizando a tiempo en el Do.",
+     "music": {"custom": "I V vi IV", "key": 0, "voic": "smooth", "lh": "balada", "rh": "redonda", "bpm": 72, "fills": ["casc"]},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "acrom",
+     "kind": "play",
+     "title": "El bajo que se acerca",
+     "body": [
+      {"p": "Ahora la izquierda. En el tiempo 4, en vez de repetir, toca la tecla de al lado del siguiente bajo: **de Do a Sol, por La♭; de Sol a La, por Sol♯; de La a Fa, por Sol♭; de Fa a Do, por Si**. El acorde siguiente parece llegar solo."}
+     ],
+     "goal": "Dos vueltas con la app en la derecha.",
+     "music": {"custom": "I V vi IV", "key": 0, "voic": "smooth", "lh": "oct", "rh": "redonda", "bpm": 76, "fills": ["crom"], "every": true},
+     "you": "L",
+     "speed": 0.6
+    },
+    {
+     "id": "adornp",
+     "kind": "piece",
+     "title": "Tu balada con adornos en las dos manos",
+     "body": [
+      {"p": "Una progresión nueva hecha con acordes que ya conoces: **Do – Fa – Lam – Sol**. Empieza limpia, la cascada avisa del estribillo, el bajo cromático lo empuja y los roces cierran. Una sola clase de adorno en cada parte."}
+     ],
+     "goal": "La pieza entera tocando tú la derecha; después, con las dos manos.",
+     "music": {"custom": "I IV vi V", "key": 0, "voic": "smooth", "lh": "red", "rh": "redonda", "bpm": 76, "end": "I", "arr": [{"lab": "Estrofa", "lh": "balada", "rh": "redonda", "n": 2, "t": "Limpia, y una cascada al cerrar.", "fl": ["casc"]}, {"lab": "Estribillo", "lh": "oct", "rh": "sinc", "n": 2, "t": "La izquierda se acerca por semitonos.", "fl": ["crom"], "ev": true}, {"lab": "Estrofa 2", "lh": "balada", "rh": "arpeg", "n": 1, "t": "Sin adornos."}, {"lab": "Despedida", "lh": "red", "rh": "redonda", "n": 1, "t": "Un roce en cada acorde.", "fl": ["grace"], "ev": true}]},
+     "you": "R",
+     "speed": 0.8
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "block": 3,
    "title": "Color: séptimas y sus",
    "hook": "Añadir una sola nota convierte acordes sencillos en sonido de jazz, de lo-fi o de pop moderno.",
    "outcome": "una pieza lo-fi con acordes de séptima",
@@ -1231,24 +1281,7 @@
      "title": "Una nota más",
      "body": [
       {"p": "Cambiar o añadir una nota a la tríada cambia su color sin cambiar su función:"},
-      {
-       "li": [
-        {
-         "t": "**maj7**: Do–Mi–Sol–Si. Soñador; también se escribe Do7M.",
-         "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "maj7", "inv": 0}]
-        },
-        {"t": "**m7**: Re–Fa–La–Do. Suave y melancólico.", "ex": [{"l": "Escuchar", "k": "chord", "root": [1, 0], "q": "m7", "inv": 0}]},
-        {
-         "t": "**7**: Sol–Si–Re–Fa. Tensión que quiere resolver; la base del blues.",
-         "ex": [{"l": "Escuchar", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}]
-        },
-        {
-         "t": "**sus2 y sus4**: Do–Re–Sol y Do–Fa–Sol. Sin 3.ª, suenan abiertos.",
-         "ex": [{"l": "sus2", "k": "chord", "root": [0, 0], "q": "sus2", "inv": 0}, {"l": "sus4", "k": "chord", "root": [0, 0], "q": "sus4", "inv": 0}]
-        },
-        {"t": "**add9**: Do–Re–Mi–Sol. El brillo del pop moderno.", "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "add9", "inv": 0}]}
-       ]
-      },
+      {"li": [{"t": "**maj7**: Do–Mi–Sol–Si. Soñador; también se escribe Do7M.", "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "maj7", "inv": 0}]}, {"t": "**m7**: Re–Fa–La–Do. Suave y melancólico.", "ex": [{"l": "Escuchar", "k": "chord", "root": [1, 0], "q": "m7", "inv": 0}]}, {"t": "**7**: Sol–Si–Re–Fa. Tensión que quiere resolver; la base del blues.", "ex": [{"l": "Escuchar", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}]}, {"t": "**sus2 y sus4**: Do–Re–Sol y Do–Fa–Sol. Sin 3.ª, suenan abiertos. El sus2 ya lo usas en tus adornos.", "ex": [{"l": "sus2", "k": "chord", "root": [0, 0], "q": "sus2", "inv": 0}, {"l": "sus4", "k": "chord", "root": [0, 0], "q": "sus4", "inv": 0}]}, {"t": "**add9**: Do–Re–Mi–Sol. El brillo del pop moderno.", "ex": [{"l": "Escuchar", "k": "chord", "root": [0, 0], "q": "add9", "inv": 0}]}]},
       {"ex": [{"l": "Sus4 que resuelve en mayor", "k": "prog", "key": 0, "steps": [["Isus4"], ["I"], ["Isus4"], ["I"]]}]}
      ],
      "goal": "Escucha cada color y elige tu favorito.",
@@ -1259,27 +1292,10 @@
      "kind": "learn",
      "title": "Saltar una tecla blanca",
      "body": [
-      {
-       "p": "Los acordes de séptima se construyen como las tríadas, una tecla sí y otra no, pero con cuatro notas: **1–3–5–7**. En las teclas blancas salen solos: Fa–La–Do–Mi es Famaj7 y Mi–Sol–Si–Re es Mim7."
-      },
-      {
-       "ex": [
-        {"l": "Famaj7", "k": "chord", "root": [3, 0], "q": "maj7", "inv": 0},
-        {"l": "Mim7", "k": "chord", "root": [2, 0], "q": "m7", "inv": 0},
-        {"l": "Sol7", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}
-       ]
-      },
+      {"p": "Los acordes de séptima se construyen como las tríadas, una tecla sí y otra no, pero con cuatro notas: **1–3–5–7**. En las teclas blancas salen solos: Fa–La–Do–Mi es Famaj7 y Mi–Sol–Si–Re es Mim7."},
+      {"ex": [{"l": "Famaj7", "k": "chord", "root": [3, 0], "q": "maj7", "inv": 0}, {"l": "Mim7", "k": "chord", "root": [2, 0], "q": "m7", "inv": 0}, {"l": "Sol7", "k": "chord", "root": [4, 0], "q": "dom7", "inv": 0}]},
       {"p": "También se invierten, como las tríadas. ii7–V7–Imaj7 con posiciones cercanas:"},
-      {
-       "ex": [
-        {
-         "l": "Rem7 → Sol7 → Do maj7",
-         "k": "prog",
-         "key": 0,
-         "steps": [["ii7", [62, 65, 69, 72]], ["V7", [62, 65, 67, 71]], ["Imaj7", [60, 64, 67, 71]]]
-        }
-       ]
-      }
+      {"ex": [{"l": "Rem7 → Sol7 → Do maj7", "k": "prog", "key": 0, "steps": [["ii7", [62, 65, 69, 72]], ["V7", [62, 65, 67, 71]], ["Imaj7", [60, 64, 67, 71]]]}]}
      ],
      "goal": "Construye Do maj7 y Rem7 en tu piano.",
      "theory": "cuatro"
@@ -1289,9 +1305,7 @@
      "kind": "play",
      "title": "La forma que baja",
      "body": [
-      {
-       "p": "Con la derecha, cuatro notas saltando una tecla blanca (dedos 1–2–3–5): **Fa–La–Do–Mi**. Baja la forma entera una tecla blanca en cada compás: Mi–Sol–Si–Re, Re–Fa–La–Do y Do–Mi–Sol–Si. Arpégiala rápido de abajo arriba, con pereza."
-      }
+      {"p": "Con la derecha, cuatro notas saltando una tecla blanca (dedos 1–2–3–5): **Fa–La–Do–Mi**. Baja la forma entera una tecla blanca en cada compás: Mi–Sol–Si–Re, Re–Fa–La–Do y Do–Mi–Sol–Si. Arpégiala rápido de abajo arriba, con pereza."}
      ],
      "goal": "Dos vueltas con la app en la izquierda.",
      "music": {"custom": "IVmaj7 iii7 ii7 Imaj7", "key": 0, "lh": "uno", "rh": "roll", "voic": "root", "bpm": 72},
@@ -1303,9 +1317,7 @@
      "kind": "play",
      "title": "ii–V–I de jazz",
      "body": [
-      {
-       "p": "El final de frase más usado del jazz (a estos finales se les llama **cadencias**): Rem7 (Re–Fa–La–Do) → Sol7 (Re–Fa–Sol–Si) → Do maj7 (Do–Mi–Sol–Si). Solo se mueven una o dos notas cada vez."
-      }
+      {"p": "El final de frase más usado del jazz (a estos finales se les llama **cadencias**): Rem7 (Re–Fa–La–Do) → Sol7 (Re–Fa–Sol–Si) → Do maj7 (Do–Mi–Sol–Si). Solo se mueven una o dos notas cada vez."}
      ],
      "goal": "Dos vueltas buscando las posiciones cercanas.",
      "music": {"prog": "jazz", "key": 0, "voic": "smooth", "lh": "uno", "rh": "redonda", "bpm": 80, "swing": 0.33},
@@ -1316,7 +1328,9 @@
      "id": "retoearc",
      "kind": "quiz",
      "title": "Oído de color",
-     "body": [{"p": "Ahora distingue también maj7, m7 y 7. Pista: el maj7 suena soñador; el m7, suave; el 7, con tensión."}],
+     "body": [
+      {"p": "Ahora distingue también maj7, m7 y 7. Pista: el maj7 suena soñador; el m7, suave; el 7, con tensión."}
+     ],
      "goal": "4 aciertos seguidos en Oído, nivel Avanzado.",
      "quiz": {"game": "oido", "level": "C", "n": 4}
     },
@@ -1325,9 +1339,7 @@
      "kind": "piece",
      "title": "Tu pieza lo-fi",
      "body": [
-      {
-       "p": "Las dos manos: la nota de abajo de cada forma con la izquierda, larga, y los acordes rodados con la derecha. Tempo lento y toque suave."
-      }
+      {"p": "Las dos manos: la nota de abajo de cada forma con la izquierda, larga, y los acordes rodados con la derecha. Tempo lento y toque suave."}
      ],
      "goal": "Cuatro vueltas seguidas. Luego prueba la forma subiendo.",
      "music": {"custom": "IVmaj7 iii7 ii7 Imaj7", "key": 0, "lh": "uno", "rh": "roll", "voic": "root", "bpm": 72},
@@ -1337,164 +1349,7 @@
    ]
   },
   {
-   "n": 14,
-   "block": 3,
-   "title": "Rellenos I: sus2 y giros",
-   "hook": "Los gestos pequeños entre acorde y acorde que hacen que suene a pianista. Empiezas por los más fáciles.",
-   "outcome": "Do – Lam – Fa – Sol con rellenos sus2 y giros",
-   "piece": "Rellenos sus2 y giros",
-   "steps": [
-    {
-     "id": "antesdesp",
-     "kind": "listen",
-     "title": "Antes y después",
-     "body": [
-      {"p": "Los mismos cuatro acordes, primero sin rellenos y después con ellos."},
-      {
-       "ex": [
-        {"l": "Sin rellenos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "bloque", "bpm": 84, "custom": "I vi IV V", "voic": "root"}},
-        {"l": "Con rellenos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "mix4", "bpm": 84, "custom": "I vi IV V", "voic": "root"}}
-       ]
-      },
-      {
-       "p": "Un relleno es un gesto corto al final del compás o antes de cambiar de acorde. Usa notas del acorde o de la tonalidad, así que nunca choca."
-      }
-     ],
-     "goal": "Escucha las dos versiones y fíjate en qué pasa en los tiempos 3 y 4.",
-     "theory": "acompanar"
-    },
-    {
-     "id": "curso2-3",
-     "kind": "play",
-     "title": "Relleno sus2 (fácil)",
-     "body": [
-      {
-       "p": "En los tiempos 1 y 2, el acorde. En el 3 y el 4, cambia la 3.ª por la 2.ª (sus2) y pártelo: arriba, medio, abajo y otra vez arriba. En Do: **Sol, Re, Do, Sol**. En Lam: Mi, Si, La, Mi. En Fa: Do, Sol, Fa, Do. En Sol: Re, La, Sol, Re."
-      }
-     ],
-     "goal": "Dos vueltas con el relleno en los cuatro acordes.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2f", "bpm": 76},
-     "you": "R",
-     "speed": 0.6
-    },
-    {
-     "id": "curso2-4",
-     "kind": "play",
-     "title": "Relleno sus2 (rápido)",
-     "body": [{"p": "El mismo relleno al doble de velocidad y con dos notas más: **Sol, Re, Do, Sol, Re, Do**. Usa el pedal para que suene unido."}],
-     "goal": "Dos vueltas en Lenta y luego en Media.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2r", "bpm": 76},
-     "you": "R",
-     "speed": 0.6
-    },
-    {
-     "id": "curso2-5",
-     "kind": "play",
-     "title": "Giro en el tiempo 4",
-     "body": [
-      {
-       "p": "Acorde en los tiempos 1, 2 y 3. En el 4, desde la 5.ª del acorde: sube un paso, vuelve, baja un paso y cae en el acorde siguiente. En Do: **Sol, La, Sol, Fa** → Lam."
-      }
-     ],
-     "goal": "Dos vueltas sin perder el tiempo.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "turn", "bpm": 76},
-     "you": "R",
-     "speed": 0.6
-    },
-    {
-     "id": "rell1p",
-     "kind": "piece",
-     "title": "Tu pieza: sus2 y giros",
-     "body": [
-      {"p": "Los cuatro acordes con una vuelta de base, dos con el relleno sus2, una con el sus2 rápido y dos con el giro, y un acorde final de Do."}
-     ],
-     "goal": "Entera tocando tú la derecha; después, con las dos manos.",
-     "music": {
-      "custom": "I vi IV V",
-      "key": 0,
-      "voic": "root",
-      "lh": "red",
-      "rh": "bloque",
-      "bpm": 76,
-      "arr": [
-       {"lab": "Base", "rh": "bloque", "n": 1, "lh": "red"},
-       {"lab": "Sus2", "rh": "sus2f", "n": 2, "lh": "red"},
-       {"lab": "Sus2 rápido", "rh": "sus2r", "n": 1, "lh": "red"},
-       {"lab": "Giro", "rh": "turn", "n": 2, "lh": "red"}
-      ],
-      "end": "I"
-     },
-     "you": "R",
-     "speed": 0.8
-    }
-   ]
-  },
-  {
-   "n": 15,
-   "block": 3,
-   "title": "Rellenos II: saltos, apoyaturas y cascadas",
-   "hook": "Los rellenos más vistosos, y al final todos juntos en una pieza de minuto y medio.",
-   "outcome": "tu pieza de Do–Lam–Fa–Sol con todos los rellenos",
-   "piece": "Do–Lam–Fa–Sol con adornos",
-   "steps": [
-    {
-     "id": "curso2-6",
-     "kind": "play",
-     "title": "Salto de octava",
-     "body": [
-      {
-       "p": "Acorde en 1, 2 y 3. En el 4, salta a la fundamental una octava más arriba y baja a la 5.ª: en Do, **Do agudo y Sol**. Da un impulso rítmico al cambio."
-      }
-     ],
-     "goal": "Dos vueltas sin retrasarte en el salto.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "hop", "bpm": 76},
-     "you": "R",
-     "speed": 0.8
-    },
-    {
-     "id": "curso2-7",
-     "kind": "play",
-     "title": "Apoyaturas sus2 / sus4",
-     "body": [
-      {
-       "p": "Una apoyatura es una nota de fuera del acorde que se apoya en el tiempo y resbala a la de dentro. Aquí empiezas el acorde suspendido y resbalas a la 3.ª sin repetir las otras notas. En Do y Fa, desde la 2.ª: **Re→Mi** y Sol→La. En Lam y Sol, desde la 4.ª: **Re→Do** y Do→Si."
-      }
-     ],
-     "goal": "Dos vueltas. Después, úsalo solo de vez en cuando.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bump", "bpm": 76},
-     "you": "R",
-     "speed": 0.8
-    },
-    {
-     "id": "curso2-8",
-     "kind": "play",
-     "title": "Cascada de sus2",
-     "body": [
-      {
-       "p": "Desde el tiempo 3, Dosus2 bajando dos octavas: **Sol, Re, Do, Sol, Re, Do**. Dedos 3, 2 y 1, y pasa el 3 por encima para seguir bajando. Vale para los cuatro acordes."
-      }
-     ],
-     "goal": "Primero la cascada sola, muy lenta; luego dos vueltas con la app.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "cascsus", "bpm": 76},
-     "you": "R",
-     "speed": 0.6
-    },
-    {
-     "id": "curso2-9",
-     "kind": "piece",
-     "title": "Tu pieza con todos los rellenos",
-     "body": [
-      {"p": "Una vuelta de cada técnica, en este orden: **base → sus2 → giro → salto de octava → apoyaturas → cascada → todo mezclado**, y acorde final de Do. Unos noventa segundos de música con solo cuatro acordes."}
-     ],
-     "goal": "Tócala entera tocando tú la derecha y después con las dos manos.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76, "arr": [{"lab": "Base", "rh": "bloque", "n": 1, "lh": "red"}, {"lab": "Sus2", "rh": "sus2f", "n": 1, "lh": "red"}, {"lab": "Giro", "rh": "turn", "n": 1, "lh": "red"}, {"lab": "Salto", "rh": "hop", "n": 1, "lh": "red"}, {"lab": "Apoyaturas", "rh": "bump", "n": 1, "lh": "red"}, {"lab": "Cascada", "rh": "cascsus", "n": 1, "lh": "red"}, {"lab": "Mezcla", "rh": "mix4", "n": 1, "lh": "red"}], "end": "I"},
-     "you": "R",
-     "speed": 1
-    }
-   ]
-  },
-  {
-   "n": 16,
+   "n": 19,
    "block": 3,
    "title": "Acordes prestados y flamenco",
    "hook": "Acordes de fuera de la tonalidad que ponen la piel de gallina, y el sonido más español del piano.",
@@ -1505,7 +1360,9 @@
      "id": "final",
      "kind": "play",
      "title": "El final que emociona",
-     "body": [{"p": "Fa → Fam → Do: solo cambia una nota, el La baja a La♭. Úsalo para terminar cualquier canción en Do."}],
+     "body": [
+      {"p": "Fa → Fam → Do: solo cambia una nota, el La baja a La♭. Úsalo para terminar cualquier canción en Do."}
+     ],
      "goal": "Dos vueltas, escuchando qué pasa en el Fam.",
      "music": {"custom": "I IV iv I", "key": 0, "lh": "red", "rh": "redonda", "bpm": 60},
      "you": "R",
@@ -1517,26 +1374,7 @@
      "title": "Acordes prestados",
      "body": [
       {"p": "Puedes tomar prestados acordes de fuera de la tonalidad para dar emoción:"},
-      {
-       "li": [
-        {
-         "t": "**El iv menor.** Fa → Fam → Do: lágrima garantizada. Es el truco de Creep (I–III–IV–iv).",
-         "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["IV"], ["iv"], ["I"]], "smooth": true}]
-        },
-        {
-         "t": "**El ♭VII.** Si♭ en Do: rock de estadio.",
-         "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["bVII"], ["IV"], ["I"]], "smooth": true}]
-        },
-        {
-         "t": "**Dominantes secundarios.** Un acorde mayor con 7.ª empuja hacia el siguiente: Mi7 → Lam, Re7 → Sol.",
-         "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["III7"], ["vi"], ["II7"], ["V7"], ["I"]], "smooth": true}]
-        },
-        {
-         "t": "**Bajo pedal.** La tónica fija abajo mientras cambian los acordes: suspense de cine.",
-         "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "pedal", "rh": "arpeg", "bpm": 76}}]
-        }
-       ]
-      }
+      {"li": [{"t": "**El iv menor.** Fa → Fam → Do: lágrima garantizada. Es el truco de Creep (I–III–IV–iv).", "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["IV"], ["iv"], ["I"]], "smooth": true}]}, {"t": "**El ♭VII.** Si♭ en Do: rock de estadio.", "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["bVII"], ["IV"], ["I"]], "smooth": true}]}, {"t": "**Dominantes secundarios.** Un acorde mayor con 7.ª empuja hacia el siguiente: Mi7 → Lam, Re7 → Sol.", "ex": [{"l": "Escuchar", "k": "prog", "key": 0, "steps": [["I"], ["III7"], ["vi"], ["II7"], ["V7"], ["I"]], "smooth": true}]}, {"t": "**Bajo pedal.** La tónica fija abajo mientras cambian los acordes: suspense de cine.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "pedal", "rh": "arpeg", "bpm": 76}}]}]}
      ],
      "goal": "Escucha los cuatro y apunta cuál quieres usar en tu canción.",
      "theory": "progresiones"
@@ -1546,18 +1384,9 @@
      "kind": "learn",
      "title": "El V mayor en menor",
      "body": [
-      {
-       "p": "En una tonalidad menor, el acorde del quinto grado debería ser menor (Mim en La menor), pero casi siempre se toca **mayor**: su tercera sube un semitono, de Sol a **Sol♯**. Así tira mucho más fuerte hacia casa."
-      },
-      {
-       "ex": [
-        {"l": "Con Mim", "k": "prog", "key": 9, "steps": [["i"], ["iv"], ["v"], ["i"]], "min": true, "smooth": true},
-        {"l": "Con Mi mayor", "k": "prog", "key": 9, "steps": [["i"], ["iv"], ["V"], ["i"]], "min": true, "smooth": true}
-       ]
-      },
-      {
-       "p": "Ya lo has tocado: el La mayor de tu pieza ambiental en Re menor, con su Do♯. Y es el final de la **cadencia andaluza**: Lam – Sol – Fa – **Mi**."
-      }
+      {"p": "En una tonalidad menor, el acorde del quinto grado debería ser menor (Mim en La menor), pero casi siempre se toca **mayor**: su tercera sube un semitono, de Sol a **Sol♯**. Así tira mucho más fuerte hacia casa."},
+      {"ex": [{"l": "Con Mim", "k": "prog", "key": 9, "steps": [["i"], ["iv"], ["v"], ["i"]], "min": true, "smooth": true}, {"l": "Con Mi mayor", "k": "prog", "key": 9, "steps": [["i"], ["iv"], ["V"], ["i"]], "min": true, "smooth": true}]},
+      {"p": "Ya lo has tocado: el La mayor de tu pieza ambiental en Re menor, con su Do♯. Y es el final de la **cadencia andaluza**: Lam – Sol – Fa – **Mi**."}
      ],
      "goal": "Escucha las dos versiones y di cuál te pide más volver a Lam.",
      "theory": "grados"
@@ -1588,7 +1417,9 @@
      "id": "rumba",
      "kind": "piece",
      "title": "Tu rumba con la andaluza",
-     "body": [{"p": "La escalera andaluza con ritmo de rumba. Los golpes fuertes van en 3+3+2, como el tresillo del nivel 9; los demás, flojitos, casi rozando las teclas."}],
+     "body": [
+      {"p": "La escalera andaluza con ritmo de rumba. Los golpes fuertes van en 3+3+2, como el tresillo del nivel {n:sincopap}; los demás, flojitos, casi rozando las teclas."}
+     ],
      "goal": "Dos vueltas contando «UNO y dos Y tres y CUA-tro y».",
      "music": {"prog": "andaluza", "key": 9, "lh": "oct", "rh": "rumba", "bpm": 104},
      "you": "R",
@@ -1597,7 +1428,7 @@
    ]
   },
   {
-   "n": 17,
+   "n": 20,
    "block": 3,
    "title": "Tu propia música",
    "hook": "Escuchas las progresiones más famosas, eliges los ingredientes y creas tu propia canción.",
@@ -1608,14 +1439,19 @@
      "id": "rep17",
      "kind": "play",
      "title": "Repaso: tu repertorio",
-     "body": [{"p": "Antes de crear, toca de memoria dos piezas de tu repertorio, las que más te gusten. Las tienes en Hoy, en Tu repertorio."}],
+     "body": [
+      {"p": "Antes de crear, toca de memoria dos piezas de tu repertorio, las que más te gusten. Las tienes en Piezas."}
+     ],
      "goal": "Dos piezas seguidas sin mirar la app."
     },
     {
      "id": "plist",
      "kind": "listen",
      "title": "Doce progresiones famosas",
-     "body": [{"p": "Tu biblioteca de progresiones. Escúchalas, llévalas al Jam y róbales ideas para tu canción."}, {"progs": true}],
+     "body": [
+      {"p": "Tu biblioteca de progresiones. Escúchalas, llévalas al Jam y róbales ideas para tu canción."},
+      {"progs": true}
+     ],
      "goal": "Elige dos que te gusten para inspirarte.",
      "theory": "progresiones"
     },
@@ -1624,9 +1460,7 @@
      "kind": "jam",
      "title": "Crea tu progresión",
      "body": [
-      {
-       "p": "Abre el Jam, ve a «Crear» y elige cuatro acordes, con al menos uno prestado: iv, ♭VII o un dominante como III7. Después escoge un patrón de izquierda, un ritmo de derecha, el color y los rellenos."
-      }
+      {"p": "Abre el Jam, ve a «Crear» y elige cuatro acordes, con al menos uno prestado: iv, ♭VII o un dominante como III7. Después escoge un patrón de izquierda, un ritmo de derecha, el color y los rellenos."}
      ],
      "goal": "Una progresión tuya que te guste lo bastante como para tocarla cinco minutos.",
      "jam": true
@@ -1636,9 +1470,7 @@
      "kind": "piece",
      "title": "Tu canción",
      "body": [
-      {
-       "p": "Toca tu progresión con las dos manos usando lo que más te guste de la ruta: inversiones cercanas, una izquierda con movimiento, algún relleno al final de cada vuelta y un final que emocione. Ya no necesitas que nadie te diga qué tocar."
-      }
+      {"p": "Toca tu progresión con las dos manos usando lo que más te guste de la ruta: inversiones cercanas, una izquierda con movimiento, algún relleno al final de cada vuelta y un final que emocione. Ya no necesitas que nadie te diga qué tocar."}
      ],
      "goal": "Tócasela a alguien.",
      "jam": true

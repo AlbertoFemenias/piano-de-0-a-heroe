@@ -18,10 +18,13 @@ import { Create, Jam } from './views/Jam';
 import { GameView, Train } from './views/Train';
 import { ChapterView, Chords, Glossary, Patterns, PatternView, Progressions, Theory } from './views/Library';
 import { SheetList, SheetView } from './views/Sheets';
+import { Pieces } from './views/Pieces';
+import { Videos } from './views/Videos';
+import { More } from './views/More';
 import { Settings } from './views/Settings';
 import './styles.css';
 
-type Area = 'hoy' | 'ruta' | 'jam' | 'entrenar' | 'biblioteca' | 'ajustes';
+type Area = 'hoy' | 'ruta' | 'piezas' | 'videos' | 'mas' | 'jam' | 'entrenar' | 'biblioteca' | 'ajustes';
 interface Screen { el: preact.JSX.Element; area?: Area; full?: boolean; title: string }
 function resolve(r: string, started: boolean): Screen {
   const i = r.indexOf('-'), head = i < 0 ? r : r.slice(0, i), arg = i < 0 ? '' : r.slice(i + 1);
@@ -34,6 +37,9 @@ function resolve(r: string, started: boolean): Screen {
     case 'nivel': return { el: <LevelView n={+arg} />, area: 'ruta', title: `Nivel ${arg}` };
     case 'paso': return { el: <StepView id={arg} />, full: true, title: 'Paso' };
     case 'pieza': return { el: <PieceView key={arg} id={arg} />, full: true, title: 'Pieza' };
+    case 'piezas': return { el: <Pieces />, area: 'piezas', title: 'Piezas' };
+    case 'videos': return { el: <Videos />, area: 'videos', title: 'Vídeos' };
+    case 'mas': return { el: <More />, area: 'mas', title: 'Más' };
     case 'jam': return { el: <Jam />, area: 'jam', title: 'Jam' };
     case 'crear': return { el: <Create />, area: 'jam', title: 'Crear' };
     case 'entrenar': return { el: <Train />, area: 'entrenar', title: 'Entrenar' };
@@ -50,7 +56,10 @@ function resolve(r: string, started: boolean): Screen {
     default: return { el: <Missing />, area: 'hoy', title: 'No encontrada' };
   }
 }
-const NAV: [Area, string, string][] = [['hoy', 'Hoy', 'hoy'], ['ruta', 'Ruta', 'ruta'], ['jam', 'Jam', 'jam'], ['entrenar', 'Entrenar', 'entrenar'], ['biblioteca', 'Biblioteca', 'chuletas'], ['ajustes', 'Ajustes', 'ajustes']];
+const NAV: [Area, string, string][] = [['hoy', 'Hoy', 'hoy'], ['ruta', 'Ruta', 'ruta'], ['piezas', 'Piezas', 'piezas'], ['jam', 'Jam', 'jam'], ['videos', 'Vídeos', 'videos'], ['mas', 'Más', 'mas'], ['entrenar', 'Entrenar', 'entrenar'], ['biblioteca', 'Biblioteca', 'chuletas'], ['ajustes', 'Ajustes', 'ajustes']];
+
+/** En el móvil no caben todas: estas van dentro de «Más». */
+const INSIDE = new Set<Area>(['entrenar', 'biblioteca', 'ajustes']);
 
 function App() {
   const [error, reset] = useErrorBoundary(e => { console.error(e); stopAll() });
@@ -61,7 +70,7 @@ function App() {
   return <div class="app" data-full={!!s.full}>
     <a class="skip" href="#contenido" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('main')?.focus() }}>Ir al contenido</a>
     {!s.full && <nav class="nav" aria-label="Principal"><a class="brand" href="#hoy"><Logo /><span>Pianoodle</span></a>
-      {NAV.map(([a, n, to]) => <a key={a} href={'#' + to} aria-current={s.area === a ? 'page' : undefined}><Icon n={a} /><span>{n}</span></a>)}</nav>}
+      {NAV.map(([a, n, to]) => <a key={a} class={a === 'mas' ? 'more' : INSIDE.has(a) ? 'inside' : undefined} href={'#' + to} aria-current={s.area === a ? 'page' : undefined} data-has={a === 'mas' && !!s.area && INSIDE.has(s.area)}><Icon n={a} /><span>{n}</span></a>)}</nav>}
     <main tabIndex={-1}>{s.el}</main>
     <LevelPanel />
     <Toast />

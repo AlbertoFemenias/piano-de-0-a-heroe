@@ -42,7 +42,7 @@ describe('sesión de hoy', () => {
   });
   test('repasar un paso hecho no cambia por dónde vas', () => {
     const s = doneUpTo(6); replaceState({ ...s, last: 'curso1-4' }); completeStep('impro');
-    expect(state.value.last).toBe('curso1-4'); expect(nextStep(state.value)?.level.n).toBe(6);
+    expect(state.value.last).toBe('curso1-4'); expect(nextStep(state.value)?.level.n).toBe(7);
     saveTempo('impro', 60); saveTempo('impro', 50); expect(state.value.tempos.impro).toEqual({ last: 50, best: 60 });
   });
   test('después: calentar, novedad, entrenar y tocar por gusto', () => {
@@ -55,14 +55,14 @@ describe('sesión de hoy', () => {
     expect(b.map(i => i.id)).toEqual(a.map(i => i.id));
   });
   test('con toda la ruta hecha sigue habiendo sesión', () => {
-    const s = doneUpTo(18); expect(nextStep(s)).toBeNull();
+    const s = doneUpTo(21); expect(nextStep(s)).toBeNull();
     expect(sessionFor(s, '2026-01-05').map(i => i.role)).toEqual(['warmup', 'train', 'free']);
   });
   test('si empiezas más adelante, continúa desde ahí', () => {
     expect(nextStep({ ...blank(), last: pieceOf(LEVELS[4]).id })?.level.n).toBe(6);
   });
   test('el juego del día existe siempre', () => {
-    for (let l = 1; l <= 17; l++) for (let d = 1; d < 29; d++) { const g = gameFor(l, `2026-01-${String(d).padStart(2, '0')}`); expect(GAMES[g.game].levels[g.level]).toBeTruthy() }
+    for (let l = 1; l <= 20; l++) for (let d = 1; d < 29; d++) { const g = gameFor(l, `2026-01-${String(d).padStart(2, '0')}`); expect(GAMES[g.game].levels[g.level]).toBeTruthy() }
   });
 });
 

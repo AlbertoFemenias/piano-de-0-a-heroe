@@ -2,7 +2,7 @@
 
 https://albertofemenias.github.io/pianoodle/
 
-App web en español para aprender a improvisar y acompañar al piano, sin partituras: una ruta de 17 niveles, chuletas para el atril, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
+App web en español para aprender a improvisar y acompañar al piano, sin partituras: una ruta de 20 niveles, chuletas para el atril, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
 
 No necesita cuentas ni servidor. El progreso se guarda en el navegador, funciona sin conexión y se puede instalar.
 
@@ -38,9 +38,20 @@ TypeScript, Preact con signals y Vite. En producción solo viajan Preact y el c�
 ### Reglas que conviene respetar
 
 - **El `id` de cada paso no se cambia nunca**: es la clave con la que cada persona guarda su progreso.
-- **El último paso de un nivel es una pieza**: es lo que entra en el repertorio. Una prueba lo comprueba.
-- **Nada se usa antes de explicarse.** Los números romanos no se ven hasta el nivel 6. Como mucho, dos pasos seguidos sin tocar.
+- **El último paso de un nivel es una pieza.** Una prueba lo comprueba.
+- **Nada se usa antes de explicarse.** Los números romanos no se ven hasta el nivel que los explica. Como mucho, dos pasos seguidos sin tocar.
 - El estado se guarda en `localStorage`, en `piano-heroe.v2` (el nombre anterior de la app: no se cambia para no perder el progreso de nadie). `normalize()` completa los campos que falten y `fromLegacy()` trae el progreso del prototipo.
+
+- **En los textos, el número de un nivel se escribe `{n:id-de-un-paso}`** y se calcula solo.
+- Al cambiar el orden de la ruta, sube `ROUTE` en `store.ts`.
+
+### Añadir un vídeo
+
+Una ficha más en `src/content/videos.json`: `yt` es lo que va detrás de `v=` en la dirección, `ready` el paso desde el que se sigue bien y `steps` los pasos donde se practica. Esos pasos enlazan solos con el vídeo.
+
+### Añadir una pieza
+
+En `src/content/pieces.ts`: sus acordes, el paso donde se aprenden y sus partes. Qué técnicas pide cada parte se deduce de los patrones que usa.
 
 ### El reproductor
 

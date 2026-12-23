@@ -426,7 +426,7 @@ export const RIGHT: Record<string, Pattern> = {
     }
   },
   drone: {
-    n: 'Mano quieta (5–1–9 de la tónica)',
+    n: 'Mano quieta',
     f: c => {
       const t = c.seq.key.pc,
         a = above(mod(t + 7, 12), 63),
