@@ -26,6 +26,7 @@ const LEFT_AT: Record<string, () => Lesson> = {
 };
 const RIGHT_AT: Record<string, () => Lesson> = {
   redonda: () => S('curso2-0'), bloque: () => S('curso2-1'), drone: () => S('quieta'), drone8: () => S('quieta8'), corch: () => S('texcorch'), partido: () => S('texpartido'),
+  alterna: () => S('texalterna'), vaiven: () => S('vaivenpop'), balancin: () => S('balancin'), circulo: () => S('tresillos'), tresillos: () => S('tresillos'), rebote: () => S('rebote'),
   arpeg: () => S('texarpeg'), sinc: () => S('sincopa'), cont: () => S('contra'), b24: () => S('rockp'), impro: () => S('escalas'), tres: () => S('curso1-3'), q5: () => S('curso1-5'),
   ter: () => S('curso1-6'), imp5: () => S('curso1-7'), roll: () => S('formabaja'), sus2f: () => S('curso2-3'), sus2r: () => S('curso2-4'), turn: () => S('curso2-5'), hop: () => S('curso2-6'),
   respira: () => S('respira'), respirap: () => S('respirap'), ancla: () => S('ancla'), anclarp: () => S('ancla'), puente: () => S('puente'), espejo: () => S('espejo'),
@@ -145,7 +146,7 @@ export const SHEETS: Sheet[] = [
   {
     id: 'andaluza', title: 'Cadencia andaluza', mood: 'Baja cuatro escalones y suena a flamenco', level: S('andalu').level, base: { prog: 'andaluza', key: 9, bpm: 96 }, end: 'i',
     basics: [{ lh: 'red', rh: 'redonda', tip: 'La menor, Sol, Fa y Mi. El último es mayor: lleva Sol♯.' }, { lh: 'oct', rh: 'bloque', tip: 'Con pulso y sin pedal.' }],
-    more: [{ lh: 'oct', rh: 'rumba', tip: 'El ritmo de rumba en la derecha.' }, { lh: 'tresillo', rh: 'redonda', tip: 'El tresillo le va de maravilla.' }, { lh: 'balada', rh: 'arpeg', tip: 'Versión lenta, como una guitarra.' }],
+    more: [{ lh: 'oct', rh: 'rumba', tip: 'El ritmo de rumba en la derecha.' }, { lh: 'tresillo', rh: 'redonda', tip: 'El ritmo 3+3+2 le va de maravilla.' }, { lh: 'balada', rh: 'arpeg', tip: 'Versión lenta, como una guitarra.' }],
     extras: [GRACE, { rh: 'trem', tip: 'Trémolo en Mi, para sostener la tensión.' }, CARR],
     plan: [part('Intro', 'balada', 'arpeg', 1, 'Libre, como un toque de guitarra.'), part('Rumba', 'oct', 'rumba', 2, 'Entra el ritmo.'), part('Llama', 'tresillo', 'redonda', 1, 'Baja la derecha y manda el bajo.'), part('Rumba 2', 'oct', 'rumba', 2, 'Con notas de adorno.', { fl: ['grace'] })]
   },

@@ -172,10 +172,11 @@
    {"p": "En el blues y el jazz, las dos corcheas de cada pulso no duran igual: la primera es larga y la segunda, corta (_tuum-ta, tuum-ta_). Eso es el **swing**. Se aprende escuchando, más que contando."},
    {"ex": [{"l": "Blues con swing", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}}]},
    {"h": "El tresillo"},
-   {
-    "p": "En el pop y en la música latina, el **tresillo** reparte las ocho corcheas del compás en 3+3+2: tres golpes, en el 1, en el «2y» y en el 4. Ojo: en teoría musical «tresillo» también significa tres notas iguales en el espacio de dos."
-   },
-   {"ex": [{"l": "Tresillo 3+3+2", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]}
+   {"p": "Un **tresillo** parte el pulso en **tres notas iguales**, donde normalmente caben dos corcheas. Se cuenta «1-la-li, 2-la-li». El pulso no cambia: solo caben más notas dentro."},
+   {"ex": [{"l": "Corcheas", "k": "music", "cfg": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "red", "rh": "circulo", "bpm": 76}}, {"l": "Tresillos", "k": "music", "cfg": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "red", "rh": "tresillos", "bpm": 76}}]},
+   {"h": "El ritmo 3+3+2"},
+   {"p": "En el pop y en la música latina, las ocho corcheas del compás se reparten mucho en **3+3+2**: tres golpes, en el 1, en el «2y» y en el 4. En la música latina a este ritmo también se le llama «tresillo», aunque no tenga que ver con el anterior."},
+   {"ex": [{"l": "Ritmo 3+3+2", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]}
   ]
  },
  {
@@ -587,7 +588,7 @@
   "id": "improvisar",
   "title": "Improvisar",
   "summary": "Ideas sencillas para inventar melodías que suenen bien sobre cualquier progresión.",
-  "level": 17,
+  "level": 18,
   "body": [
    {"p": "Improvisar no es tocar notas al azar: es elegir pocas notas seguras y jugar con el ritmo. Estas ideas funcionan desde el primer día:"},
    {
@@ -629,7 +630,7 @@
   "id": "cuatro",
   "title": "Acordes de cuatro notas y otros colores",
   "summary": "Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.",
-  "level": 20,
+  "level": 21,
   "body": [
    {
     "p": "Si apilas una tercera más sobre la tríada salen los acordes de **séptima**, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:"
@@ -685,7 +686,7 @@
   "id": "progresiones",
   "title": "Progresiones que funcionan",
   "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
-  "level": 21,
+  "level": 22,
   "body": [
    {
     "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"

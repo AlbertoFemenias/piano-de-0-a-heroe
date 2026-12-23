@@ -2,7 +2,7 @@
  * Patrones de acompañamiento. Cada uno recibe el contexto de un acorde y devuelve
  * eventos en pulsos: ev(inicio, duración, notas, intensidad).
  */
-import { above, degreeBase, mod, range, type Tone } from './theory';
+import { above, stack, degreeBase, mod, range, type Tone } from './theory';
 import type { SeqChord, Sequence } from './sequence';
 
 export interface Ev {
@@ -83,7 +83,7 @@ export const LEFT: Record<string, Pattern> = {
     n: 'Bajo y acorde',
     f: c => [ev(0, 0.9, [c.B], 0.8), ev(1, 0.5, c.LC, 0.5), ev(2, 0.9, [c.B2], 0.72), ev(3, 0.5, c.LC, 0.5)]
   },
-  tresillo: { n: 'Tresillo 3+3+2', f: c => [ev(0, 1.4, [c.B], 0.85), ev(1.5, 1.4, [c.P5], 0.7), ev(3, 1, [c.O], 0.75)] },
+  tresillo: { n: 'Ritmo 3+3+2', f: c => [ev(0, 1.4, [c.B], 0.85), ev(1.5, 1.4, [c.P5], 0.7), ev(3, 1, [c.O], 0.75)] },
   boogie: {
     n: 'Boogie-woogie',
     f: c => [0, c.t3i, 7, 9, 10, 9, 7, c.t3i].map((o, i) => ev(i * 0.5, 0.48, [c.B + o], i % 2 ? 0.58 : 0.78))
@@ -477,6 +477,34 @@ export const RIGHT: Record<string, Pattern> = {
     f: c => {
       const down = c.V.slice(-3).reverse();
       return range(7).map(i => ev(i * 0.5, i === 6 ? 1 : 0.5, [down[i % down.length]], i % 3 ? 0.48 : 0.62));
+    }
+  },
+  tresillos: {
+    n: 'Tresillos de arriba abajo',
+    f: c => {
+      const down = c.V.slice(-3).reverse();
+      return range(12).map(i => ev(i / 3, 1 / 3, [down[i % 3]], i % 3 ? 0.42 : 0.6));
+    }
+  },
+  alterna: {
+    n: 'Dos notas que se turnan (1–3)',
+    f: c => {
+      const r = above(c.chord.tn[0].pc, 59), t = above(c.chord.tn[1].pc, r);
+      return range(8).map(i => ev(i * 0.5, 0.5, [i % 2 ? t : r], i % 2 ? 0.44 : 0.56));
+    }
+  },
+  balancin: {
+    n: 'Balancín: 3.ª arriba, 5.ª abajo',
+    f: c => {
+      const lo = above(c.chord.tn[2].pc, 59), hi = above(c.chord.tn[1].pc, lo);
+      return range(8).map(i => ev(i * 0.5, 0.5, [i % 2 ? lo : hi], i % 2 ? 0.42 : 0.58));
+    }
+  },
+  rebote: {
+    n: 'Rebote: baja y salta a la octava',
+    f: c => {
+      const [r, t, f] = stack(c.chord.tn.slice(0, 3).map(x => x.pc), 60);
+      return [ev(0, 0.5, [f], 0.58), ev(0.5, 0.5, [t], 0.46), ev(1, 0.5, [r], 0.5), ev(1.5, 1, [r + 12], 0.64), ev(2.5, 0.5, [f], 0.48), ev(3, 0.5, [t], 0.46), ev(3.5, 0.5, [r], 0.44)];
     }
   },
   escalonR: {

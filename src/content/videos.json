@@ -72,5 +72,32 @@
   "ready": "respira",
   "steps": ["respira0", "respira", "respirap", "ancla", "puente", "respirapz", "espejo"],
   "piece": "respirapz"
+ },
+ {
+  "yt": "4zSxgQtPVVg",
+  "title": "Cinco dibujos para la mano derecha",
+  "original": "5 Easy Piano Chord Patterns That Turn Beginners into Pro's",
+  "author": "Birds Piano Academy",
+  "lang": "inglés",
+  "about": "Los mismos cuatro acordes con cinco dibujos distintos, del más fácil al más vistoso. Están repartidos por la ruta y se juntan en la pieza «Marea».",
+  "learn": [
+   "Dos notas que se turnan",
+   "El dibujo de las baladas",
+   "Tresillos que giran",
+   "El balancín con inversiones",
+   "El rebote a la octava"
+  ],
+  "ready": "texalterna",
+  "steps": [
+   "texalterna",
+   "vaivenpop",
+   "balancin",
+   "tres0",
+   "tresillos",
+   "tresdos",
+   "rebote",
+   "mareap"
+  ],
+  "piece": "mareap"
  }
 ]

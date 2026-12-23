@@ -91,7 +91,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, W, H);
       if (H > 8) {
-        const ppb = Math.max(44, H / (seq.meter === 6 ? 7 : 5.5)), beats = H / ppb, y = (beat: number) => H - (beat - g) * ppb;
+        const ppb = Math.max(44, H / (seq.meter === 6 ? 7 : seq.chords.some(x => x.rhp === 'tresillos') ? 3.8 : 5.5)), beats = H / ppb, y = (beat: number) => H - (beat - g) * ppb;
         c.fillStyle = 'rgba(255,255,255,.055)';
         for (const k of geo.values()) if (k.black) c.fillRect(k.x * W / 100, 0, k.w * W / 100, H);
         for (const [m, k] of geo) if (mod(m, 12) === 0) c.fillStyle = m === 60 ? 'rgba(255,107,127,.75)' : 'rgba(255,255,255,.13)', c.fillRect(Math.round(k.x * W / 100), 0, 1, H);
@@ -133,8 +133,10 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
               c.font = `700 ${Math.min(13, w * .62)}px ${font}`;
               if (c.measureText(n.label).width < w + 1 && w > 13) { c.globalAlpha = 1; c.fillStyle = '#2a0a16'; c.textAlign = 'center'; c.fillText(n.label, x + w / 2, bottom - 5); c.textAlign = 'left' }
             }
-            if (fingers && own && n.f && w > 11 && s > g - .02 && h > (w > 20 ? 34 : 30)) {
-              const r = Math.min(9, w / 2 - 1), cy = bottom - 27;
+            // En una nota corta el dedo no cabe dentro: va justo encima, si la misma tecla no vuelve a sonar enseguida.
+            const inside = h > (w > 20 ? 34 : 30);
+            if (fingers && own && n.f && w > 11 && s > g - .02 && (inside || !ns.some(o => o !== n && o.m === n.m && Math.abs(o.t - n.t) < n.s + 22 / ppb))) {
+              const r = Math.min(9, w / 2 - 1), cy = inside ? bottom - 27 : top - r - 1;
               c.globalAlpha = 1; c.fillStyle = '#2a0a16'; c.beginPath(); c.arc(x + w / 2, cy, r, 0, 7); c.fill();
               c.fillStyle = '#fff'; c.font = `700 ${r * 1.45}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n.f), x + w / 2, cy + .5); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
             }

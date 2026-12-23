@@ -38,6 +38,7 @@ export const PIECES: Piece[] = [
   route('curso2-9', 'Cuatro acordes con todos los adornos', 'Para lucirse', 'curso2-0'),
   route('respirapz', 'Acordes que respiran', 'Lenta y emotiva, con solo tres acordes', 'curso2-0'),
   route('baladainv', 'La balada sin saltos', 'La misma balada, con la mano quieta', 'posiciones'),
+  route('mareap', 'Marea', 'Lam – Fa – Do – Sol girando en tresillos', 'posiciones'),
   sheet('rock', 'Rock clásico en Sol', 'Tres acordes y mucha energía', 'posiciones'),
   sheet('blues', 'Blues de doce compases', 'Con tu propio solo en medio', 'sept7'),
   sheet('canon', 'Canon', 'Ocho acordes que siempre emocionan', 'posiciones'),

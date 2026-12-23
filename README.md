@@ -2,7 +2,7 @@
 
 https://albertofemenias.github.io/pianoodle/
 
-App web en español para aprender a improvisar y acompañar al piano, sin partituras: una ruta de 23 niveles, chuletas para el atril, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
+App web en español para aprender a improvisar y acompañar al piano, sin partituras: una ruta de 24 niveles, chuletas para el atril, una sesión distinta cada día, una jam que explica lo que suena, juegos de oído, acordes y ritmo, y una biblioteca de teoría que se oye.
 
 No necesita cuentas ni servidor. El progreso se guarda en el navegador, funciona sin conexión y se puede instalar.
 
@@ -74,4 +74,4 @@ git add -A && git commit && git push
 
 - Piano: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3), de Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recortado y recodificado.
 - Letra: [Gabarito](https://github.com/naipefoundry/gabarito) y [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), licencia OFL.
-- Varios patrones y las piezas de los niveles 3, 4, 12, 14 y 15 parten de lecciones de Birds Piano Academy, enlazadas en la Biblioteca.
+- Varios patrones y las piezas de los niveles «Los mismos acordes, otra música», «La izquierda en quintas», «Más adornos», «Acordes de paso» y «Tresillos y rebotes» parten de lecciones de Birds Piano Academy, enlazadas en la Biblioteca.

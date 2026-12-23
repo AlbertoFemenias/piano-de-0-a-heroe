@@ -185,7 +185,7 @@
     {"lab": "Intro", "lh": "oct", "rh": "bloque", "n": 1, "t": "Octavas y acordes en negras para marcar el pulso."},
     {"lab": "A", "lh": "oct8", "rh": "corch", "n": 2, "t": "Octavas en corcheas y acordes en corcheas: el motor del rock."},
     {"lab": "B", "lh": "rock56", "rh": "corch", "n": 2, "t": "El bajo 5–6 del rock and roll y un cromático para cambiar de acorde.", "fl": ["crom"]},
-    {"lab": "C", "lh": "tresillo", "rh": "sinc", "n": 2, "t": "Tresillo 3+3+2 abajo y síncopa arriba: más bailable."}
+    {"lab": "C", "lh": "tresillo", "rh": "sinc", "n": 2, "t": "Ritmo 3+3+2 abajo y síncopa arriba: más bailable."}
    ],
    "end": "I",
    "drums": "rock"
@@ -226,7 +226,7 @@
    "rh": "redonda",
    "arr": [
     {"lab": "A", "lh": "oct", "rh": "rumba", "n": 2, "t": "Octavas y el rasgueo de rumba en la derecha: fuerte en el 1, el «2y» y el 4."},
-    {"lab": "B", "lh": "tresillo", "rh": "rumba", "n": 2, "t": "El bajo pasa a tresillo y empuja más."},
+    {"lab": "B", "lh": "tresillo", "rh": "rumba", "n": 2, "t": "El bajo pasa a 3+3+2 y empuja más."},
     {"lab": "C", "lh": "oct", "rh": "sinc", "n": 2, "t": "Síncopa y notas de adorno que resbalan al acorde.", "fl": ["grace"]}
    ],
    "end": "i",

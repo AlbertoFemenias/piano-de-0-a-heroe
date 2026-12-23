@@ -245,14 +245,27 @@
      "body": [
       {"p": "Los mismos cuatro acordes, Do – Lam – Fa – Sol, tocados de dos maneras. Primero todo igual; después, cambiando la forma de tocarlos en cada vuelta."},
       {"ex": [{"l": "Todo igual", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "arr": [{"lab": "Todo igual", "lh": "red", "rh": "bloque", "n": 3, "t": "Siempre lo mismo."}]}}, {"l": "Cambiando", "k": "music", "cfg": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "arr": [{"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 1, "t": "Suave."}, {"lab": "Sube", "lh": "red", "rh": "partido", "n": 1, "t": "Más movimiento."}, {"lab": "Estribillo", "lh": "red", "rh": "corch", "n": 1, "t": "Con fuerza."}]}}]},
-      {"p": "No hay ni un acorde nuevo. Lo único que cambia es **en qué orden y con cuánta fuerza** tocas las mismas notas. A cada manera la llamamos **técnica**, y en este nivel aprendes tres."}
+      {"p": "No hay ni un acorde nuevo. Lo único que cambia es **en qué orden y con cuánta fuerza** tocas las mismas notas. A cada manera la llamamos **técnica**, y en este nivel aprendes cuatro."}
      ],
      "goal": "Escucha las dos versiones y di en qué momento cambia la segunda."
     },
     {
+     "id": "texalterna",
+     "kind": "play",
+     "title": "Técnica 1: dos notas que se turnan",
+     "body": [
+      {"p": "La más fácil de todas. Del acorde, olvida la nota de arriba y alterna las otras dos: **abajo, en medio, abajo, en medio**. En Do: **Do, Mi, Do, Mi**… Cuenta «1 y 2 y 3 y 4 y»: el pulgar cae en el número y el 3 en la «y»."},
+      {"p": "Con solo dos notas ya se oye si el acorde es mayor o menor. Tócalas unidas, sin huecos al cambiar de acorde."}
+     ],
+     "goal": "Dos vueltas sin que se note el cambio de acorde.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "uno", "rh": "alterna", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "texpartido",
      "kind": "play",
-     "title": "Técnica 1: el acorde partido",
+     "title": "Técnica 2: el acorde partido",
      "body": [
       {"p": "En vez de tocar las tres notas a la vez, repártelas: el **pulgar** en el pulso y las **otras dos juntas** en la «y». En Do: **Do, Mi+Sol, Do, Mi+Sol**… Cuenta «1 y 2 y 3 y 4 y»."},
       {"p": "La mano no cambia de sitio: es la misma forma que ya conoces."}
@@ -266,7 +279,7 @@
     {
      "id": "texarpeg",
      "kind": "play",
-     "title": "Técnica 2: el arpegio",
+     "title": "Técnica 3: el arpegio",
      "body": [
       {"p": "Ahora las notas, de una en una: suben y bajan como una ola. En Do: **Do, Mi, Sol, Do agudo, Sol, Mi, Do, Mi**, con los dedos 1, 2, 3 y 5. La mano se abre un poco para llegar a la octava."},
       {"p": "Es la técnica tranquila: tócala flojito y, si tienes pedal, písalo y cámbialo con cada acorde."}
@@ -279,7 +292,7 @@
     {
      "id": "texcorch",
      "kind": "play",
-     "title": "Técnica 3: corcheas con fuerza",
+     "title": "Técnica 4: corcheas con fuerza",
      "body": [
       {"p": "Vuelve al acorde entero, pero ocho veces por compás: «1 y 2 y 3 y 4 y». Los números, más fuertes; las «y», más flojas. Mueve la muñeca, no los dedos."},
       {"p": "Es la técnica del estribillo: la que llena."}
@@ -294,11 +307,11 @@
      "kind": "piece",
      "title": "Tu pieza: estrofa y estribillo",
      "body": [
-      {"p": "Una pieza entera con lo que ya sabes: **Intro** con acordes largos → **Estrofa** en arpegio, suave → **Sube** con el acorde partido → **Estribillo** en corcheas, fuerte → **Final** otra vez con acordes largos."},
+      {"p": "Una pieza entera con lo que ya sabes: **Intro** con dos notas que se turnan → **Estrofa** en arpegio, suave → **Sube** con el acorde partido → **Estribillo** en corcheas, fuerte → **Final** con acordes largos."},
       {"p": "El contraste es el truco: cuanto más suave la estrofa, más grande parece el estribillo."}
      ],
      "goal": "La pieza entera tocando tú la derecha. Cuando te salga, con las dos manos.",
-     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "redonda", "bpm": 80, "end": "I", "arr": [{"lab": "Intro", "lh": "red", "rh": "redonda", "n": 1, "t": "Acordes largos, sin prisa."}, {"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 2, "t": "En arpegio, suave."}, {"lab": "Sube", "lh": "red", "rh": "partido", "n": 1, "t": "Acorde partido: empieza a crecer."}, {"lab": "Estribillo", "lh": "red", "rh": "corch", "n": 2, "t": "Corcheas, con fuerza."}, {"lab": "Final", "lh": "red", "rh": "redonda", "n": 1, "t": "Vuelve la calma."}]},
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "redonda", "bpm": 80, "end": "I", "arr": [{"lab": "Intro", "lh": "uno", "rh": "alterna", "n": 1, "t": "Dos notas que se turnan, sin prisa."}, {"lab": "Estrofa", "lh": "red", "rh": "arpeg", "n": 2, "t": "En arpegio, suave."}, {"lab": "Sube", "lh": "red", "rh": "partido", "n": 1, "t": "Acorde partido: empieza a crecer."}, {"lab": "Estribillo", "lh": "red", "rh": "corch", "n": 2, "t": "Corcheas, con fuerza."}, {"lab": "Final", "lh": "red", "rh": "redonda", "n": 1, "t": "Vuelve la calma."}]},
      "you": "R",
      "speed": 0.8
     }
@@ -598,14 +611,27 @@
      "quiz": {"game": "nombra", "level": "A", "n": 5}
     },
     {
+     "id": "vaivenpop",
+     "kind": "play",
+     "title": "El dibujo de las baladas",
+     "body": [
+      {"p": "Las mismas tres notas de cada acorde, en un orden que has oído mil veces: **en medio, abajo, arriba, abajo**, y otra vez. En Do: **Mi, Do, Sol, Do**. Dedos 3, 1, 5, 1: el pulgar vuelve siempre a casa."},
+      {"p": "Es un dibujo como el de Someone Like You, aquí en corcheas para aprenderlo con calma."}
+     ],
+     "goal": "Dos vueltas seguidas, unidas y con las notas igual de largas.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "uno", "rh": "vaiven", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "balada",
      "kind": "piece",
      "title": "Tu balada, cantando encima",
      "body": [
-      {"p": "La balada, con estrofa y estribillo: acorde partido en la estrofa y negras firmes en el estribillo. La izquierda toca la fundamental con su octava. Tararea o canta una melodía encima: ya estás acompañando."}
+      {"p": "La balada, con estrofa y estribillo: el dibujo de las baladas en la estrofa y negras firmes en el estribillo. La izquierda toca una sola nota en la estrofa y añade su octava en el estribillo. Tararea o canta una melodía encima: ya estás acompañando."}
      ],
      "goal": "La balada entera, dos veces. Prueba también a empezar en Lam: suena épica.",
-     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "end": "I", "arr": [{"lab": "Estrofa", "lh": "red", "rh": "partido", "n": 2, "t": "Acorde partido, suave."}, {"lab": "Estribillo", "lh": "red", "rh": "bloque", "n": 2, "t": "Negras firmes."}]},
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 80, "end": "I", "arr": [{"lab": "Estrofa", "lh": "uno", "rh": "vaiven", "n": 2, "t": "El dibujo de las baladas, suave."}, {"lab": "Estribillo", "lh": "red", "rh": "bloque", "n": 2, "t": "Negras firmes."}]},
      "you": "both",
      "speed": 0.8
     }
@@ -625,7 +651,7 @@
      "title": "Ocho izquierdas",
      "body": [
       {"p": "Estos son los patrones de izquierda más usados, todos sobre los mismos cuatro acordes salvo los dos últimos. No tienes que aprenderlos todos: escucha y quédate con tus favoritos para más adelante."},
-      {"li": [{"t": "**Notas largas.** La fundamental al empezar cada acorde.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]}, {"t": "**Octavas pulsadas.** Fundamental y octava en los tiempos 1 y 3.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "redonda", "bpm": 84}}]}, {"t": "**Balada 1–5–8.** Fundamental, quinta y octava en corcheas.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76}}]}, {"t": "**Bajo Alberti.** Fundamental, quinta, tercera, quinta: el acompañamiento de Mozart.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "alberti", "rh": "redonda", "bpm": 76}}]}, {"t": "**Bajo y acorde.** Ragtime y country.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oompa", "rh": "none", "bpm": 100}}]}, {"t": "**Tresillo 3+3+2.** Pop actual y música latina.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]}, {"t": "**Boogie-woogie.** El motor del rock and roll.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}}]}, {"t": "**Bajo caminante.** Jazz y soul.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "jazz", "key": 0, "lh": "walk", "rh": "redonda", "bpm": 92, "swing": 0.33}}]}]},
+      {"li": [{"t": "**Notas largas.** La fundamental al empezar cada acorde.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "red", "rh": "redonda", "bpm": 84}}]}, {"t": "**Octavas pulsadas.** Fundamental y octava en los tiempos 1 y 3.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oct", "rh": "redonda", "bpm": 84}}]}, {"t": "**Balada 1–5–8.** Fundamental, quinta y octava en corcheas.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "balada", "rh": "redonda", "bpm": 76}}]}, {"t": "**Bajo Alberti.** Fundamental, quinta, tercera, quinta: el acompañamiento de Mozart.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "alberti", "rh": "redonda", "bpm": 76}}]}, {"t": "**Bajo y acorde.** Ragtime y country.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "oompa", "rh": "none", "bpm": 100}}]}, {"t": "**Ritmo 3+3+2.** Pop actual y música latina.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "pop4", "key": 0, "lh": "tresillo", "rh": "redonda", "bpm": 96}}]}, {"t": "**Boogie-woogie.** El motor del rock and roll.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "blues", "key": 0, "lh": "boogie", "rh": "none", "bpm": 104, "swing": 0.33}}]}, {"t": "**Bajo caminante.** Jazz y soul.", "ex": [{"l": "Escuchar", "k": "music", "cfg": {"prog": "jazz", "key": 0, "lh": "walk", "rh": "redonda", "bpm": 92, "swing": 0.33}}]}]},
       {"p": "En este nivel vamos a por la más útil: la 1–5–8."}
      ],
      "goal": "Escucha las ocho y elige tu favorita.",
@@ -964,6 +990,19 @@
      "quiz": {"game": "nombra", "level": "B", "n": 5}
     },
     {
+     "id": "balancin",
+     "kind": "play",
+     "title": "El balancín: la 2.ª inversión sin la nota de en medio",
+     "body": [
+      {"p": "Pon el acorde en 2.ª inversión y **quita la nota de en medio**, que es la fundamental: ya la toca la izquierda. Quedan dos notas, y las balanceas: **arriba, abajo, arriba, abajo**."},
+      {"p": "En Do (Sol–Do–Mi): **Mi, Sol, Mi, Sol**. En Sol: **Si, Re**. En Lam: **Do, Mi**. En Fa: **La, Do**. Meñique arriba y pulgar abajo; la forma de la mano casi no cambia, solo la desplazas."}
+     ],
+     "goal": "Dos vueltas dejando que la nota de arriba suene como una melodía.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "balancin", "bpm": 80},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "reglaoro",
      "kind": "learn",
      "title": "La regla de oro",
@@ -1095,7 +1134,7 @@
     {
      "id": "tresillo",
      "kind": "play",
-     "title": "El tresillo: 3+3+2",
+     "title": "El ritmo 3+3+2",
      "body": [
       {"p": "Empieza el ritmo por la izquierda. Tres golpes que reparten el compás en 3+3+2: fundamental, quinta y octava. Es el ritmo del pop actual y de la música latina. Cuenta y toca en lo marcado: **1** y 2 **y** 3 y **4** y."},
       {"p": "Va sobre la progresión épica, la del nivel {n:quietap}: **Lam – Fa – Do – Sol**."}
@@ -1156,6 +1195,80 @@
   },
   {
    "n": 16,
+   "block": 2,
+   "title": "Tresillos y rebotes",
+   "hook": "Los acordes de siempre empiezan a girar. Aprendes a meter tres notas en un pulso y un dibujo que baja y salta: dos maneras de sonar grande con muy poco.",
+   "outcome": "Marea, una pieza que crece con cinco dibujos distintos",
+   "piece": "Marea",
+   "steps": [
+    {
+     "id": "tres0",
+     "kind": "listen",
+     "title": "Dos por pulso, tres por pulso",
+     "body": [
+      {"p": "Hasta ahora has partido cada pulso en dos: «1 y 2 y». También se puede partir en **tres notas iguales**: eso es un **tresillo**. Escucha los mismos acordes de las dos maneras, al mismo tempo:"},
+      {"ex": [{"l": "En dos: corcheas", "k": "music", "cfg": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "red", "rh": "circulo", "bpm": 76}}, {"l": "En tres: tresillos", "k": "music", "cfg": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "red", "rh": "tresillos", "bpm": 76}}]},
+      {"p": "Se cuentan **«1-la-li, 2-la-li, 3-la-li, 4-la-li»**. Las tres sílabas duran lo mismo y el pulso no se acelera: solo caben más notas dentro."}
+     ],
+     "goal": "Marca el pulso con el pie y di «1-la-li, 2-la-li» encima de la segunda versión.",
+     "theory": "ritmo"
+    },
+    {
+     "id": "tresillos",
+     "kind": "play",
+     "title": "Tresillos: el acorde que gira",
+     "body": [
+      {"p": "Rompe el acorde de arriba abajo, una vuelta por pulso: **arriba, en medio, abajo**. En Lam: **Do, La, Mi**, cuatro veces. Apoya un poco la primera de cada tres: es la que cae en el pulso."},
+      {"p": "Son las cuatro formas del nivel {n:baladainv}: **Lam (Mi–La–Do), Fa (Fa–La–Do), Do (Mi–Sol–Do) y Sol (Re–Sol–Si)**. Tócalas antes como acordes enteros y después hazlas girar. El Do de arriba se queda quieto en tres de los cuatro acordes."}
+     ],
+     "goal": "Dos vueltas en Lenta contando «1-la-li» en voz alta.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "red", "rh": "tresillos", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "tresdos",
+     "kind": "play",
+     "title": "Tresillos con las dos manos",
+     "body": [
+      {"p": "Tú las dos. La izquierda solo toca una nota larga al empezar cada acorde: **La, Fa, Do y Sol**. Cae justo con la primera nota de la derecha."},
+      {"p": "Si la derecha se frena al cambiar de acorde, toca solo Lam y Fa, ida y vuelta, hasta que no se note."}
+     ],
+     "goal": "Dos vueltas con las dos manos sin que el pulso se mueva.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "uno", "rh": "tresillos", "bpm": 69},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "rebote",
+     "kind": "play",
+     "title": "El rebote: baja y salta a la octava",
+     "body": [
+      {"p": "Vuelven las corcheas. Abre la mano sobre el acorde y su octava, dedos 1-2-3-5, y toca: **5.ª, 3.ª, fundamental, salto a la octava**… y otra vez **5.ª, 3.ª, fundamental**. En Lam: **Mi, Do, La, La agudo, Mi, Do, La**."},
+      {"p": "La nota del salto entra en la «y» del 2 y **se queda sonando durante el 3**: ahí no tocas nada. Cuenta «1 y 2 **Y** (3) y 4 y». Si no llegas a la octava, suelta el pulgar antes de saltar: el pedal lo disimula."}
+     ],
+     "goal": "Dos vueltas sin tocar nada en el 3.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "uno", "rh": "rebote", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "mareap",
+     "kind": "piece",
+     "title": "Tu pieza: Marea",
+     "body": [
+      {"p": "Cinco dibujos distintos sobre los cuatro acordes épicos, **Lam – Fa – Do – Sol**: **Intro** con dos notas → **Sube la marea** en tresillos → **Remanso** con el balancín → **Rebotes**, con la izquierda en una sola nota → **Marea alta**, tresillos otra vez y con octavas en la izquierda. Termina en Lam."},
+      {"p": "Entre los tresillos y las corcheas el pulso no cambia: márcalo con el pie en los cambios de parte."}
+     ],
+     "goal": "La pieza entera tocando tú la derecha; después, con las dos manos. Si te sale, la tienes en Piezas para aprenderla por partes.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "red", "rh": "tresillos", "bpm": 76, "end": "vi", "arr": [{"lab": "Intro", "lh": "uno", "rh": "alterna", "n": 1, "t": "Dos notas que se turnan. Casi nada."}, {"lab": "Sube la marea", "lh": "red", "rh": "tresillos", "n": 2, "t": "Entran los tresillos, suaves."}, {"lab": "Remanso", "lh": "oct", "rh": "balancin", "n": 1, "t": "El balancín: respira."}, {"lab": "Rebotes", "lh": "uno", "rh": "rebote", "n": 2, "t": "La mano se abre y la nota de arriba canta."}, {"lab": "Marea alta", "lh": "oct", "rh": "tresillos", "n": 2, "t": "Vuelven los tresillos, con octavas y con fuerza."}]},
+     "you": "R",
+     "speed": 0.8
+    }
+   ]
+  },
+  {
+   "n": 17,
    "block": 2,
    "title": "El blues y la séptima",
    "hook": "Doce compases, tres acordes y una nota extra que les da el sabor del blues: la base del rock and roll.",
@@ -1226,7 +1339,7 @@
    ]
   },
   {
-   "n": 17,
+   "n": 18,
    "block": 2,
    "title": "Improvisar: escalas que no fallan",
    "hook": "Con cinco o seis notas bien elegidas puedes inventar melodías encima de cualquier base. Empiezas sobre la balada y terminas sobre el blues.",
@@ -1285,7 +1398,7 @@
    ]
   },
   {
-   "n": 18,
+   "n": 19,
    "block": 2,
    "title": "Termina tu pieza ambiental",
    "hook": "Vuelves a la pieza del nivel {n:curso1-4} con capas nuevas y una parte en la que la melodía la inventas tú.",
@@ -1355,7 +1468,7 @@
    ]
   },
   {
-   "n": 19,
+   "n": 20,
    "block": 3,
    "title": "Adornos de pianista: roces, cascadas y bajo",
    "hook": "Tres adornos que valen para cualquier canción y que ya no dependen de la posición de la mano: uno para la derecha, uno para el final de la vuelta y uno para la izquierda.",
@@ -1428,7 +1541,7 @@
    ]
   },
   {
-   "n": 20,
+   "n": 21,
    "block": 3,
    "title": "Color: séptimas y sus",
    "hook": "Añadir una sola nota convierte acordes sencillos en sonido de jazz, de lo-fi o de pop moderno.",
@@ -1509,7 +1622,7 @@
    ]
   },
   {
-   "n": 21,
+   "n": 22,
    "block": 3,
    "title": "Acordes de paso con aire de góspel",
    "hook": "Los dos acordes de paso que más empujan: el disminuido y el dominante. Un cambio normal pasa a sonar a góspel.",
@@ -1568,7 +1681,7 @@
    ]
   },
   {
-   "n": 22,
+   "n": 23,
    "block": 3,
    "title": "Acordes prestados y flamenco",
    "hook": "Acordes de fuera de la tonalidad que ponen la piel de gallina, y el sonido más español del piano.",
@@ -1637,7 +1750,7 @@
      "kind": "piece",
      "title": "Tu rumba con la andaluza",
      "body": [
-      {"p": "La escalera andaluza con ritmo de rumba. Los golpes fuertes van en 3+3+2, como el tresillo del nivel {n:sincopap}; los demás, flojitos, casi rozando las teclas."}
+      {"p": "La escalera andaluza con ritmo de rumba. Los golpes fuertes van en 3+3+2, como en el nivel {n:sincopap}; los demás, flojitos, casi rozando las teclas."}
      ],
      "goal": "Dos vueltas contando «UNO y dos Y tres y CUA-tro y».",
      "music": {"prog": "andaluza", "key": 9, "lh": "oct", "rh": "rumba", "bpm": 104},
@@ -1647,7 +1760,7 @@
    ]
   },
   {
-   "n": 23,
+   "n": 24,
    "block": 3,
    "title": "Tu propia música",
    "hook": "Escuchas las progresiones más famosas, eliges los ingredientes y creas tu propia canción.",

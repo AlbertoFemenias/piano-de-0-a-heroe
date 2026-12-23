@@ -17,8 +17,8 @@ function valid(cfg: MusicConfig, where: string) {
 const texts = (o: unknown): string[] => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(texts) : []);
 
 describe('contenido', () => {
-  test('23 niveles; cada uno acaba en su pieza', () => {
-    expect(LEVELS.map(l => l.n)).toEqual(Array.from({ length: 23 }, (_, i) => i + 1));
+  test('24 niveles; cada uno acaba en su pieza', () => {
+    expect(LEVELS.map(l => l.n)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
     for (const l of LEVELS) expect(pieceOf(l).kind, l.title).toBe('piece');
   });
   test('identificadores únicos y sin caracteres raros', () => {
@@ -54,7 +54,7 @@ describe('contenido', () => {
   });
   test('la sesión diaria no pide un juego antes de que la ruta lo presente', () => {
     const first = (g: string, lv?: string) => ALL_STEPS.find(x => x.step.quiz?.game === g && (!lv || x.step.quiz.level === lv))?.level.n;
-    for (let l = 1; l <= 23; l++) for (let d = 1; d < 29; d++) {
+    for (let l = 1; l <= 24; l++) for (let d = 1; d < 29; d++) {
       const g = gameFor(l, `2026-01-${String(d).padStart(2, '0')}`);
       expect(first(g.game), `${g.game} en el nivel ${l}`).toBeLessThanOrEqual(Math.max(l, 2));
       expect(first(g.game, g.level) ?? 0, `${g.game} ${g.level} en el nivel ${l}`).toBeLessThanOrEqual(Math.max(l, 2));

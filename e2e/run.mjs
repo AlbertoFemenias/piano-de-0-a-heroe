@@ -25,7 +25,7 @@ await go('hoy'); ok((await text('h1')) === 'Tu sesión de hoy', 'hoy'); await cl
 for (const l of route.levels) for (const s of l.steps) {
   await go('paso-' + s.id);
   ok((await text('.read h1')) === s.title, 'paso ' + s.id);
-  if (s.music) { await p.click('.play.big'); await p.waitForFunction(() => document.querySelector('.step').dataset.playing === 'true', { timeout: 9000 }).catch(() => ok(false, 'suena ' + s.id)); if (l.n % 4 === 1) { await wait(2600 + (s.music.meter || 4) * 60000 / s.music.bpm / (s.speed || 1)); ok(await lit() > 0 || s.you === 'both', 'teclas ' + s.id) } await p.click('.play.big'); await wait(30) }
+  if (s.music) { await p.click('.play.big'); await p.waitForFunction(() => document.querySelector('.step').dataset.playing === 'true', { timeout: 9000 }).catch(() => ok(false, 'suena ' + s.id)); if (l.n % 4 === 1) { await wait(2600 + (s.music.meter || 4) * 60000 / s.music.bpm / (s.speed || 1)); let on = 0; for (let k = 0; k < 8 && !on; k++) { on = await lit(); await wait(60) } ok(on > 0 || s.you === 'both', 'teclas ' + s.id) } await p.click('.play.big'); await wait(30) }
   const n = (await p.$$('.read .ex')).length;
   for (let i = 0; i < n; i++) { const link = await p.evaluate(j => { const b = document.querySelectorAll('.read .ex')[j]; if (!b.hasAttribute('aria-pressed')) return true; b.click(); return false }, i); if (!link) await wait(45) }
   if (n && !(await p.$$eval('.read .ex', e => e.every(x => !x.hasAttribute('aria-pressed'))))) { await wait(500); ok(await lit() > 0 || s.id === 'plist', 'ejemplo ' + s.id) }
@@ -52,7 +52,7 @@ await go('hoy'); ok((await p.$$('.rep .holes')).length > 0, 'tus piezas en Hoy')
 await go('piezas'); ok((await p.$eval('.pieces', e => e.textContent)).includes('Improvisación'), 'la pieza del nivel 1, entera'); ok((await p.$$('.pieces .rep li')).length >= 18, 'lista de piezas');
 for (const id of await p.$$eval('.pieces .rep a:first-child', e => e.map(x => x.getAttribute('href').slice(1)).filter(x => x.startsWith('pieza-')))) { await go(id); ok(await p.$('.partlist li') && await p.$('.perf'), id) }
 await go('pieza-texp'); await p.click('.partlist li:nth-child(4) .pt'); await wait(150); await p.click('.play.big'); await wait(3500); ok(/Estribillo/.test(await text('.now')), 'suena solo esa parte'); await p.click('.play.big');
-await go('paso-texarpeg'); await click('Lo tengo'); ok(/Se abre/.test(await text('.toast')), 'aviso de parte nueva'); await go('pieza-texp'); await click('Solo lo que sé'); ok((await p.$$('.partlist li[data-open=true]')).length === 3, 'partes abiertas'); await p.click('.partlist input'); await wait(200); ok((await state()).parts.texp?.length === 1, 'marcar una parte');
+await go('paso-texarpeg'); await click('Lo tengo'); ok(/Se abre/.test(await text('.toast')), 'aviso de parte nueva'); await go('pieza-texp'); await click('Solo lo que sé'); ok((await p.$$('.partlist li[data-open=true]')).length === 2, 'partes abiertas'); await p.click('.partlist input'); await wait(200); ok((await state()).parts.texp?.length === 1, 'marcar una parte');
 await go('videos'); ok((await p.$$('.videos li')).length >= 4 && await p.$eval('.videos a.btn', e => e.getAttribute('href').startsWith('#paso-')), 'vídeos'); await go('paso-curso2-3'); await click('Vídeo:'); ok((await text('h1')) === 'Vídeos', 'del paso al vídeo'); await go('mas'); ok((await p.$$('.rep li')).length === 3, 'más');
 
 // Reto: acertar cinco seguidas leyendo la pregunta.

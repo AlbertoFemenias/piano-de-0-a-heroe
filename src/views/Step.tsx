@@ -148,7 +148,7 @@ function LevelEnd({ data }: { data: StepRef }) {
     <div class="rain" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={`--x:${(i * 37) % 100};--d:${(i * 13) % 11};--h:${2 + (i * 7) % 6};--c:${i % 3}`} />)}</div>
     <div>
       <h1>Nivel {level.n} terminado</h1>
-      <p class="big">«{level.piece}» ya es tuya. La tienes en <a href="#piezas">Piezas</a>.{state.value.tempos[step.id] ? ` La has tocado a ${state.value.tempos[step.id].last} ppm.` : ''}</p>
+      <p class="big">«{level.piece}» ya es tuya. La tienes en <a class="inv" href="#piezas">Piezas</a>.{state.value.tempos[step.id] ? ` La has tocado a ${state.value.tempos[step.id].last} ppm.` : ''}</p>
       {next ? <p>Ahora viene {next.title.charAt(0).toLowerCase() + next.title.slice(1)}. Al final tocarás {next.outcome}.</p> : <p>Has llegado al final de la ruta. Sigue con tu repertorio, el Jam y la sesión de cada día: la música empieza ahora.</p>}
       <div class="row">
         {next && <button class="btn sun" onClick={() => go('paso-' + next.steps[0].id)}>Empezar el nivel {next.n}</button>}
