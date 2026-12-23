@@ -65,11 +65,13 @@ for (let i = 0; i < 5; i++) {
   if (i < 4) await click('Siguiente');
 }
 ok((await text('.result h2')) === 'Reto superado', 'reto superado'); ok((await state()).bestRun.retobuild === 5, 'récord del reto');
-for (const g of ['nombra-A', 'nombra-B', 'nombra-C', 'oido-A', 'oido-B', 'oido-C', 'progresiones-A', 'progresiones-B']) {
+for (const g of ['cifrado-A', 'cifrado-B', 'nombra-A', 'nombra-B', 'nombra-C', 'oido-A', 'oido-B', 'oido-C', 'progresiones-A', 'progresiones-B']) {
   await go('juego-' + g);
   for (let i = 0; i < 8; i++) { if (await p.$('.opts button:disabled')) { if (i === 0) await click('Escuchar'); await p.waitForFunction(() => !document.querySelector('.opts button:disabled'), { timeout: 8000 }) } await p.click('.opts button'); await wait(40); await click(i < 7 ? 'Siguiente' : 'Ver resultado') }
   ok(/de 8/.test(await text('.huge')), 'ronda ' + g);
 }
+await go('juego-eco-A'); await click('Escuchar'); await p.waitForFunction(() => /Empieza en/.test(document.querySelector('.ask').textContent)); for (let i = 0; i < 3; i++) { await p.evaluate(() => { const e = document.querySelector('[data-m="60"]'); e.scrollIntoView({ block: 'center' }) }); const b = await p.$eval('[data-m="60"]', e => { const q = e.getBoundingClientRect(); return [q.x + q.width / 2, q.bottom - 12] }); await p.mouse.click(...b) } ok(/Eran|Bien/.test(await text('.verdict')), 'eco');
+await go('paso-leerdo'); await p.click('.play.big'); await wait(5500); ok(await p.$('.perf .hoja [aria-current]') && !(await p.$('.perf .roll')) && await lit() === 0, 'leer sin notas'); await click('Notas'); await wait(400); ok(await p.$('.perf .roll'), 'ver las notas'); await click('Notas'); await p.evaluate(() => document.querySelector('.play.big').click());
 await go('juego-conduccion-A'); await click('Ver solución'); ok(await lit() >= 3, 'conducción');
 // Ritmo: golpear justo donde toca, con un retraso constante.
 await go('juego-ritmo-A'); await wait(200);

@@ -1,7 +1,7 @@
 /** Controles de una pieza: quién toca qué, velocidad, bucle y ayudas. */
 import type { Player, You } from '../audio/player';
 import { pianoProgress, pianoState } from '../audio/engine';
-import { romanText } from '../music/theory';
+import { inLetters, romanText } from '../music/theory';
 import { setSettings, settings } from '../state/store';
 import { Icon } from './icons';
 
@@ -29,7 +29,7 @@ export function PlayButton({ player, onPlay, big }: { player: Player; onPlay: ()
     {st === 'preparing' && pianoState.value === 'loading' ? <span class="load">{Math.round(pianoProgress.value * 100)}<small>%</small></span> : <Icon n={on ? 'stop' : 'play'} s={big ? 30 : 24} />}
   </button>;
 }
-export function Toggles({ player, guide = true, climb = false, relay = false }: { player: Player; guide?: boolean; climb?: boolean; relay?: boolean }) {
+export function Toggles({ player, guide = true, climb = false, relay = false, notes }: { notes?: { on: boolean; set: () => void }; player: Player; guide?: boolean; climb?: boolean; relay?: boolean }) {
   const s = settings.value;
   return <div class="toggles">
     <button class="ic" aria-pressed={player.metro.value} title="Metrónomo" onClick={() => { player.metro.value = !player.metro.value }}><Icon n="metro" /><span>Clic</span></button>
@@ -37,6 +37,7 @@ export function Toggles({ player, guide = true, climb = false, relay = false }: 
     {guide && <button class="ic" aria-pressed={s.guide} title="Oír bajito lo que me toca" onClick={() => { setSettings({ guide: !s.guide }); player.guide.value = !s.guide }}><Icon n="guia" /><span>Guía</span></button>}
     <button class="ic" aria-pressed={s.fingers} title="Número de dedo en cada nota: 1 es el pulgar" onClick={() => setSettings({ fingers: !s.fingers })}><Icon n="mano" /><span>Dedos</span></button>
     {relay && <button class="ic" aria-pressed={player.relay.value} title="Una vuelta la derecha, otra la izquierda y después las dos" onClick={() => { player.relay.value = !player.relay.value; if (!player.relay.value) player.you.value = 'both' }}><Icon n="bucle" /><span>Turnos</span></button>}
+    {notes && <button class="ic" aria-pressed={notes.on} title="Ver dónde va cada nota en vez de la letra" onClick={notes.set}><Icon n="piezas" /><span>Notas</span></button>}
     {climb && <button class="ic" aria-pressed={player.climb.value} title="Sube un 5 % cada dos vueltas, hasta la velocidad normal" onClick={() => { player.climb.value = !player.climb.value }}><Icon n="subir" /><span>Subir</span></button>}
   </div>;
 }
@@ -59,7 +60,7 @@ export function ChordStrip({ player, romans }: { player: Player; romans: boolean
   };
   return <div class="strip" data-loop={!!r}>
     <div class="chords" style={`--n:${view.length}`}>{view.map(({ c, i }) => <button key={i} aria-current={cur === i} aria-pressed={!!r && i >= r[0] && i <= r[1]} title="Repetir este acorde" onClick={() => click(i)}>
-      <b>{c.name}</b>{romans && <small>{romanText(c.c.tok)}</small>}</button>)}</div>
+      <b>{player.cfg.letters ? inLetters(c.name) : c.name}</b>{romans && <small>{romanText(c.c.tok)}</small>}</button>)}</div>
     {r && <button class="unloop" onClick={() => player.setRegion(null)}><Icon n="bucle" s={16} /> Quitar bucle</button>}
   </div>;
 }

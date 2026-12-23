@@ -1038,6 +1038,120 @@
   {
    "n": 12,
    "block": 1,
+   "title": "Melodía y acompañamiento",
+   "hook": "Hasta ahora la derecha ponía los acordes. Ahora canta: ella lleva la melodía y la izquierda la acompaña sola.",
+   "outcome": "Paseo, tu primera melodía con las dos manos",
+   "piece": "Paseo",
+   "steps": [
+    {
+     "id": "mel0",
+     "kind": "listen",
+     "title": "Quién canta y quién acompaña",
+     "body": [
+      {"p": "Cuando se tararea una canción, se tararea la **melodía**: una nota detrás de otra. Todo lo demás es acompañamiento. Escucha los mismos acordes solos y con alguien cantando encima:"},
+      {"ex": [{"l": "Solo acompañamiento", "k": "music", "cfg": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 76, "bassLo": 48, "bassHi": 59, "lh": "triada", "rh": "none"}}, {"l": "Con melodía", "k": "music", "cfg": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 76, "bassLo": 48, "bassHi": 59, "lh": "triada", "rh": "fraseA"}}, {"l": "Con tu 1–5–8", "k": "music", "cfg": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 76, "lh": "balada", "rh": "fraseA"}}]},
+      {"p": "La regla más importante es de volumen: **la melodía, fuerte; el acompañamiento, flojo**. Si las dos manos suenan igual, no se entiende la canción."}
+     ],
+     "goal": "Tararea la melodía de la segunda versión hasta que te la sepas.",
+     "theory": "acompanar"
+    },
+    {
+     "id": "retoeco",
+     "kind": "quiz",
+     "title": "Eco: repite lo que oyes",
+     "body": [
+      {"p": "Suenan tres notas y tú las repites en el teclado de la pantalla. La primera te la digo yo. Escúchalas las veces que haga falta y **cántalas antes de tocar**: si la voz sabe subir y bajar, los dedos la siguen."}
+     ],
+     "goal": "3 ecos seguidos en el juego Eco, nivel Básico.",
+     "quiz": {"game": "eco", "level": "A", "n": 3}
+    },
+    {
+     "id": "melA",
+     "kind": "play",
+     "title": "La melodía, sola",
+     "body": [
+      {"p": "Con la derecha, de una en una. En Do: **Mi, Re, Mi, Sol**. En Sol: **Re**, larga, y **Do**. En Lam: **Do, Re, Mi, Do**. En Fa: **La** grave, larga, y **Do** para volver a empezar."},
+      {"p": "La primera de cada compás es siempre una nota del acorde: por eso descansa. Las demás van de paso."}
+     ],
+     "goal": "Dos vueltas cantándola a la vez que la tocas.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 76, "bassLo": 48, "bassHi": 59, "lh": "triada", "rh": "fraseA"},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "melizq",
+     "kind": "play",
+     "title": "La izquierda pone el acorde entero",
+     "body": [
+      {"p": "Como la derecha está ocupada cantando, el acorde lo toca la izquierda: las tres notas a la vez, con los dedos **5-3-1**, una sola vez por compás. **Do–Mi–Sol, Sol–Si–Re, La–Do–Mi y Fa–La–Do.**"},
+      {"p": "La app te lleva por turnos: una vuelta la **derecha**, otra la **izquierda** y, desde la tercera, **las dos**."},
+      {"p": "Toca la izquierda la mitad de fuerte que la derecha. Cuesta más de lo que parece."}
+     ],
+     "goal": "Dos vueltas con las dos manos en las que se oiga más la melodía.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 76, "bassLo": 48, "bassHi": 59, "lh": "triada", "rh": "fraseA"},
+     "you": "both",
+     "relay": true,
+     "speed": 0.6
+    },
+    {
+     "id": "mel158",
+     "kind": "play",
+     "title": "La melodía sobre tu 1–5–8",
+     "body": [
+      {"p": "La misma melodía con la izquierda en movimiento. La izquierda ya la sabes de memoria: no le hagas caso y **piensa solo en cantar**."},
+      {"p": "La app te lleva por turnos: una vuelta la **derecha**, otra la **izquierda** y, desde la tercera, **las dos**."},
+      {"p": "Si se te traba, busca qué nota de la melodía cae con la primera de cada compás y junta solo esa."}
+     ],
+     "goal": "Dos vueltas sin que la izquierda se pare.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 72, "lh": "balada", "rh": "fraseA"},
+     "you": "both",
+     "relay": true,
+     "speed": 0.6
+    },
+    {
+     "id": "oda",
+     "kind": "play",
+     "title": "Sácala de oído: el Himno de la Alegría",
+     "body": [
+      {"p": "La has oído mil veces, así que no te digo las notas. La app toca la izquierda y tú buscas la melodía de Beethoven entre **Do, Re, Mi, Fa y Sol**. Empieza en **Mi**, que suena dos veces."},
+      {"p": "Canta el principio, busca si la siguiente nota sube, baja o se repite, y pruébala. Los puntos marcan las teclas que hacen falta. Equivocarse aquí es el ejercicio."}
+     ],
+     "goal": "Los cuatro primeros compases, aunque tardes varios días.",
+     "music": {"custom": "I V I V", "key": 0, "voic": "root", "bassLo": 48, "bassHi": 59, "lh": "triada", "rh": "none", "bpm": 84, "pool": [72, 74, 76, 77, 79]},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "libremel",
+     "kind": "play",
+     "title": "Cámbiale el final",
+     "body": [
+      {"p": "Toca los dos primeros compases de la melodía tal cual y los dos últimos **invéntatelos** con Do, Re, Mi, Sol y La."},
+      {"p": "Es como se hacen las segundas estrofas: empieza igual, para que se reconozca, y termina distinto. La app te enseña un final nuevo cada vez."}
+     ],
+     "goal": "Cuatro vueltas con cuatro finales diferentes.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 76, "bassLo": 48, "bassHi": 59, "lh": "triada", "rh": "fraseV", "pool": [69, 72, 74, 76, 79]},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
+     "id": "melp",
+     "kind": "piece",
+     "title": "Tu pieza: Paseo",
+     "body": [
+      {"p": "Una melodía con sus dos partes: **Entrada** con la izquierda sola → **Melodía** → otra vez **con tu 1–5–8** → **Parte B**, que sube → **Melodía** de vuelta → y **tu final**, inventado."},
+      {"p": "En la parte B los acordes cambian: **Fa – Sol – Do – Sol**, y la melodía empieza arriba, en **La, Sol, Fa, La**."}
+     ],
+     "goal": "La pieza entera con las dos manos, y que se oiga siempre más la derecha.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "bpm": 76, "bassLo": 48, "bassHi": 59, "lh": "triada", "rh": "fraseA", "end": "I", "pool": [69, 72, 74, 76, 79], "arr": [{"lab": "Entrada", "lh": "triada", "rh": "none", "n": 1, "t": "La izquierda sola, flojito."}, {"lab": "Melodía", "lh": "triada", "rh": "fraseA", "n": 1, "t": "Entra la derecha y canta."}, {"lab": "Con 1–5–8", "lh": "balada", "rh": "fraseA", "n": 1, "t": "La misma melodía, con más movimiento."}, {"lab": "Parte B", "lh": "triada", "rh": "fraseB", "n": 1, "pr": "IV V I V", "t": "Otros acordes y la melodía más arriba.", "need": "melizq"}, {"lab": "De vuelta", "lh": "balada", "rh": "fraseA", "n": 1, "t": "Se reconoce, y eso gusta."}, {"lab": "Tu final", "lh": "triada", "rh": "fraseV", "n": 1, "t": "Empieza igual y termina como quieras."}]},
+     "you": "both",
+     "speed": 0.6
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "block": 1,
    "title": "Acordes que respiran",
    "hook": "Sin ningún acorde nuevo: mueves una sola nota dentro del acorde y un cambio de tres acordes pasa a sonar a banda sonora.",
    "outcome": "una pieza lenta y emotiva con tres tríadas",
@@ -1148,7 +1262,7 @@
    ]
   },
   {
-   "n": 13,
+   "n": 14,
    "block": 2,
    "title": "Inversiones: deja de saltar",
    "hook": "El truco que separa a un principiante de alguien que suena bien: cambiar de acorde casi sin mover la mano.",
@@ -1291,7 +1405,118 @@
    ]
   },
   {
-   "n": 14,
+   "n": 15,
+   "block": 2,
+   "title": "Cualquier canción, desde sus acordes",
+   "hook": "Busca en internet «letra y acordes» de la canción que quieras: con lo que sabes ya puedes acompañarla. Aquí aprendes a leer esas hojas.",
+   "outcome": "una canción entera leyendo solo la letra y los acordes",
+   "piece": "Canción de la ventana",
+   "steps": [
+    {
+     "id": "cif0",
+     "kind": "learn",
+     "title": "Los acordes, en inglés",
+     "body": [
+      {"p": "En casi todas las páginas de acordes las notas van con letras. El truco es empezar por **A, que es La**, y seguir el abecedario:"},
+      {"table": {"head": ["A", "B", "C", "D", "E", "F", "G"], "rows": [["La", "Si", "Do", "Re", "Mi", "Fa", "Sol"]]}},
+      {"p": "Lo que va detrás significa lo mismo que aquí: **Am** es Lam, **G7** es Sol7, **F#m** es Fa♯m y **Bb** es Si♭. Una letra sola es un acorde **mayor**."},
+      {"ex": [{"l": "Am", "k": "prog", "key": 0, "steps": [["vi"]]}, {"l": "G", "k": "prog", "key": 0, "steps": [["V"]]}, {"l": "Em", "k": "prog", "key": 0, "steps": [["iii"]]}, {"l": "Bb", "k": "prog", "key": 0, "steps": [["bVII"]]}]}
+     ],
+     "goal": "Di en voz alta qué acordes son C, G, Am y F.",
+     "theory": "cifrado"
+    },
+    {
+     "id": "retocif",
+     "kind": "quiz",
+     "title": "¿Qué acorde es Am?",
+     "body": [
+      {"p": "Sale un acorde escrito como en internet y tú dices cuál es. Al acertar ves sus teclas."},
+      {"p": "Los que más salen son **C, D, Em, F, G, Am**. Con esos seis se tocan miles de canciones."}
+     ],
+     "goal": "6 aciertos seguidos en el juego Cifrado, nivel Básico.",
+     "quiz": {"game": "cifrado", "level": "A", "n": 6}
+    },
+    {
+     "id": "hoja",
+     "kind": "learn",
+     "title": "Cómo se lee una hoja de acordes",
+     "body": [
+      {"p": "Cada acorde está escrito **encima de la sílaba donde cambia**. No dice cuánto dura ni qué ritmo llevas: eso lo pones tú, y lo normal es un compás por acorde."},
+      {"hoja": [["C", "Hoy la calle huele a lluvia"], ["G", "y el café se me enfrió"], ["Am", "he dejado la ventana"], ["F", "por si vuelve tu canción"]]},
+      {"p": "Si aparece un acorde que no conoces, **quítale lo que sobra**: seguirá sonando bien."},
+      {"table": {"head": ["Pone", "Toca"], "rows": [["Cmaj7, C7, C6, Cadd9", "C"], ["Csus4, Csus2", "C, o el sus si te acuerdas"], ["Am7", "Am"], ["C/E", "C, y si puedes, la izquierda en Mi"], ["Bm7b5, Bdim", "Es el difícil: Si–Re–Fa"]]}}
+     ],
+     "goal": "Lee los cuatro acordes de la hoja en voz alta, en español.",
+     "theory": "cifrado"
+    },
+    {
+     "id": "leerdo",
+     "kind": "play",
+     "title": "Toca leyendo, sin notas que caen",
+     "body": [
+      {"p": "Esta vez no hay pistas: solo la letra y los acordes, como en una hoja de verdad. La izquierda, la **fundamental**; la derecha, el **acorde largo** en la posición que tengas más cerca. Uno por compás, cuando se ilumina."},
+      {"p": "Lee siempre **el acorde que viene**, no el que suena. Si te pierdes, pulsa **Notas** y verás dónde van."}
+     ],
+     "goal": "La letra entera sin pararte, aunque falles algún acorde.",
+     "music": {"custom": "I V vi IV I V vi IV", "key": 0, "voic": "smooth", "letters": true, "ly": ["Hoy la calle huele a lluvia", "y el café se me enfrió", "he dejado la ventana", "por si vuelve tu canción", "Por la acera pasa un perro", "con más prisa que los dos", "y un vecino silba algo", "que parece una canción"], "lh": "uno", "rh": "redonda", "bpm": 76},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "leersol",
+     "kind": "play",
+     "title": "Otra hoja: G, D, Em y C",
+     "body": [
+      {"p": "La misma progresión en Sol: **Sol – Re – Mim – Do**. El **Re** lleva una tecla negra, el Fa♯: **Re–Fa♯–La**."},
+      {"p": "Cuando los acordes largos te salgan sin pensar, pon el **acorde partido**: izquierda larga, pulgar en el pulso y las otras dos en la «y»."}
+     ],
+     "goal": "Dos vueltas con acordes largos y dos con el acorde partido.",
+     "music": {"custom": "I V vi IV", "key": 7, "voic": "smooth", "letters": true, "ly": ["Cuento las farolas", "de camino al mar", "cada una un verso", "que no sé acabar"], "lh": "uno", "rh": "partido", "bpm": 80},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "tonodificil",
+     "kind": "learn",
+     "title": "¿Y si los acordes son muy raros?",
+     "body": [
+      {"p": "Hay canciones escritas en tonos llenos de teclas negras: **E – B – C#m – A**. Tienes tres salidas:"},
+      {"li": [{"t": "**Cámbiala de tono.** Mira qué grados son: E – B – C#m – A es I–V–vi–IV en Mi, así que en Do es **C – G – Am – F**. Muchas webs tienen un botón de transportar que lo hace solo."}, {"t": "**Usa el teclado.** Si es eléctrico, casi seguro que tiene una función de **transportar**: tocas en Do y suena en Mi, igual que en la grabación."}, {"t": "**Ojo con la cejilla.** «Capo 2» es de guitarra: todo suena dos semitonos más arriba de lo escrito. Si tocas tú solo, no le hagas caso; para tocar encima del disco, sube cada acorde un tono."}]},
+      {"ex": [{"l": "E – B – C#m – A", "k": "prog", "key": 4, "steps": [["I"], ["V"], ["vi"], ["IV"]], "smooth": true}, {"l": "Lo mismo en C", "k": "prog", "key": 0, "steps": [["I"], ["V"], ["vi"], ["IV"]], "smooth": true}]}
+     ],
+     "goal": "Pasa a Do estos acordes, que están en Re: D – G – A – D.",
+     "theory": "tonalidad"
+    },
+    {
+     "id": "libreletra",
+     "kind": "play",
+     "title": "La misma letra, a tu manera",
+     "body": [
+      {"p": "La hoja dice qué acordes, no cómo tocarlos. Elige tú: largos, partidos, en arpegio, en negras o con un adorno al final de cada línea."},
+      {"p": "Canta la letra con la melodía que se te ocurra, aunque sea casi hablando. Si puedes cantar y tocar a la vez, el ritmo ya es tuyo."}
+     ],
+     "goal": "La letra entera dos veces, con una técnica distinta cada vez.",
+     "music": {"custom": "I V vi IV I V vi IV", "key": 0, "voic": "smooth", "letters": true, "ly": ["Hoy la calle huele a lluvia", "y el café se me enfrió", "he dejado la ventana", "por si vuelve tu canción", "Por la acera pasa un perro", "con más prisa que los dos", "y un vecino silba algo", "que parece una canción"], "lh": "red", "rh": "acomp", "bpm": 76},
+     "you": "both",
+     "speed": 0.8
+    },
+    {
+     "id": "cifp",
+     "kind": "piece",
+     "title": "Tu pieza: Canción de la ventana",
+     "body": [
+      {"p": "Estrofa, estribillo y estrofa, leyendo. La estrofa, con el **acorde partido** y suave; el estribillo, con **negras** y octavas en la izquierda. En el estribillo cambian los acordes: **F – G – C – Am**."},
+      {"p": "Al acabar tienes la herramienta más útil del curso: busca «letra y acordes» de una canción que te guste y haz lo mismo."}
+     ],
+     "goal": "La canción entera leyendo solo los acordes. Después, una que elijas tú.",
+     "music": {"custom": "I V vi IV", "key": 0, "voic": "smooth", "letters": true, "lh": "uno", "rh": "partido", "bpm": 80, "end": "I", "arr": [{"lab": "Estrofa", "lh": "uno", "rh": "partido", "n": 2, "t": "Acorde partido, para cantar encima.", "ly": ["Hoy la calle huele a lluvia", "y el café se me enfrió", "he dejado la ventana", "por si vuelve tu canción", "Por la acera pasa un perro", "con más prisa que los dos", "y un vecino silba algo", "que parece una canción"]}, {"lab": "Estribillo", "lh": "oct", "rh": "bloque", "n": 2, "pr": "IV V I vi", "t": "Negras y octavas: F – G – C – Am.", "ly": ["Sube un poco más la radio", "que el invierno no es verdad", "si la noche se hace larga", "la podemos inventar", "Sube un poco más la radio", "que la lluvia va a parar", "y si no, que siga y siga", "que nos toca bailar"], "need": "hoja"}, {"lab": "Última estrofa", "lh": "uno", "rh": "redonda", "n": 1, "t": "Acordes largos, casi parado.", "ly": ["Hoy la calle huele a lluvia", "y el café se me enfrió", "he dejado la ventana", "por si vuelve tu canción"]}]},
+     "you": "both",
+     "speed": 0.6
+    }
+   ]
+  },
+  {
+   "n": 16,
    "block": 2,
    "title": "Acordes de paso: la balada se mueve",
    "hook": "Entre dos acordes cabe otro. Con dos trucos de teclas blancas, los cuatro acordes de siempre dejan de sonar quietos.",
@@ -1379,7 +1604,7 @@
    ]
   },
   {
-   "n": 15,
+   "n": 17,
    "block": 2,
    "title": "Ritmo: el mismo acorde, otro estilo",
    "hook": "Hasta ahora has tocado en el pulso. Aquí aprendes a tocar entre los pulsos: lo que hace que suene a pop, a latino o a reggae.",
@@ -1488,7 +1713,7 @@
    ]
   },
   {
-   "n": 16,
+   "n": 18,
    "block": 2,
    "title": "Tresillos y rebotes",
    "hook": "Los acordes de siempre empiezan a girar. Aprendes a meter tres notas en un pulso y un dibujo que baja y salta: dos maneras de sonar grande con muy poco.",
@@ -1589,7 +1814,7 @@
    ]
   },
   {
-   "n": 17,
+   "n": 19,
    "block": 2,
    "title": "El blues y la séptima",
    "hook": "Doce compases, tres acordes y una nota extra que les da el sabor del blues: la base del rock and roll.",
@@ -1674,7 +1899,7 @@
    ]
   },
   {
-   "n": 18,
+   "n": 20,
    "block": 2,
    "title": "Improvisar: melodías con más notas",
    "hook": "Llevas improvisando con pocas notas desde el principio. Ahora aprendes las escalas enteras para inventar melodías encima de cualquier base. Empiezas sobre la balada y terminas sobre el blues.",
@@ -1748,7 +1973,7 @@
    ]
   },
   {
-   "n": 19,
+   "n": 21,
    "block": 2,
    "title": "Termina tu pieza ambiental",
    "hook": "Vuelves a la pieza del nivel {n:curso1-4} con capas nuevas y una parte en la que la melodía la inventas tú.",
@@ -1832,7 +2057,7 @@
    ]
   },
   {
-   "n": 20,
+   "n": 22,
    "block": 3,
    "title": "Adornos de pianista: roces, cascadas y bajo",
    "hook": "Tres adornos que valen para cualquier canción y que ya no dependen de la posición de la mano: uno para la derecha, uno para el final de la vuelta y uno para la izquierda.",
@@ -1932,7 +2157,7 @@
    ]
   },
   {
-   "n": 21,
+   "n": 23,
    "block": 3,
    "title": "Color: séptimas y sus",
    "hook": "Añadir una sola nota convierte acordes sencillos en sonido de jazz, de lo-fi o de pop moderno.",
@@ -2014,7 +2239,7 @@
    ]
   },
   {
-   "n": 22,
+   "n": 24,
    "block": 3,
    "title": "Acordes de paso con aire de góspel",
    "hook": "Los dos acordes de paso que más empujan: el disminuido y el dominante. Un cambio normal pasa a sonar a góspel.",
@@ -2087,7 +2312,7 @@
    ]
   },
   {
-   "n": 23,
+   "n": 25,
    "block": 3,
    "title": "Acordes prestados y flamenco",
    "hook": "Acordes de fuera de la tonalidad que ponen la piel de gallina, y el sonido más español del piano.",
@@ -2180,7 +2405,7 @@
    ]
   },
   {
-   "n": 24,
+   "n": 26,
    "block": 3,
    "title": "Tu propia música",
    "hook": "Escuchas las progresiones más famosas, eliges los ingredientes y creas tu propia canción.",

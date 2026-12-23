@@ -545,7 +545,7 @@
   "id": "inversiones",
   "title": "Inversiones y cómo enlazar acordes",
   "summary": "Cambiar el orden de las notas para mover la mano lo mínimo, y qué significa Do/Mi.",
-  "level": 13,
+  "level": 14,
   "body": [
    {
     "p": "Un acorde no tiene por qué tocarse con la fundamental abajo. Una **inversión** es el mismo acorde con otra nota abajo: Do–Mi–Sol, Mi–Sol–Do y Sol–Do–Mi son todos Do mayor."
@@ -585,10 +585,30 @@
   ]
  },
  {
+  "id": "cifrado",
+  "title": "Leer los acordes de una canción",
+  "summary": "Las letras del sistema inglés, las hojas de letra y acordes, y qué hacer con un acorde que no conoces.",
+  "level": 15,
+  "body": [
+   {"p": "En internet y en casi todos los cancioneros los acordes se escriben con letras, el **cifrado inglés**. Empieza en **A, que es La**, y sigue el abecedario hasta G, que es Sol."},
+   {"table": {"head": ["C", "D", "E", "F", "G", "A", "B"], "rows": [["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"]]}},
+   {"h": "Lo que va detrás de la letra"},
+   {"table": {"head": ["Se escribe", "Es", "Ejemplo"], "rows": [["nada", "mayor", "C = Do"], ["m", "menor", "Am = Lam"], ["7", "con séptima", "G7 = Sol7"], ["maj7, M7 o Δ", "con séptima mayor", "Cmaj7 = Domaj7"], ["#, b", "sostenido, bemol", "F#m = Fa♯m, Bb = Si♭"], ["/", "otra nota en el bajo", "C/E = Do con Mi abajo"]]}},
+   {"h": "La hoja de letra y acordes"},
+   {"p": "El acorde está encima de la sílaba en la que cambia. La hoja no dice el ritmo: lo pones tú. Si no sabes cuánto dura cada acorde, empieza por un compás y escucha la canción."},
+   {"hoja": [["G", "Cuento las farolas"], ["D", "de camino al mar"], ["Em", "cada una un verso"], ["C", "que no sé acabar"]]},
+   {"h": "Simplificar sin miedo"},
+   {"p": "Casi cualquier acorde se puede tocar como su tríada: **Cmaj7**, **C7** y **Cadd9** funcionan como C, y **Am7**, como Am. Pierdes color, pero nunca suena mal. Lo único que no puedes quitar es la **m**: cambia el acorde entero."},
+   {"ex": [{"l": "Domaj7", "k": "chord", "root": [0, 0], "q": "maj7", "inv": 0}, {"l": "Do", "k": "chord", "root": [0, 0], "q": "maj", "inv": 0}]},
+   {"h": "Tonos difíciles y cejilla"},
+   {"p": "Si está llena de sostenidos, transpórtala: pasa los acordes a grados y tócalos en Do o en Sol. **Capo 2** quiere decir que la guitarra lleva una cejilla y todo suena dos semitonos más arriba de lo escrito."}
+  ]
+ },
+ {
   "id": "improvisar",
   "title": "Improvisar",
   "summary": "Ideas sencillas para inventar melodías que suenen bien sobre cualquier progresión.",
-  "level": 18,
+  "level": 20,
   "body": [
    {"p": "Improvisar no es tocar notas al azar: es elegir pocas notas seguras y jugar con el ritmo. Estas ideas funcionan desde el primer día:"},
    {
@@ -630,7 +650,7 @@
   "id": "cuatro",
   "title": "Acordes de cuatro notas y otros colores",
   "summary": "Séptimas, novenas y sextas: el sonido del blues, el jazz, el lo-fi y el pop moderno.",
-  "level": 21,
+  "level": 23,
   "body": [
    {
     "p": "Si apilas una tercera más sobre la tríada salen los acordes de **séptima**, de cuatro notas: 1–3–5–7. Según el tipo de tríada y de séptima tienen colores muy distintos:"
@@ -686,7 +706,7 @@
   "id": "progresiones",
   "title": "Progresiones que funcionan",
   "summary": "Las progresiones más usadas, por qué funcionan y cómo darles emoción con acordes prestados.",
-  "level": 22,
+  "level": 24,
   "body": [
    {
     "p": "Una **progresión** es una serie de acordes que se repite. La mayoría de canciones usan unas pocas, porque combinan bien casa, salida y tensión. Escúchalas o llévalas al Jam para tocar encima:"

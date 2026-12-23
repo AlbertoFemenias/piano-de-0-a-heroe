@@ -14,7 +14,8 @@
  {"term": "Blue note", "def": "Nota de la escala de blues entre la 4.ª y la 5.ª (Fa♯ en Do).", "chapter": "escalas"},
  {"term": "Bordadura", "def": "Nota vecina que adorna a otra: sales un paso y vuelves.", "chapter": "acompanar"},
  {"term": "Cadencia", "def": "Final de una frase armónica, como V → I (auténtica) o IV → I (plagal).", "chapter": "grados"},
- {"term": "Cifrado", "def": "Forma de escribir los acordes: Do, Dom, Do7, Do/Mi… o en inglés C, Cm, C7, C/E.", "chapter": "triadas"},
+ {"term": "Cejilla (capo)", "def": "Pinza de la guitarra. «Capo 2» indica que todo suena dos semitonos más arriba de lo escrito.", "chapter": "cifrado"},
+ {"term": "Cifrado", "def": "Forma de escribir los acordes: Do, Dom, Do7, Do/Mi… o en inglés C, Cm, C7, C/E.", "chapter": "cifrado"},
  {
   "term": "Círculo de quintas",
   "def": "Las tonalidades ordenadas de quinta en quinta; cada paso añade un sostenido o un bemol.",
@@ -38,6 +39,7 @@
  {"term": "Nota de adorno", "def": "Nota rapidísima que resbala a la siguiente, como Re♯ → Mi.", "chapter": "acompanar"},
  {"term": "Octava", "def": "De una nota a la siguiente con el mismo nombre, 12 semitonos más arriba.", "chapter": "teclado"},
  {"term": "Pedal de sustain", "def": "El pedal derecho: mantiene las notas sonando al soltar las teclas.", "chapter": "acompanar"},
+ {"term": "Melodía", "def": "La parte que se canta: una nota detrás de otra, por encima del acompañamiento.", "chapter": "acompanar"},
  {"term": "Pentatónica", "def": "Escala de cinco notas sin semitonos entre ellas: no choca con casi nada.", "chapter": "escalas"},
  {"term": "Progresión", "def": "Serie de acordes que se repite, como I–V–vi–IV.", "chapter": "progresiones"},
  {"term": "Pulso", "def": "El latido regular de la música, lo que marcas con el pie.", "chapter": "ritmo"},

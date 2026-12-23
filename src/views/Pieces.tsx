@@ -49,7 +49,8 @@ export function PieceParts({ piece }: { piece: Piece }) {
   }, [sel.value]);
   const player = useMemo(() => {
     const p = new Player(cfg), t = state.peek().tempos[piece.id];
-    p.you.value = x.open ? 'R' : null;
+    p.you.value = x.open ? cfg.letters ? 'both' : 'R' : null;
+    p.drums.value = !!cfg.letters;
     p.speed.value = t ? Math.max(.4, Math.min(1.3, t.last / cfg.bpm)) : x.open ? .8 : 1;
     return p;
   }, [cfg]);

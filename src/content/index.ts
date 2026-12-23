@@ -23,9 +23,10 @@ export type Block =
   | { li: { t: string; ex?: Example[] }[] }
   | { table: { head: string[]; rows: string[][] } }
   | { progs: true }
-  | { hands: true };
+  | { hands: true }
+  | { hoja: [string, string][] };
 export type StepKind = 'play' | 'learn' | 'listen' | 'quiz' | 'piece' | 'jam';
-export type GameId = 'construye' | 'nombra' | 'oido' | 'progresiones' | 'conduccion' | 'ritmo';
+export type GameId = 'construye' | 'nombra' | 'oido' | 'progresiones' | 'conduccion' | 'ritmo' | 'eco' | 'cifrado';
 export type GameLevel = 'A' | 'B' | 'C';
 export interface Step {
   id: string; kind: StepKind; title: string; body: Block[]; goal: string; theory?: string;

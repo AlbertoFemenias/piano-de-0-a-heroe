@@ -5,6 +5,7 @@ import { buildSequence } from '../music/sequence';
 import { romanText } from '../music/theory';
 import { update } from '../state/store';
 import { Icon } from './icons';
+import { Hoja } from './Letra';
 import type { StageModel } from './model';
 import { go } from './router';
 
@@ -47,6 +48,7 @@ export function Blocks({ body, model, k = '' }: { body: Block[]; model: StageMod
     if ('h' in b) return <h3 key={i}>{b.h}</h3>;
     if ('ex' in b) return <div key={i} class="exs">{b.ex.map((e, j) => <Ex key={j} e={e} id={`${k}${i}.${j}`} model={model} />)}</div>;
     if ('li' in b) return <ul key={i} class="items">{b.li.map((l, j) => <li key={j}><span><Rich t={l.t} /></span>{l.ex && <span class="exs">{l.ex.map((e, q) => <Ex key={q} e={e} id={`${k}${i}.${j}.${q}`} model={model} />)}</span>}</li>)}</ul>;
+    if ('hoja' in b) return <Hoja key={i} lines={b.hoja} />;
     if ('hands' in b) return <Hands2 key={i} />;
     if ('table' in b) return <div key={i} class="scroll"><table><thead><tr>{b.table.head.map((h, j) => <th key={j}>{h}</th>)}</tr></thead><tbody>{b.table.rows.map((r, j) => <tr key={j}>{r.map((c, q) => <td key={q}><Rich t={c} /></td>)}</tr>)}</tbody></table></div>;
     return <ProgList key={i} model={model} />;

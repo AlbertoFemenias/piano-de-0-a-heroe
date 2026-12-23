@@ -163,3 +163,7 @@ export const inversionVoicing = (ch: Pick<Chord, 'r' | 'q'>, inv: number) => {
   const pcs = chordTones(ch).map(t => t.pc);
   return stack(rotate(pcs, Math.min(inv, pcs.length - 1)), LOW);
 };
+
+const LETTER: Record<string, string> = { Do: 'C', Re: 'D', Mi: 'E', Fa: 'F', Sol: 'G', La: 'A', Si: 'B' };
+/** Un acorde en cifrado inglés, como en las hojas de internet: Fa♯m → F#m. */
+export const inLetters = (name: string) => name.replace(/(^|\/)(Do|Re|Mi|Fa|Sol|La|Si)([♯♭]?)/g, (_, a: string, n: string, x: string) => a + LETTER[n] + (x === '♯' ? '#' : x ? 'b' : '')).replace('°', 'dim');

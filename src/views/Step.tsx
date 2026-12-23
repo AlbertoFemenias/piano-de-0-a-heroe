@@ -16,16 +16,18 @@ import { rangeOf, StageModel } from '../ui/model';
 import { sheetFor } from '../content/sheets';
 import { go, leave, origin } from '../ui/router';
 import { openLevels } from '../ui/levels';
+import { Letra } from '../ui/Letra';
 import { Stage } from '../ui/Stage';
 import { Blocks } from '../ui/Text';
 import { toast } from '../ui/toast';
 import { ChordStrip, Hands, PlayButton, Speed, Toggles } from '../ui/Transport';
 
-const improvises = (rh: string) => ['impro', 'imp5', 'mix6', 'improsi', 'improt', 'una', 'responde', 'imp3'].includes(rh);
+const improvises = (rh: string) => ['impro', 'imp5', 'mix6', 'improsi', 'improt', 'una', 'responde', 'imp3', 'fraseV'].includes(rh);
 
 /** Escenario de una pieza con todos sus controles. */
 export function Performance({ player, romans, onPlay, relay }: { player: Player; romans: boolean; onPlay?: () => void; relay?: boolean }) {
   const range = useMemo(() => keyRange([...player.notes(0), ...player.notes(1), ...(Array.isArray(player.cfg.pool) ? player.cfg.pool.map(m => ({ m })) : [])]), [player]);
+  const sung = player.seq.chords.some(c => c.ly), notes = useSignal(false), reading = sung && !notes.value;
   const play = () => { onPlay?.(); void player.play({ countIn: settings.value.countIn, guide: settings.value.guide }) };
   const cfg = player.cfg, st = player.status.value, sec = player.seq.chords[Math.max(0, player.chord.value)];
   const scale = (cfg.arr ? improvises(sec.rhp) : improvises(cfg.rh) || cfg.rh === 'none') && player.you.value && player.you.value !== 'L'
@@ -35,15 +37,16 @@ export function Performance({ player, romans, onPlay, relay }: { player: Player;
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
   }, [player]);
-  return <div class="perf">
+  return <div class="perf" data-letra={reading}>
     {(cfg.arr || st !== 'stopped') && <p class="now">{cfg.arr && <><b>{sec.sec}</b> {sec.rhp === 'none' ? 'solo la izquierda' : (RIGHT[sec.rhp] || RIGHT.none).n.toLowerCase()}</>}{!cfg.arr && <b>{st === 'counting' ? 'Prepárate' : `Vuelta ${player.laps.value + 1}`}</b>}{!cfg.arr && player.relay.value && <> {['solo la derecha', 'solo la izquierda'][player.laps.value] || 'las dos juntas'}</>}</p>}
     <ChordStrip player={player} romans={romans} />
-    <Stage player={player} range={range} romans={romans} scale={scale} />
+    {reading && <Letra player={player} />}
+    <Stage key={String(reading)} player={player} range={range} romans={romans} scale={scale} roll={!reading} blind={reading} />
     <div class="transport">
       <PlayButton player={player} onPlay={play} big />
       <Hands player={player} />
       <Speed player={player} />
-      <Toggles player={player} climb={!relay} relay={relay} />
+      <Toggles player={player} climb={!relay && !sung} relay={relay} notes={sung ? { on: notes.value, set: () => { notes.value = !notes.value } } : undefined} />
     </div>
   </div>;
 }
@@ -56,6 +59,8 @@ function makePlayer(ref: StepRef, piece: boolean) {
   const { step } = ref, m = step.music!, p = new Player({ ...m, drums: grooveFor(m) });
   p.you.value = piece ? 'both' : step.you ?? null;
   p.relay.value = !piece && !!step.relay;
+  // Leyendo solo se oye lo que toca la persona: la batería marca el pulso.
+  p.drums.value = !!m.letters;
   const t = state.peek().tempos[step.id], known = t && t.last / m.bpm;
   p.speed.value = known ? Math.max(.4, Math.min(1.3, known)) : piece ? 1 : step.speed ?? 1;
   return p;

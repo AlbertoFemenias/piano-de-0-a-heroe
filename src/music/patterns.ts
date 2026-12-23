@@ -79,6 +79,13 @@ const poolOf = (c: Ctx): number[] => {
   const sp = c.seq.scale.map(v => mod(c.seq.key.pc + v, 12));
   return range(17).map(k => 66 + k).filter(m => sp.includes(m % 12));
 };
+/** Melodías escritas, compás a compás: pulso, duración y tecla. */
+type Bar = [number, number, number][];
+const TUNES: Record<'a' | 'b', Bar[]> = {
+  a: [[[0, 1.5, 76], [1.5, 0.5, 74], [2, 1, 76], [3, 1, 79]], [[0, 3, 74], [3, 1, 72]], [[0, 1.5, 72], [1.5, 0.5, 74], [2, 1, 76], [3, 1, 72]], [[0, 3, 69], [3, 1, 72]]],
+  b: [[[0, 1.5, 81], [1.5, 0.5, 79], [2, 1, 77], [3, 1, 81]], [[0, 3, 79], [3, 1, 77]], [[0, 1.5, 76], [1.5, 0.5, 77], [2, 1, 79], [3, 1, 76]], [[0, 4, 74]]]
+};
+const tune = (c: Ctx, bars: Bar[]) => bars[Math.max(0, c.chord.k) % bars.length].map(([t, d, m]) => ev(t, d, [m], 0.72));
 /** Una melodía al azar que empieza cada compás en una nota del acorde, si hay alguna entre las permitidas. */
 function melody(c: Ctx, rhythms: Beats[], pool = poolOf(c)): Ev[] {
   const ct = c.chord.tn.map(t => t.pc);
@@ -561,6 +568,9 @@ export const RIGHT: Record<string, Pattern> = {
     }
   },
   impro: { n: 'Improvisación (ejemplo)', f: c => melody(c, FREE) },
+  fraseA: { n: 'Melodía', f: c => tune(c, TUNES.a) },
+  fraseB: { n: 'Melodía, parte B', f: c => tune(c, TUNES.b) },
+  fraseV: { n: 'Melodía con final inventado (ejemplo)', f: c => (c.chord.k % 4 < 2 ? tune(c, TUNES.a) : melody(c, FREE)) },
   improsi: { n: 'Improvisación con síncopa (ejemplo)', f: c => melody(c, OFFBEAT) },
   improt: { n: 'Improvisación en tresillos (ejemplo)', f: c => melody(c, TRIPLETS) },
   una: { n: 'Una nota por compás (ejemplo)', f: c => melody(c, [[[0, 4]], [[0, 4]], [[0, 2], [2, 2]]]) },

@@ -5,7 +5,7 @@ import { audioTime, click, heardTime, pianoReady, playDrum, playNote, startAudio
 import { stopAll } from '../audio/player';
 import { chordName, INVERSIONS, noteName, romanText } from '../music/theory';
 import type { GameId, GameLevel } from '../content';
-import { checkBuild, checkRhythm, checkVoice, LEVEL_NAMES, makeQuestion, review, type Question, type RhythmQ, type RhythmResult, type VoiceQ } from '../state/games';
+import { checkBuild, checkEcho, checkRhythm, checkVoice, LEVEL_NAMES, makeQuestion, review, type Question, type RhythmQ, type RhythmResult, type VoiceQ } from '../state/games';
 import { addPractice, isDone, markSession, state, today, update } from '../state/store';
 import { GAME_TITLES } from '../state/session';
 import { Icon } from '../ui/icons';
@@ -25,13 +25,14 @@ export function Game({ game, level, target, onPass }: { game: GameId; level: Gam
   const sel = useMemo(() => signal<Set<number>>(new Set()), []);
   const marks = useMemo(() => signal<Mark[]>([]), []);
   const heard = useSignal(false);
-  const tail = useRef(0);
+  const tail = useRef(0), played = useRef<number[]>([]), count = useSignal(0);
   useEffect(() => () => { clearTimeout(tail.current); stopAll() }, []);
 
   const show = () => {
     const x = q.peek();
     if (x.game === 'nombra') marks.value = x.voice.map(m => ({ m, c: 'R', t: '' }));
     else if (x.game === 'conduccion') marks.value = [...x.from.voice.map((m): Mark => ({ m, c: 'gL', t: noteName(m) })), ...[...sel.peek()].map((m): Mark => ({ m, c: 'sel', t: noteName(m) }))];
+    else if (x.game === 'eco') marks.value = [{ m: x.notes[0], c: 'gR', t: noteName(x.notes[0]) }];
     else if (x.game === 'construye') marks.value = [...sel.peek()].map(m => ({ m, c: 'sel', t: noteName(m) }));
     else marks.value = [];
   };
@@ -45,6 +46,7 @@ export function Game({ game, level, target, onPass }: { game: GameId; level: Gam
     heard.value = true;
     if (x.game === 'progresiones') x.chords.forEach((c, i) => [c.bass, ...c.voice].forEach((m, j) => playNote(m, t + i * 1.15, 1.12, j ? .58 : .66)));
     else if (x.game === 'conduccion') x.from.voice.forEach(m => playNote(m, t, 1.5, .6));
+    else if (x.game === 'eco') { played.current = []; if (matchMedia('(max-width:999px)').matches) document.querySelector('.game')?.scrollIntoView({ block: 'end', behavior: 'smooth' }); x.notes.forEach((m, i) => playNote(m, t + i * .62, .6, .64)) }
     else if ('voice' in x) { x.voice.forEach(m => playNote(m, t, 1.5, .62)); x.voice.forEach((m, i) => playNote(m, t + 1.6 + i * .3, .9, .56)) }
   };
   const settle = (ok: boolean, text: string) => {
@@ -63,15 +65,24 @@ export function Game({ game, level, target, onPass }: { game: GameId; level: Gam
   const next = () => {
     if (target.kind === 'round' && results.value.length >= target.n) { over.value = true; markSession('train-' + game); return }
     const old = q.peek().key;
-    q.value = fresh(old); answer.value = null; chosen.value = null; sel.value = new Set(); heard.value = false;
+    q.value = fresh(old); answer.value = null; chosen.value = null; sel.value = new Set(); heard.value = false; played.current = []; count.value = 0;
     show();
-    if (game === 'oido' || game === 'progresiones') void listen();
+    if (game === 'eco' || game === 'oido' || game === 'progresiones') void listen();
   };
   const passed = target.kind === 'streak' && run.value >= target.n;
   useEffect(show, []);
 
   const x = q.value, a = answer.value;
   const pressKey = (m: number) => {
+    if (x.game === 'eco') {
+      if (answer.peek() || !heard.peek()) return;
+      played.current.push(m); count.value = played.current.length;
+      if (played.current.length < x.notes.length) return;
+      const v = checkEcho(x, played.current, noteName);
+      marks.value = [...new Set(v.good)].map(k => ({ m: k, c: 'ok', t: noteName(k) }));
+      settle(v.ok, v.text);
+      return;
+    }
     if (answer.peek() || (x.game !== 'construye' && x.game !== 'conduccion')) return;
     const s = new Set(sel.peek());
     if (s.has(m)) s.delete(m); else s.add(m);
@@ -93,8 +104,8 @@ export function Game({ game, level, target, onPass }: { game: GameId; level: Gam
     if (answer.value || !('answer' in x)) return;
     chosen.value = o;
     const ok = o === x.answer;
-    if (x.game === 'nombra' || x.game === 'oido') marks.value = x.voice.map(m => ({ m, c: 'ok' }));
-    settle(ok, x.game === 'oido' ? `Era ${x.name}.` : x.game === 'progresiones' ? `${x.answer}: ${x.chords.map(c => c.name).join(' – ')} (${x.chords.map(c => romanText(c.rom)).join('–')}).` : `Es ${x.answer}.`);
+    if (x.game === 'nombra' || x.game === 'oido' || x.game === 'cifrado') marks.value = x.voice.map(m => ({ m, c: 'ok' }));
+    settle(ok, x.game === 'cifrado' ? `${x.shown} es ${x.answer}.` : x.game === 'oido' ? `Era ${x.name}.` : x.game === 'progresiones' ? `${x.answer}: ${x.chords.map(c => c.name).join(' – ')} (${x.chords.map(c => romanText(c.rom)).join('–')}).` : `Es ${x.answer}.`);
   };
 
   if (over.value) return <RoundEnd game={game} level={level} results={results.value} again={() => { results.value = []; over.value = false; next() }} />;
@@ -102,6 +113,8 @@ export function Game({ game, level, target, onPass }: { game: GameId; level: Gam
 
   const total = target.n, prompt =
     x.game === 'construye' ? <><h2>Toca {chordName(x.chord)}</h2><p>{QUALITY(x.chord.q)}, {level === 'B' ? `en ${INVERSIONS[x.inv]}` : `con ${chordName({ ...x.chord, q: 'maj' })} abajo`}</p></>
+      : x.game === 'cifrado' ? <><p>¿Qué acorde es?</p><h2 class="letter">{x.shown}</h2></>
+      : x.game === 'eco' ? <><h2>Repite lo que oyes</h2><p>{heard.value ? <>Empieza en <b>{noteName(x.notes[0])}</b>. {a ? '' : `Llevas ${count.value} de ${x.notes.length}.`}</> : `Son ${x.notes.length} notas.`}</p></>
       : x.game === 'nombra' ? <h2>¿Qué acorde es?</h2>
         : x.game === 'oido' ? <h2>¿Cómo suena?</h2>
           : x.game === 'progresiones' ? <h2>¿Qué progresión es?</h2>
@@ -115,16 +128,16 @@ export function Game({ game, level, target, onPass }: { game: GameId; level: Gam
     <div class="ask">{prompt}</div>
     {x.game === 'ritmo' ? <Rhythm key={x.key + results.value.length} q={x} done={!!a} onResult={r => settle(r.ok, rhythmText(r))} /> : <>
       {x.game !== 'construye' && 'options' in x && <div class="opts" data-n={x.options.length}>{x.options.map(o => <button key={o} disabled={!!a || ((x.game === 'oido' || x.game === 'progresiones') && !heard.value)} data-s={a ? (o === x.answer ? 'ok' : o === chosen.value ? 'bad' : '') : ''} onClick={() => choose(o)}>{o}</button>)}</div>}
-      {(x.game === 'oido' || x.game === 'progresiones') && !heard.value
+      {(x.game === 'oido' || x.game === 'progresiones' || x.game === 'eco') && !heard.value
         ? <button class="btn sun" onClick={listen}><Icon n="play" s={18} /> Escuchar</button>
-        : x.game !== 'progresiones' && x.game !== 'oido' || a ? null : <button class="btn ghost" onClick={listen}><Icon n="repetir" s={18} /> Otra vez</button>}
+          : x.game !== 'progresiones' && x.game !== 'oido' && x.game !== 'eco' || a ? null : <button class="btn ghost" onClick={() => { count.value = 0; void listen() }}><Icon n="repetir" s={18} /> Otra vez</button>}
     </>}
     <div class="verdict" aria-live="polite" data-s={a ? (a.ok ? 'ok' : 'bad') : ''}>{a && <><b>{a.ok ? 'Bien.' : 'Casi.'}</b> {a.text}</>}</div>
     {x.game !== 'ritmo' && x.game !== 'progresiones' && <Stage marks={marks} range={x.game === 'conduccion' ? [48, 83] : [60, 88]} roll={false} onKey={pressKey} />}
     <div class="acts">
       {(x.game === 'construye' || x.game === 'conduccion') && !a && <><button class="btn ghost" onClick={() => { solve(); settle(false, x.game === 'construye' ? `${x.answer} son estas teclas.` : 'Este es el camino más corto.') }}>Ver solución</button><button class="btn sun" disabled={!sel.value.size} onClick={check}>Comprobar</button></>}
       {a && <>{!a.ok && (x.game === 'construye' || x.game === 'conduccion') && <button class="btn ghost" onClick={solve}>Ver solución</button>}
-        {(x.game === 'oido' || x.game === 'progresiones') && <button class="btn ghost" onClick={listen}><Icon n="repetir" s={18} /> Oír otra vez</button>}
+        {(x.game === 'oido' || x.game === 'progresiones' || x.game === 'eco') && <button class="btn ghost" onClick={listen}><Icon n="repetir" s={18} /> Oír otra vez</button>}
         <button class="btn sun" ref={e => { if (e && !e.dataset.f) { e.dataset.f = '1'; if (matchMedia('(hover:hover)').matches) e.focus({ preventScroll: true }) } }} onClick={next}>{target.kind === 'round' && results.value.length >= total ? 'Ver resultado' : 'Siguiente'}</button></>}
     </div>
   </div>;

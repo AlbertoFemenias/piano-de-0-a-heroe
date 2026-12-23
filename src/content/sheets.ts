@@ -22,10 +22,11 @@ const P = (id: string): Lesson => { const p = PATTERNS.find(x => x.id === id)!; 
 const LEFT_AT: Record<string, () => Lesson> = {
   red: () => S('curso2-0'), sosten: () => S('curso2-0'), uno: () => S('quietap'), quinta: () => S('quieta'), r5: () => S('curso1-1'), oct: () => S('estribillo'), balada: () => S('iz158'),
   alberti: () => S('ochoiz'), oompa: () => S('ochoiz'), tresillo: () => S('tresillo'), walk: () => S('iivi'), boogie: () => S('blues'), rock56: () => S('iz56'),
-  respiraL: () => S('ancla'), espejoL: () => S('espejo'), amb: () => P('abierto'), oct8: () => P('cine')
+  respiraL: () => S('ancla'), espejoL: () => S('espejo'), triada: () => S('melizq'), amb: () => P('abierto'), oct8: () => P('cine')
 };
 const RIGHT_AT: Record<string, () => Lesson> = {
   redonda: () => S('curso2-0'), bloque: () => S('curso2-1'), drone: () => S('quieta'), drone8: () => S('quieta8'), corch: () => S('texcorch'), partido: () => S('texpartido'),
+  fraseA: () => S('melA'), fraseB: () => S('melA'), fraseV: () => S('libremel'),
   alterna: () => S('texalterna'), vaiven: () => S('vaivenpop'), balancin: () => S('balancin'), circulo: () => S('tresillos'), tresillos: () => S('tresillos'), rebote: () => S('rebote'),
   arpeg: () => S('texarpeg'), sinc: () => S('sincopa'), cont: () => S('contra'), b24: () => S('rockp'), impro: () => S('escalas'), tres: () => S('curso1-3'), q5: () => S('curso1-5'),
   ter: () => S('curso1-6'), imp5: () => S('curso1-7'), roll: () => S('formabaja'), sus2f: () => S('curso2-3'), sus2r: () => S('curso2-4'), turn: () => S('curso2-5'), hop: () => S('curso2-6'),

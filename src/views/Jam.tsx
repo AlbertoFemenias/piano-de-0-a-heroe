@@ -57,7 +57,7 @@ export function Jam() {
 const MAJ = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], MIN = ['i', 'ii°', 'bIII', 'iv', 'V', 'bVI', 'bVII'];
 const BMAJ = ['iv', 'bVII', 'bVI', 'III7', 'II7', 'V7'], BMIN = ['I', 'IV', 'v', 'bII', 'V7'];
 const DEFAULT: MusicConfig = { custom: 'I V vi IV', key: 0, lh: 'balada', rh: 'redonda', bpm: 76, color: 'tri', voic: 'smooth', drums: 'balada' };
-const HIDE = new Set(['endL', 'endR', 'tres0', 'mix6', 'none', 'improsi', 'improt', 'una', 'responde', 'pregunta', 'imp3', 'acomp', 'adorna', 'adorna2', 'respiralib', 'posturas', 'vecinolib']);
+const HIDE = new Set(['endL', 'endR', 'tres0', 'mix6', 'none', 'improsi', 'improt', 'una', 'responde', 'pregunta', 'imp3', 'acomp', 'adorna', 'adorna2', 'respiralib', 'posturas', 'vecinolib', 'fraseA', 'fraseB', 'fraseV']);
 const SIX = new Set(['r5', 'tres', 'q5', 'ter', 'imp5', 'uno', 'quinta', 'red', 'pedal', 'pulso', 'redonda', 'none', 'ripLb', 'ripRb']), THREE = new Set(['valsL', 'valsR', 'uno', 'quinta', 'red', 'redonda', 'pulso', 'pedal']);
 const allowed = (id: string, m: number) => !HIDE.has(id) && (m === 6 ? SIX.has(id) : m === 3 ? THREE.has(id) : !['r5', 'tres', 'q5', 'ter', 'imp5', 'valsL', 'valsR'].includes(id));
 

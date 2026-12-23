@@ -21,6 +21,8 @@ export interface StageProps {
   /** Teclas seguras: una escala, unas teclas concretas o solo las del acorde. */
   scale?: { root: number; iv: number[]; keys?: number[]; chord?: boolean } | null;
   silentKeys?: boolean;
+  /** No enseña en el teclado lo que le toca a la persona: tiene que leerlo. */
+  blind?: boolean;
   label?: string;
 }
 
@@ -40,7 +42,7 @@ function geometry([lo, hi]: [number, number]): Map<number, Geo> {
   return g;
 }
 
-export function Stage({ player, marks, range, roll = true, romans = false, onKey, scale, silentKeys, label }: StageProps) {
+export function Stage({ player, marks, range, roll = true, romans = false, onKey, scale, silentKeys, blind, label }: StageProps) {
   const [lo, hi] = range;
   const names = settings.value.names;
   const geo = useMemo(() => geometry([lo, hi]), [lo, hi]);
@@ -152,6 +154,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
       for (const n of player.notes(pass)) {
         if (n.t > beat) break;
         if (n.t < a - 1e-6 || n.t + Math.max(n.s - .05, .06) <= beat) continue;
+        if (blind && showApp && mine(n.h)) continue;
         const own = !showApp || mine(n.h), old = active.get(n.m);
         if (old && !own && old.c.length === 1) continue;
         active.set(n.m, { c: (own ? '' : 'g') + n.h, t: n.label, f: fingers && own ? n.f : undefined });

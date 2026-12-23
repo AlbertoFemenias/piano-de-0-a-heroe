@@ -1,6 +1,6 @@
 /** Lógica de los juegos: preguntas, corrección y repaso espaciado. Sin interfaz. */
 import {
-  chordName, chordTones, INVERSIONS, inversionVoicing, mod, movement, nearestVoicing, parseRoman, range, tonic, voicings, type Chord, type Tone
+  chordName, chordTones, inLetters, INVERSIONS, inversionVoicing, mod, movement, nearestVoicing, parseRoman, range, tonic, voicings, type Chord, type Tone
 } from '../music/theory';
 import type { GameId, GameLevel } from '../content';
 import { addDays, type Item } from './store';
@@ -16,6 +16,8 @@ export const GAMES: Record<GameId, { desc: string; levels: Partial<Record<GameLe
   oido: { desc: 'Suena un acorde sin verlo y dices de qué tipo es.', levels: { A: 'Mayor o menor', B: 'También disminuido y sus4', C: 'Séptimas' } },
   progresiones: { desc: 'Suenan cuatro acordes y reconoces la progresión.', levels: { A: 'Cuatro clásicas', B: 'Con acordes prestados' } },
   conduccion: { desc: 'Pasas de un acorde a otro moviendo la mano lo mínimo.', levels: { A: 'En tonalidades fáciles' } },
+  eco: { desc: 'Suenan unas notas y las repites en el teclado.', levels: { A: 'Tres notas', B: 'Cuatro notas', C: 'Cinco, hasta la octava' } },
+  cifrado: { desc: 'Lees un acorde como en internet y dices cuál es.', levels: { A: 'Letras y menores', B: 'Con # y b, y séptimas' } },
   ritmo: { desc: 'Escuchas un ritmo y lo repites con golpes.', levels: { A: 'Negras y corcheas', B: 'Con síncopa', C: 'Semicorcheas' } }
 };
 
@@ -44,7 +46,9 @@ export interface EarQ { game: 'oido'; key: string; voice: number[]; options: str
 export interface ProgQ { game: 'progresiones'; key: string; chords: { bass: number; voice: number[]; name: string; rom: string }[]; options: string[]; answer: string }
 export interface VoiceQ { game: 'conduccion'; key: string; from: { chord: Chord; voice: number[] }; to: Chord; tones: Tone[]; best: number; solution: number[]; keyName: string }
 export interface RhythmQ { game: 'ritmo'; key: string; hits: number[]; beats: 4; bpm: number }
-export type Question = ChordQ | EarQ | ProgQ | VoiceQ | RhythmQ;
+export interface EchoQ { game: 'eco'; key: string; notes: number[] }
+export interface LetterQ { game: 'cifrado'; key: string; shown: string; voice: number[]; options: string[]; answer: string }
+export type Question = EchoQ | LetterQ | ChordQ | EarQ | ProgQ | VoiceQ | RhythmQ;
 
 const EASY = [0, 7, 5, 2, 9, 4], ALL = range(12);
 const QUAL: Record<GameLevel, string[]> = { A: ['maj', 'min'], B: ['maj', 'min'], C: ['maj', 'min', 'dom7', 'maj7', 'm7', 'sus4', 'sus2', 'dim'] };
@@ -60,6 +64,16 @@ export const PROG_BANK: Record<string, string> = {
   'I IV iv I': 'El iv menor', 'I bVII IV I': 'Rock con ♭VII', 'I III7 vi IV': 'Con dominante secundario', 'i bVII bVI V': 'Cadencia andaluza'
 };
 const PROGS: Partial<Record<GameLevel, string[]>> = { A: Object.keys(PROG_BANK).slice(0, 4), B: Object.keys(PROG_BANK).slice(4) };
+/** Melodías cortas, en semitonos desde el Do central. */
+const ECHOES: Record<GameLevel, string[]> = {
+  A: ['0.2.4', '4.2.0', '0.4.7', '7.4.0', '0.0.4', '4.5.7', '7.5.4', '2.4.0', '4.7.4', '0.2.0', '4.2.4', '7.7.4'],
+  B: ['0.2.4.7', '7.4.2.0', '4.2.0.2', '7.9.7.4', '0.4.7.9', '9.7.4.2', '4.4.2.0', '0.7.4.2', '4.7.9.7', '2.4.2.0', '7.7.9.7', '0.4.2.0'],
+  C: ['0.4.7.12.7', '12.11.9.7.4', '7.12.9.7.4', '0.2.4.5.7', '4.7.12.7.4', '9.7.5.4.2', '0.7.9.7.4', '12.7.9.5.7', '0.5.4.2.0', '7.9.11.12.7']
+};
+const LETTERS: Record<GameLevel, string[]> = {
+  A: [0, 2, 4, 5, 7, 9, 11].flatMap(p => [`${p}.maj`, `${p}.min`]),
+  B: [...[10, 3, 8].map(p => `${p}.maj`), ...[6, 1, 8].map(p => `${p}.min`), ...[7, 2, 4, 9, 0].map(p => `${p}.dom7`), ...[0, 5].map(p => `${p}.maj7`), ...[9, 2, 4].map(p => `${p}.m7`)], C: []
+};
 /** Golpes en semicorcheas dentro de un compás de 4. */
 const RHYTHMS: Record<GameLevel, number[][]> = {
   A: [[0, 4, 8, 12], [0, 4, 6, 8, 12], [0, 2, 4, 8, 12], [0, 8, 12], [0, 4, 8, 10, 12], [0, 2, 4, 6, 8, 12], [0, 4, 8, 12, 14], [0, 8, 10, 12]],
@@ -78,6 +92,20 @@ export function makeQuestion(game: GameId, level: GameLevel, items: Record<strin
     for (const s of [5, 7, 9]) wrong.add(chordName({ r: tonic(+pc + s, minorish(q)), q }));
     wrong.delete(answer);
     return { game, key, chord, inv: +inv, tones, voice, answer, options: shuffle([answer, ...shuffle([...wrong], r).slice(0, 3)], r) };
+  }
+  if (game === 'eco') {
+    const key = choose(pre(ECHOES[level]), items, day, r, avoid);
+    return { game, key, notes: key.split(':')[1].split('.').map(n => 60 + +n) };
+  }
+  if (game === 'cifrado') {
+    const key = choose(pre(LETTERS[level]), items, day, r, avoid), [pc, q] = key.split(':')[1].split('.');
+    const nameOf = (p: number, x: string) => chordName({ r: tonic(mod(p, 12), minorish(x)), q: x }), chord = { r: tonic(+pc, minorish(q)), q }, answer = chordName(chord), wrong = new Set<string>();
+    wrong.add(nameOf(+pc, q === 'maj' || q === 'maj7' ? 'min' : 'maj'));
+    for (const s of [2, 5, 7, 10, 3, 9]) wrong.add(nameOf(+pc + s, q));
+    wrong.delete(answer);
+    // La respuesta con la misma letra y otro apellido sale siempre: es la confusión que importa.
+    const [same, ...rest] = [...wrong];
+    return { game, key, shown: inLetters(answer), voice: inversionVoicing(chord, 0), answer, options: shuffle([answer, same, ...shuffle(rest, r).slice(0, 2)], r) };
   }
   if (game === 'oido') {
     const key = choose(pre(EAR[level]), items, day, r), q = key.split(':')[1];
@@ -156,4 +184,11 @@ export function checkRhythm(target: number[], taps: number[], bpm: number): Rhyt
   const errs = pairUp(bias, .34).map(e => (e == null ? null : (e - bias) * ms));
   const real = errs.filter((x): x is number => x != null), mean = real.length ? real.reduce((s, x) => s + Math.abs(x), 0) / real.length : 999;
   return { ok: real.length === goal.length && !free.size && mean < 75 && Math.max(...real.map(Math.abs)) < 150, hits: goal.map((t, i) => ({ t, err: errs[i] })), extra: free.size, mean, bias: bias * ms };
+}
+
+/** Compara el eco con lo que ha sonado. */
+export function checkEcho(q: EchoQ, played: number[], nameOf: (m: number) => string): Verdict {
+  const wrong = q.notes.findIndex((m, i) => played[i] !== m), all = q.notes.map(nameOf).join(', ');
+  return wrong < 0 ? { ok: true, good: q.notes, bad: [], text: `${all}.` }
+    : { ok: false, good: q.notes, bad: [], text: `Eran ${all}. Te has ido en la ${['primera', 'segunda', 'tercera', 'cuarta', 'quinta'][wrong]}${played[wrong] > q.notes[wrong] ? ': era más grave' : ': era más aguda'}.` };
 }

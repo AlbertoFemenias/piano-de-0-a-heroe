@@ -11,7 +11,8 @@ export type Hand = 'L' | 'R';
 export type Fill = 'crom' | 'casc' | 'sus' | 'grace' | 'gosp' | 'pass';
 export interface Section { lab: string; lh: string; rh: string; n: number; t?: string; fl?: Fill[]; ev?: boolean; co?: Color;
   /** Acordes propios de esta parte y sus tiempos; sin ellos, los de la progresión. */ pr?: string; du?: number[];
-  /** Paso que hay que saber para tocarla, si no se deduce de sus patrones. */ need?: string }
+  /** Paso que hay que saber para tocarla, si no se deduce de sus patrones. */ need?: string;
+  /** Letra de cada acorde de esta parte. */ ly?: string[] }
 export interface MusicConfig {
   prog?: string; custom?: string;
   /** Tiempos de cada acorde de `custom`, si no duran un compás. */ durs?: number[];
@@ -21,13 +22,15 @@ export interface MusicConfig {
   bassLo?: number; bassHi?: number; arr?: Section[]; end?: string;
   /** 0 = recto; 0.33 = tresillo de swing completo. */
   swing?: number; drums?: string;
+  /** Letra: lo que se canta en cada acorde, y si los acordes se escriben en inglés. */
+  ly?: string[]; letters?: boolean;
   /** Teclas con las que se improvisa; sin ellas, la escala de la progresión. */
   pool?: number[] | 'acorde';
 }
 export interface SeqChord {
   c: Chord; tn: Tone[]; name: string; start: number; dur: number; rh: number[]; B: number;
   /** Posición en la progresión base (-1 en el acorde final) y parte del arreglo. */
-  k: number; si: number; sec?: string; lh: string; rhp: string; fills: Fill[]; every?: boolean; color?: Color;
+  k: number; si: number; sec?: string; lh: string; rhp: string; fills: Fill[]; every?: boolean; color?: Color; ly?: string;
 }
 export interface Note {
   t: number; d: number;
@@ -53,10 +56,10 @@ export function buildSequence(cfg: MusicConfig): Sequence {
   const p = progOf(cfg), min = isMinor(cfg), key = tonic(cfg.key, min), M = cfg.meter || 4;
   let base = tokensOf(cfg);
   if (!base.length) base = ['I'];
-  type Slot = { tok: string; k: number; si: number; sec?: Section; dur?: number };
-  let slots: Slot[] = base.map((tok, k) => ({ tok, k, si: 0, dur: cfg.durs?.[k] }));
+  type Slot = { tok: string; k: number; si: number; sec?: Section; dur?: number; ly?: string };
+  let slots: Slot[] = base.map((tok, k) => ({ tok, k, si: 0, dur: cfg.durs?.[k], ly: cfg.ly?.[k] }));
   if (cfg.arr) {
-    slots = cfg.arr.flatMap((sec, si) => Array.from({ length: sec.n }).flatMap(() => (sec.pr ? sec.pr.split(' ') : base).map((tok, k) => ({ tok, k, si, sec, dur: sec.pr ? sec.du?.[k] : cfg.durs?.[k] }))));
+    slots = cfg.arr.flatMap((sec, si) => Array.from({ length: sec.n }).flatMap((_, r) => (sec.pr ? sec.pr.split(' ') : base).map((tok, k, own) => ({ tok, k, si, sec, ly: sec.ly?.[r * own.length + k], dur: sec.pr ? sec.du?.[k] : cfg.durs?.[k] }))));
     if (cfg.end) slots.push({ tok: cfg.end, k: -1, si: cfg.arr.length, sec: { lab: 'Final', lh: 'endL', rh: 'endR', n: 1 } });
   }
   const chords = slots.map(s => colorize(parseRoman(s.tok, key)!, s.sec?.co || cfg.color));
@@ -67,10 +70,10 @@ export function buildSequence(cfg: MusicConfig): Sequence {
   let pv: number[] | null = null, pb: number | null = null;
   for (let pass = 0; pass < 2; pass++) chords.forEach((c, i) => {
     voices[i] = pv = cfg.voic === 'root' ? stack(pcs[i], 60) : nearestVoicing(pcs[i], pv);
-    const lh = slots[i].sec?.lh || cfg.lh;
-    basses[i] = pb = nearestBass(lh === 'pedal' ? key.pc : bassTone(c, tones[i]).pc, pb, cfg.bassLo, cfg.bassHi);
+    const lh = slots[i].sec?.lh || cfg.lh, rh = slots[i].sec?.rh || cfg.rh;
+    basses[i] = pb = nearestBass(lh === 'pedal' ? key.pc : bassTone(c, tones[i]).pc, pb, ...(lh === 'balada' && rh.startsWith('frase') ? [] : [cfg.bassLo, cfg.bassHi]));
     // El 1–5–8 sube una octava: si acabaría en una tecla de la derecha, empieza una octava más abajo.
-    if (lh === 'balada' && voices[i].includes(pb + 12) && pb >= 48) basses[i] = pb -= 12;
+    if (lh === 'balada' && !rh.startsWith('frase') && voices[i].includes(pb + 12) && pb >= 48) basses[i] = pb -= 12;
   });
 
   let start = 0;
@@ -82,7 +85,7 @@ export function buildSequence(cfg: MusicConfig): Sequence {
     const x: SeqChord = {
       c, tn: tones[i], name, start, dur: own, rh: voices[i], B: basses[i], k: s.k, si: s.si, sec: s.sec?.lab,
       lh, rhp: s.sec?.rh || cfg.rh, fills: s.k < 0 ? [] : s.sec?.fl || (s.sec ? [] : cfg.fills || []),
-      every: s.sec?.ev ?? cfg.every, color: s.sec?.co || cfg.color
+      ly: s.ly, every: s.sec?.ev ?? cfg.every, color: s.sec?.co || cfg.color
     };
     start += own;
     return x;

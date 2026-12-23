@@ -25,13 +25,15 @@ export function gameFor(level: number, day: string): { game: GameId; level: Game
   if (at('retoear')) menu.push({ game: 'oido', level: past('retoearc') ? 'C' : 'A' }, { game: 'construye', level: past('retoearc') ? 'C' : past('retoinv') ? 'B' : 'A' });
   if (past('retowhat')) menu.push({ game: 'nombra', level: past('retoinv') ? 'B' : 'A' });
   if (past('retovoice')) menu.push({ game: 'conduccion', level: 'A' });
+  if (past('retoeco')) menu.push({ game: 'eco', level: past('oda') && level > stepById('escalas')!.level.n ? 'C' : past('posiciones') ? 'B' : 'A' });
+  if (past('retocif')) menu.push({ game: 'cifrado', level: past('sept7') ? 'B' : 'A' });
   if (past('retoprog4')) menu.push({ game: 'progresiones', level: past('retoprog') ? 'B' : 'A' });
   const n = Number(day.replace(/-/g, '')) % 9973;
   return menu[n % menu.length];
 }
 
 export const GAME_TITLES: Record<GameId, string> = {
-  construye: 'Construye', nombra: '¿Qué acorde es?', oido: 'Oído', progresiones: 'Progresiones', conduccion: 'Conducción', ritmo: 'Ritmo'
+  construye: 'Construye', nombra: '¿Qué acorde es?', oido: 'Oído', progresiones: 'Progresiones', conduccion: 'Conducción', ritmo: 'Ritmo', eco: 'Eco', cifrado: 'Cifrado'
 };
 
 function warmReason(s: AppState, l: Level) {
