@@ -125,6 +125,19 @@
      "quiz": {"game": "ritmo", "level": "A", "n": 3}
     },
     {
+     "id": "libre2",
+     "kind": "play",
+     "title": "Improvisa con tres notas",
+     "body": [
+      {"p": "Las mismas tres teclas, **Sol, Do y Re**, pero ahora mandas tú: el orden, el ritmo y los silencios. La app pone los graves."},
+      {"p": "Prueba a repetir una idea de tres notas y cambiarle solo el final. Las notas amarillas son un ejemplo distinto cada vez: puedes seguirlas o no hacerles caso."}
+     ],
+     "goal": "Un minuto sin parar. Deja al menos un silencio largo.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "quinta", "rh": "impro", "bpm": 64, "pool": [67, 72, 74]},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
      "id": "quietap",
      "kind": "piece",
      "title": "Tu pieza: la mano quieta, con ritmo",
@@ -153,7 +166,7 @@
      "body": [
       {"p": "En el piano todo se mide en **semitonos**: de una tecla a la de al lado, contando también las negras. Dos semitonos forman un **tono**."},
       {"ex": [{"l": "Semitono: Mi → Fa", "k": "notes", "notes": [[64, "Mi"], [65, "Fa"]]}, {"l": "Tono: Do → Re", "k": "notes", "notes": [[60, "Do"], [62, "Re"]]}]},
-      {"p": "Entre las cinco teclas negras nunca hay un semitono, siempre un tono o más. Por eso en el nivel {n:impro2} no podías fallar: forman la **escala pentatónica**, la escala sin choques."},
+      {"p": "Entre las cinco teclas negras nunca hay un semitono, siempre un tono o más. Por eso en el nivel {n:impro2} no podías fallar: forman la **escala pentatónica**, la escala que menos choca."},
       {"ex": [{"l": "Las cinco teclas negras", "k": "notes", "notes": [[66, "Fa♯"], [68, "Sol♯"], [70, "La♯"], [73, "Do♯"], [75, "Re♯"], [78, "Fa♯"]]}]},
       {"p": "Contar semitonos es lo único que necesitas para construir cualquier acorde. Es lo que viene ahora."}
      ],
@@ -217,11 +230,24 @@
      "speed": 0.8
     },
     {
+     "id": "libre3",
+     "kind": "play",
+     "title": "Improvisa dentro del acorde",
+     "body": [
+      {"p": "En cada compás solo puedes usar las tres notas del acorde que suena: en Do, **Do, Mi y Sol**; en Lam, **La, Do y Mi**. De una en una, en el orden que quieras."},
+      {"p": "Las teclas buenas se marcan con un punto y cambian con el acorde. Son las notas más seguras que existen: vayas a la que vayas, encaja."}
+     ],
+     "goal": "Tres vueltas cambiando de notas justo cuando cambia el acorde.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "uno", "rh": "impro", "bpm": 72, "pool": "acorde"},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "curso2-2",
      "kind": "piece",
      "title": "Tu pieza: los cuatro acordes con las dos manos",
      "body": [
-      {"p": "Añade tú la izquierda: la fundamental con su octava (meñique y pulgar) al empezar cada acorde, larga. Do, La, Fa y Sol. Si no llegas a la octava, toca solo la nota de abajo."}
+      {"p": "Añade tú la izquierda: la fundamental con su octava (meñique y pulgar) al empezar cada acorde, larga. Do, La, Fa y Sol. En Do, la octava de arriba es la misma tecla que tu pulgar derecho, así que ahí la izquierda toca solo la de abajo. Y si no llegas a la octava, hazlo igual en los demás."}
      ],
      "goal": "Dos vueltas con las dos manos.",
      "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76},
@@ -303,6 +329,19 @@
      "speed": 0.6
     },
     {
+     "id": "libre4",
+     "kind": "play",
+     "title": "Improvisa con las técnicas",
+     "body": [
+      {"p": "Improvisar también es decidir **cómo** acompañas. Los cuatro acordes no cambian; en cada uno eliges tú: negras, partido, arpegio o dos notas que se turnan."},
+      {"p": "Empieza eligiendo una por vuelta. Cuando te salga, cambia en mitad de la vuelta."}
+     ],
+     "goal": "Cuatro vueltas sin que haya dos iguales.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "acomp", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "texp",
      "kind": "piece",
      "title": "Tu pieza: estrofa y estribillo",
@@ -330,9 +369,9 @@
      "kind": "listen",
      "title": "Antes y después",
      "body": [
-      {"p": "Los mismos cuatro acordes, primero sin rellenos y después con ellos."},
-      {"ex": [{"l": "Sin rellenos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "bloque", "bpm": 84, "custom": "I vi IV V", "voic": "root"}}, {"l": "Con rellenos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "mix4", "bpm": 84, "custom": "I vi IV V", "voic": "root"}}]},
-      {"p": "Los **adornos** (también se llaman rellenos) son gestos cortos al final del compás o antes de cambiar de acorde. Usan notas del acorde o de sus alrededores, así que nunca chocan."}
+      {"p": "Los mismos cuatro acordes, primero sin adornos y después con ellos."},
+      {"ex": [{"l": "Sin adornos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "bloque", "bpm": 84, "custom": "I vi IV V", "voic": "root"}}, {"l": "Con adornos", "k": "music", "cfg": {"key": 0, "lh": "red", "rh": "mix4", "bpm": 84, "custom": "I vi IV V", "voic": "root"}}]},
+      {"p": "Los **adornos** son gestos cortos al final del compás o antes de cambiar de acorde. Usan notas del acorde o de sus alrededores, así que casi nunca chocan."}
      ],
      "goal": "Escucha las dos versiones y fíjate en qué pasa en los tiempos 3 y 4.",
      "theory": "acompanar"
@@ -352,11 +391,11 @@
     {
      "id": "curso2-3",
      "kind": "play",
-     "title": "El primer adorno: sus2",
+     "title": "El adorno sus2",
      "body": [
       {"p": "En los tiempos 1 y 2, el acorde. En el 3 y el 4, pártelo y cambia la nota de en medio, la 3.ª, por la que tiene justo debajo, la 2.ª: por eso se llama **sus2**. El orden es arriba, medio, abajo y otra vez arriba. En Do: **Sol, Re, Do, Sol**. En Lam: Mi, Si, La, Mi. En Fa: Do, Sol, Fa, Do. En Sol: Re, La, Sol, Re."}
      ],
-     "goal": "Dos vueltas con el relleno en los cuatro acordes.",
+     "goal": "Dos vueltas con el adorno en los cuatro acordes.",
      "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2f", "bpm": 76},
      "you": "R",
      "speed": 0.6
@@ -366,10 +405,24 @@
      "kind": "play",
      "title": "Giro en el tiempo 4",
      "body": [
-      {"p": "Acorde en los tiempos 1, 2 y 3. En el 4, desde la 5.ª del acorde: sube un paso, vuelve, baja un paso y cae en el acorde siguiente. En Do: **Sol, La, Sol, Fa** → Lam."}
+      {"p": "Acorde en los tiempos 1, 2 y 3. En el 4, desde la 5.ª del acorde: sube un paso, vuelve, baja un paso y cae en el acorde siguiente. En Do: **Sol, La, Sol, Fa** → Lam."},
+      {"p": "Verás que el acorde sale con los dedos **1-2-4** en vez de 1-3-5: así te queda libre el 5 para la nota de arriba del giro."}
      ],
      "goal": "Dos vueltas sin perder el tiempo.",
      "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "turn", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
+     "id": "libre5",
+     "kind": "play",
+     "title": "Tú decides el adorno",
+     "body": [
+      {"p": "Toca el acorde en negras y mete un adorno solo cuando te apetezca: **salto de octava, sus2 o giro**. No hace falta que haya uno en cada compás."},
+      {"p": "Si dudas, un acorde sin adorno siempre queda bien."}
+     ],
+     "goal": "Cuatro vueltas con dos adornos en cada una, nunca en el mismo sitio.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "adorna", "bpm": 76},
      "you": "R",
      "speed": 0.6
     },
@@ -456,6 +509,18 @@
      "speed": 0.8
     },
     {
+     "id": "libre6",
+     "kind": "play",
+     "title": "Improvisa con Re, Mi y Fa",
+     "body": [
+      {"p": "Sigue tocando en los tiempos 3, 4 y 5, pero desordena las tres notas: **Fa, Mi, Re**, o **Mi, Fa, Mi**, o una sola muy larga. Sobre La, acuérdate de cambiar Fa por **Do♯**."}
+     ],
+     "goal": "Tres vueltas sin repetir dos compases seguidos.",
+     "music": {"custom": "i5 bVI5 iv5 V5", "key": 2, "min": true, "meter": 6, "voic": "root", "lh": "r5", "rh": "imp3", "bpm": 88, "pool": [62, 64, 65]},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "curso1-4",
      "kind": "piece",
      "title": "Tu pieza: la parte A con las dos manos",
@@ -516,6 +581,19 @@
      "music": {"custom": "I vi IV V", "key": 7, "voic": "root", "lh": "red", "rh": "redonda", "bpm": 76},
      "you": "R",
      "speed": 0.6
+    },
+    {
+     "id": "libre7",
+     "kind": "play",
+     "title": "Improvisa en Sol",
+     "body": [
+      {"p": "Cinco notas de la escala de Sol: **Sol, La, Si, Re y Mi**. Con ellas no tienes que preocuparte del Fa♯."},
+      {"p": "Sol es la casa: termina ahí tus frases y notarás que descansan."}
+     ],
+     "goal": "Un minuto terminando al menos tres frases en Sol.",
+     "music": {"custom": "I vi IV V", "key": 7, "voic": "root", "lh": "uno", "rh": "impro", "bpm": 76, "pool": [67, 69, 71, 74, 76]},
+     "you": "R",
+     "speed": 0.8
     },
     {
      "id": "transpp",
@@ -624,6 +702,19 @@
      "speed": 0.6
     },
     {
+     "id": "libre8",
+     "kind": "play",
+     "title": "Tararea y búscalo",
+     "body": [
+      {"p": "Pon la balada y **tararea** cualquier cosa encima, tres o cuatro notas. Después búscalas en el piano: casi seguro que están entre **Do, Re, Mi, Sol y La**."},
+      {"p": "Así se inventan las melodías: primero en la cabeza y luego en los dedos. Aciertas a la tercera o a la cuarta, y es lo normal."}
+     ],
+     "goal": "Encuentra en el teclado una melodía que hayas tarareado tú.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "impro", "bpm": 76, "pool": [72, 74, 76, 79, 81]},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
      "id": "balada",
      "kind": "piece",
      "title": "Tu balada, cantando encima",
@@ -689,6 +780,19 @@
      ],
      "goal": "Dos vueltas seguidas en velocidad Lenta.",
      "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "balada", "rh": "redonda", "bpm": 72},
+     "you": "both",
+     "speed": 0.6
+    },
+    {
+     "id": "libre9",
+     "kind": "play",
+     "title": "Una nota encima de tu 1–5–8",
+     "body": [
+      {"p": "Por primera vez improvisas con las dos manos en marcha. La izquierda no para con su **1–5–8**; la derecha toca **una sola nota por compás**, la que quieras de Do, Re, Mi, Sol y La."},
+      {"p": "Si la izquierda se para, quita la derecha un compás y vuelve a entrar. Elegir una nota larga es más difícil de lo que parece, y suena muy bien."}
+     ],
+     "goal": "Dos vueltas sin que la izquierda se detenga.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "balada", "rh": "una", "bpm": 72, "pool": [72, 74, 76, 79, 81]},
      "you": "both",
      "speed": 0.6
     },
@@ -765,6 +869,19 @@
      "speed": 0.6
     },
     {
+     "id": "libre10",
+     "kind": "play",
+     "title": "Pregunta y respuesta",
+     "body": [
+      {"p": "La app toca una frase de dos compases, sobre Lam y Fa. Tú contestas en los dos siguientes, sobre Do y Sol, con **Do, Re, Mi, Sol y La**."},
+      {"p": "Copia el ritmo de la pregunta y cambia las notas: suena a conversación. Cada vuelta la pregunta es distinta."}
+     ],
+     "goal": "Cuatro respuestas, cada una con el ritmo de su pregunta.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "pregunta", "rh": "responde", "bpm": 80, "pool": [72, 74, 76, 79, 81]},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
      "id": "cancion1",
      "kind": "piece",
      "title": "Tu primera canción entera",
@@ -836,6 +953,19 @@
      "speed": 0.6
     },
     {
+     "id": "libre11",
+     "kind": "play",
+     "title": "Adornar y callar",
+     "body": [
+      {"p": "Un compás con el acorde largo y el siguiente con el adorno que quieras: **giro, sus2 rápido o cascada**. El hueco es lo que hace que el adorno luzca."},
+      {"p": "Luego rompe la regla y decide tú dónde van los silencios."}
+     ],
+     "goal": "Tres vueltas con más silencio que adornos.",
+     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "adorna2", "bpm": 76},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "curso2-9",
      "kind": "piece",
      "title": "Tu pieza con todos los adornos",
@@ -863,7 +993,7 @@
      "title": "Una nota que tira",
      "body": [
       {"p": "Tres acordes de tres notas: **Lam – Fa – Rem**, y vuelta a Lam. Primero quietos; después, con la nota de en medio moviéndose:"},
-      {"ex": [{"l": "Quietos", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "redonda", "bpm": 66, "bassLo": 45, "bassHi": 57}}, {"l": "Respirando", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "respira", "bpm": 66, "bassLo": 45, "bassHi": 57}}, {"l": "Las dos manos", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "puente", "bpm": 66, "bassLo": 45, "bassHi": 57}}]},
+      {"ex": [{"l": "Quietos", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "redonda", "bpm": 66, "bassLo": 45, "bassHi": 57}}, {"l": "Respirando", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "respira", "bpm": 66, "bassLo": 45, "bassHi": 57}}, {"l": "Las dos manos", "k": "music", "cfg": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "respira", "bpm": 66, "bassLo": 45, "bassHi": 57}}]},
       {"p": "La nota de en medio, la 3.ª, tiene dos vecinas: la **2.ª**, justo debajo, y la **4.ª**, justo encima. Cuando tocas una de ellas, el oído pide que vuelva a la 3.ª. Esa espera es lo que emociona. La 2.ª ya la usaste en tus adornos **sus2**; con la 4.ª, el acorde se llama **sus4**."}
      ],
      "goal": "Escucha las tres versiones y canta la nota que se mueve."
@@ -907,28 +1037,41 @@
      "speed": 0.6
     },
     {
-     "id": "puente",
+     "id": "respirados",
      "kind": "play",
-     "title": "El puente: cada mano hacia un lado",
+     "title": "Las dos manos respiran a la vez",
      "body": [
-      {"p": "La izquierda sigue con **2.ª, 3.ª, 4.ª, 3.ª** y la derecha hace lo contrario: **4.ª, 3.ª, 2.ª, 3.ª**. Se separan y se encuentran siempre en la 3.ª, en los tiempos 2 y 4."},
-      {"p": "Empieza solo con Lam, muy despacio: izquierda **Si, Do, Re, Do** y derecha **Re, Do, Si, Do**. Cuando salga sin pensar, añade Fa y Rem."}
+      {"p": "Ahora las dos manos hacen lo mismo, una octava aparte: **2.ª, 3.ª, 4.ª, 3.ª**. Se mueven juntas, en la misma dirección."},
+      {"p": "En Lam, las dos tocan **Si, Do, Re, Do** en medio. Ojo: en la izquierda son los dedos 4, 3 y 2, y en la derecha, 2, 3 y 4. Empieza solo con Lam hasta que no lo pienses."}
      ],
-     "goal": "Una vuelta entera con las dos manos, aunque sea en velocidad Lenta.",
-     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "puente", "bpm": 60, "bassLo": 45, "bassHi": 57},
+     "goal": "Una vuelta entera con las dos manos, aunque sea en Lenta.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "respira", "bpm": 60, "bassLo": 45, "bassHi": 57},
      "you": "both",
      "speed": 0.6
+    },
+    {
+     "id": "libre12",
+     "kind": "play",
+     "title": "Respira como quieras",
+     "body": [
+      {"p": "El pulgar y el meñique siguen quietos, y la nota de en medio la llevas tú: **2.ª, 3.ª o 4.ª**, en el orden que quieras. Solo una regla: en el tiempo 4, vuelve a la **3.ª**."},
+      {"p": "Prueba a quedarte dos tiempos en la 4.ª antes de volver. Cuanto más tarda, más emociona."}
+     ],
+     "goal": "Tres vueltas volviendo siempre a la 3.ª antes de cambiar de acorde.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "red", "rh": "respiralib", "bpm": 66, "bassLo": 45, "bassHi": 57},
+     "you": "R",
+     "speed": 0.8
     },
     {
      "id": "respirapz",
      "kind": "piece",
      "title": "Tu pieza: acordes que respiran",
      "body": [
-      {"p": "Tres acordes y seis maneras de tocarlos: **quieto → respira → fluye → la mano quieta → el puente → se aleja**, y un Lam final. Crece hasta el puente y termina casi en silencio."},
+      {"p": "Tres acordes y seis maneras de tocarlos: **quieto → respira → fluye → la mano quieta → a la vez → se aleja**, y un Lam final. Crece hasta que se juntan las dos manos y termina casi en silencio."},
       {"p": "En la última parte, la derecha toca Lam en arpegio con la 2.ª dentro: **La, Si, Do, Mi**."}
      ],
      "goal": "La pieza entera tocando tú la derecha; después, con las dos manos.",
-     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "redonda", "bpm": 66, "bassLo": 45, "bassHi": 57, "end": "i", "arr": [{"lab": "Quieto", "lh": "triada", "rh": "redonda", "n": 1, "t": "Solo los acordes. Deja que suenen."}, {"lab": "Respira", "lh": "triada", "rh": "respira", "n": 1, "t": "Se mueve la nota de en medio."}, {"lab": "Fluye", "lh": "red", "rh": "respirap", "n": 1, "t": "Lo mismo, partido."}, {"lab": "La mano quieta", "lh": "respiraL", "rh": "ancla", "n": 1, "t": "La derecha no se mueve; respira la izquierda."}, {"lab": "El puente", "lh": "respiraL", "rh": "puente", "n": 2, "t": "Las dos manos, cada una hacia un lado."}, {"lab": "Se aleja", "lh": "triada", "rh": "anclarp", "n": 1, "t": "Lam en arpegio, cada vez más suave."}]},
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "triada", "rh": "redonda", "bpm": 66, "bassLo": 45, "bassHi": 57, "end": "i", "arr": [{"lab": "Quieto", "lh": "triada", "rh": "redonda", "n": 1, "t": "Solo los acordes. Deja que suenen."}, {"lab": "Respira", "lh": "triada", "rh": "respira", "n": 1, "t": "Se mueve la nota de en medio."}, {"lab": "Fluye", "lh": "red", "rh": "respirap", "n": 1, "t": "Lo mismo, partido."}, {"lab": "La mano quieta", "lh": "respiraL", "rh": "ancla", "n": 1, "t": "La derecha no se mueve; respira la izquierda."}, {"lab": "A la vez", "lh": "respiraL", "rh": "respira", "n": 2, "t": "Las dos manos respiran juntas."}, {"lab": "Se aleja", "lh": "triada", "rh": "anclarp", "n": 1, "t": "Lam en arpegio, cada vez más suave."}]},
      "you": "R",
      "speed": 0.8
     }
@@ -1037,6 +1180,19 @@
      "quiz": {"game": "conduccion", "level": "A", "n": 3}
     },
     {
+     "id": "libre13",
+     "kind": "play",
+     "title": "Elige tú la posición",
+     "body": [
+      {"p": "Cada acorde tiene tres posiciones y ahora las eliges tú: dos por compás, subiendo o bajando. La **nota de arriba** es la que se oye como melodía."},
+      {"p": "Escucha solo esa nota de arriba y mueve la mano hacia donde quieras que vaya."}
+     ],
+     "goal": "Dos vueltas haciendo que la nota de arriba suba y otras dos haciendo que baje.",
+     "music": {"prog": "pop4", "key": 0, "voic": "root", "lh": "red", "rh": "posturas", "bpm": 66},
+     "you": "R",
+     "speed": 0.6
+    },
+    {
      "id": "baladainv",
      "kind": "piece",
      "title": "Tu balada, versión pianista",
@@ -1095,6 +1251,19 @@
      "you": "L",
      "speed": 0.6,
      "theory": "inversiones"
+    },
+    {
+     "id": "libre14",
+     "kind": "play",
+     "title": "Vecinos cuando te apetezca",
+     "body": [
+      {"p": "Los cuatro acordes, largos. Cuando quieras, vete al **vecino** en el tiempo 3 y vuelve en el 4; cuando no, quédate. En Fa, siempre quieto."},
+      {"p": "La izquierda aguanta su nota, así que nunca puede salir mal: si dudas, no te muevas."}
+     ],
+     "goal": "Cuatro vueltas con uno o dos vecinos en cada una.",
+     "music": {"prog": "pop4", "key": 0, "voic": "smooth", "lh": "red", "rh": "vecinolib", "bpm": 72},
+     "you": "R",
+     "speed": 0.8
     },
     {
      "id": "pasop1",
@@ -1180,6 +1349,19 @@
      "quiz": {"game": "ritmo", "level": "B", "n": 3}
     },
     {
+     "id": "libre15",
+     "kind": "play",
+     "title": "Tres notas y mucho ritmo",
+     "body": [
+      {"p": "Solo **Do, Re y Mi**. Lo que improvisas aquí es el ritmo: notas que caen en la «y», notas que se alargan y sitios donde no suena nada."},
+      {"p": "Da igual la nota: una sola tecla con buen ritmo gana a diez sin él."}
+     ],
+     "goal": "Un minuto. Prueba una vuelta entera con una sola nota.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "tresillo", "rh": "improsi", "bpm": 88, "pool": [72, 74, 76]},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
      "id": "sincopap",
      "kind": "piece",
      "title": "Tu balada con síncopa",
@@ -1251,6 +1433,19 @@
      "music": {"custom": "vi IV I V", "key": 0, "voic": "root", "lh": "uno", "rh": "rebote", "bpm": 76},
      "you": "R",
      "speed": 0.6
+    },
+    {
+     "id": "libre16",
+     "kind": "play",
+     "title": "Improvisa en tresillos",
+     "body": [
+      {"p": "Notas de La menor: **La, Do, Re, Mi y Sol**. Mezcla notas largas con algún grupo de tres: **«1-la-li»** y descansas."},
+      {"p": "Un tresillo suelto llama la atención; muchos seguidos cansan. Úsalo para llegar a una nota larga."}
+     ],
+     "goal": "Un minuto con un tresillo, como mucho, en cada compás.",
+     "music": {"custom": "vi IV I V", "key": 0, "voic": "smooth", "lh": "red", "rh": "improt", "bpm": 72, "pool": [69, 72, 74, 76, 79]},
+     "you": "R",
+     "speed": 0.8
     },
     {
      "id": "mareap",
@@ -1325,6 +1520,19 @@
      "speed": 0.6
     },
     {
+     "id": "libre17",
+     "kind": "play",
+     "title": "Tu primer solo de blues",
+     "body": [
+      {"p": "Tres notas bastan para un solo: **Do, Mi♭ y Fa**. El Mi♭ choca un poco con el Mi del acorde, y ese roce **es** el blues."},
+      {"p": "Toca una frase corta, repítela sobre el acorde de Fa y contéstala al final. Así están hechos muchísimos blues."}
+     ],
+     "goal": "Los 12 compases con la misma frase tres veces.",
+     "music": {"prog": "blues", "key": 0, "lh": "rock56", "rh": "impro", "bpm": 110, "swing": 0.33, "pool": [72, 75, 77]},
+     "you": "R",
+     "speed": 0.8
+    },
+    {
      "id": "rockp",
      "kind": "piece",
      "title": "Tu rock and roll",
@@ -1341,8 +1549,8 @@
   {
    "n": 18,
    "block": 2,
-   "title": "Improvisar: escalas que no fallan",
-   "hook": "Con cinco o seis notas bien elegidas puedes inventar melodías encima de cualquier base. Empiezas sobre la balada y terminas sobre el blues.",
+   "title": "Improvisar: melodías con más notas",
+   "hook": "Llevas improvisando con pocas notas desde el principio. Ahora aprendes las escalas enteras para inventar melodías encima de cualquier base. Empiezas sobre la balada y terminas sobre el blues.",
    "outcome": "una improvisación sobre el blues",
    "piece": "Improvisación sobre el blues",
    "steps": [
@@ -1361,9 +1569,9 @@
     {
      "id": "escalas",
      "kind": "learn",
-     "title": "Escalas que no fallan",
+     "title": "Escalas para improvisar",
      "body": [
-      {"p": "La forma más fácil de improvisar es tocar con la **escala pentatónica**: cinco notas que no chocan con los acordes de la tonalidad."},
+      {"p": "La forma más fácil de improvisar es tocar con la **escala pentatónica**: cinco notas que chocan muy poco con los acordes de la tonalidad. Alguna roza, como el Do sobre el acorde de Sol: si te chirría, muévete a la tecla de al lado y lo que era un fallo parece un adorno."},
       {"ex": [{"l": "Pentatónica de Do", "k": "notes", "notes": [[60, "Do"], [62, "Re"], [64, "Mi"], [67, "Sol"], [69, "La"], [72, "Do"]]}, {"l": "Pentatónica de La menor", "k": "notes", "notes": [[69, "La"], [72, "Do"], [74, "Re"], [76, "Mi"], [79, "Sol"], [81, "La"]]}, {"l": "Escala de blues", "k": "notes", "notes": [[60, "Do"], [63, "Mi♭"], [65, "Fa"], [66, "Fa♯"], [67, "Sol"], [70, "Si♭"], [72, "Do"]]}]},
       {"p": "La de Do mayor y la de La menor tienen **las mismas notas**. En la de blues, el Fa♯ es la «blue note»: pásala de camino, no te quedes en ella."},
       {"li": [{"t": "Cae en una nota del acorde en el tiempo fuerte."}, {"t": "Inventa una idea corta, repítela y cámbiale solo el final."}, {"t": "Pregunta y respuesta: una frase sube y la otra baja."}, {"t": "Deja silencios: respirar también es música."}, {"t": "El ritmo importa más que las notas."}]}
@@ -1510,6 +1718,19 @@
      "goal": "Dos vueltas con la app en la derecha.",
      "music": {"custom": "I V vi IV", "key": 0, "voic": "smooth", "lh": "oct", "rh": "redonda", "bpm": 76, "fills": ["crom"], "every": true},
      "you": "L",
+     "speed": 0.6
+    },
+    {
+     "id": "puente",
+     "kind": "play",
+     "title": "El puente: cada mano hacia un lado",
+     "body": [
+      {"p": "Vuelven los acordes que respiran del nivel {n:respirapz}, ahora con cada mano a lo suyo. La izquierda hace **2.ª, 3.ª, 4.ª, 3.ª** y la derecha, lo contrario: **4.ª, 3.ª, 2.ª, 3.ª**. Se separan y se encuentran siempre en la 3.ª, en los tiempos 2 y 4."},
+      {"p": "Empieza solo con Lam, muy despacio: izquierda **Si, Do, Re, Do** y derecha **Re, Do, Si, Do**. Cuando salga sin pensar, añade Fa y Rem."}
+     ],
+     "goal": "Una vuelta entera con las dos manos, aunque sea en velocidad Lenta.",
+     "music": {"custom": "i bVI iv i", "min": true, "key": 9, "voic": "root", "lh": "respiraL", "rh": "puente", "bpm": 60, "bassLo": 45, "bassHi": 57},
+     "you": "both",
      "speed": 0.6
     },
     {
@@ -1792,7 +2013,7 @@
      "kind": "jam",
      "title": "Crea tu progresión",
      "body": [
-      {"p": "Abre el Jam, ve a «Crear» y elige cuatro acordes, con al menos uno prestado: iv, ♭VII o un dominante como III7. Después escoge un patrón de izquierda, un ritmo de derecha, el color y los rellenos."}
+      {"p": "Abre el Jam, ve a «Crear» y elige cuatro acordes, con al menos uno prestado: iv, ♭VII o un dominante como III7. Después escoge un patrón de izquierda, un ritmo de derecha, el color y los adornos."}
      ],
      "goal": "Una progresión tuya que te guste lo bastante como para tocarla cinco minutos.",
      "jam": true
@@ -1802,7 +2023,7 @@
      "kind": "piece",
      "title": "Tu canción",
      "body": [
-      {"p": "Toca tu progresión con las dos manos usando lo que más te guste de la ruta: inversiones cercanas, una izquierda con movimiento, algún relleno al final de cada vuelta y un final que emocione. Ya no necesitas que nadie te diga qué tocar."}
+      {"p": "Toca tu progresión con las dos manos usando lo que más te guste de la ruta: inversiones cercanas, una izquierda con movimiento, algún adorno al final de cada vuelta y un final que emocione. Ya no necesitas que nadie te diga qué tocar."}
      ],
      "goal": "Tócasela a alguien.",
      "jam": true

@@ -8,7 +8,7 @@ import { LevelRow } from '../ui/levels';
 import { go } from '../ui/router';
 import { PieceRow } from './Pieces';
 
-const ROLE: Record<SessionItem['role'], string> = { warmup: 'Calentar', new: 'Aprender', train: 'Entrenar', free: 'Disfrutar' };
+const ROLE: Record<SessionItem['role'], string> = { warmup: 'Calentar', new: 'Aprender', review: 'Repasar', train: 'Entrenar', free: 'Disfrutar' };
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 export function Today() {

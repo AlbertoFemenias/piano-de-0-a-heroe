@@ -45,7 +45,7 @@ export function Jam() {
     </div>
     <div class="wrap two">
       <section aria-live="polite"><h2>{end ? 'Final' : `Parte ${sec.lab}`}</h2><p class="big">{end ? 'El acorde de casa, largo, para cerrar.' : sec.t}</p>
-        <dl><dt>Izquierda</dt><dd>{LEFT[c.lh].n}</dd><dt>Derecha</dt><dd>{RIGHT[c.rhp].n}</dd><dt>Rellenos</dt><dd>{c.fills.length ? c.fills.map(f => FILLS[f]).join(', ') : 'ninguno'}</dd><dt>Tonalidad</dt><dd>{keyName(st.music)}</dd></dl>
+        <dl><dt>Izquierda</dt><dd>{LEFT[c.lh].n}</dd><dt>Derecha</dt><dd>{RIGHT[c.rhp].n}</dd><dt>Adornos</dt><dd>{c.fills.length ? c.fills.map(f => FILLS[f]).join(', ') : 'ninguno'}</dd><dt>Tonalidad</dt><dd>{keyName(st.music)}</dd></dl>
         <button class="btn alt" onClick={() => { const { arr, end: _e, ...b } = st.music; void arr; update(() => ({ draft: { ...b, voic: 'smooth', lh: end ? 'red' : sec.lh, rh: end ? 'redonda' : sec.rh, fills: end ? [] : sec.fl || [], every: sec.ev, color: sec.co || b.color } })); go('crear') }}>Llevar esta parte a Crear</button></section>
       <section><h2>Las partes de {st.name}</h2><ol class="parts">{st.music.arr!.map((x, i) => <li key={i} aria-current={!end && c.si === i && player.active.value}><b>{x.lab}</b> {x.t}</li>)}</ol>
         <label class="check"><input type="checkbox" checked={stay.value} onChange={e => { stay.value = e.currentTarget.checked }} /> Repetir este estilo al terminar</label></section>
@@ -57,7 +57,7 @@ export function Jam() {
 const MAJ = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], MIN = ['i', 'ii°', 'bIII', 'iv', 'V', 'bVI', 'bVII'];
 const BMAJ = ['iv', 'bVII', 'bVI', 'III7', 'II7', 'V7'], BMIN = ['I', 'IV', 'v', 'bII', 'V7'];
 const DEFAULT: MusicConfig = { custom: 'I V vi IV', key: 0, lh: 'balada', rh: 'redonda', bpm: 76, color: 'tri', voic: 'smooth', drums: 'balada' };
-const HIDE = new Set(['endL', 'endR', 'tres0', 'mix6', 'none']);
+const HIDE = new Set(['endL', 'endR', 'tres0', 'mix6', 'none', 'improsi', 'improt', 'una', 'responde', 'pregunta', 'imp3', 'acomp', 'adorna', 'adorna2', 'respiralib', 'posturas', 'vecinolib']);
 const SIX = new Set(['r5', 'tres', 'q5', 'ter', 'imp5', 'uno', 'quinta', 'red', 'pedal', 'pulso', 'redonda', 'none', 'ripLb', 'ripRb']), THREE = new Set(['valsL', 'valsR', 'uno', 'quinta', 'red', 'redonda', 'pulso', 'pedal']);
 const allowed = (id: string, m: number) => !HIDE.has(id) && (m === 6 ? SIX.has(id) : m === 3 ? THREE.has(id) : !['r5', 'tres', 'q5', 'ter', 'imp5', 'valsL', 'valsR'].includes(id));
 
@@ -115,7 +115,7 @@ export function Create() {
         <Pick label="Balanceo" value={String(cfg.swing || 0)} opts={[['0', 'Recto'], ['0.18', 'Un poco'], ['0.33', 'Swing'], ...(![0, .18, .33].includes(cfg.swing || 0) ? [[String(cfg.swing), 'Suave'] as [string, string]] : [])]} on={v => set({ swing: +v })} />
         <label class="pick"><span>Tempo: {cfg.bpm} ppm</span><input type="range" min="50" max="160" step="2" value={cfg.bpm} onChange={e => set({ bpm: +e.currentTarget.value })} /></label>
       </div>
-      <h3>Rellenos al final de cada vuelta</h3>
+      <h3>Adornos al final de cada vuelta</h3>
       <div class="chips">{(Object.entries(FILLS) as [Fill, string][]).map(([k, n]) => { const f = cfg.fills || [], on = f.includes(k); return <button key={k} aria-pressed={on} onClick={() => set({ fills: on ? f.filter(x => x !== k) : [...f, k] })}>{n.charAt(0).toUpperCase() + n.slice(1)}</button> })}
         <button aria-pressed={!!cfg.every} disabled={!cfg.fills?.length} onClick={() => set({ every: !cfg.every })}>En todos los acordes</button></div>
       <div class="row">{naming.value ? <form class="save" onSubmit={save}><label for="jamname">Nombre</label><input id="jamname" autofocus maxLength={40} value={name.value} placeholder={`Jam en ${keyName(cfg)}`} onInput={e => { name.value = e.currentTarget.value }} /><button class="btn">Guardar</button><button type="button" class="btn alt" onClick={() => { naming.value = false }}>Cancelar</button></form>

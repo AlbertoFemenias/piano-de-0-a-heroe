@@ -111,6 +111,8 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .items li::before{content:'';position:absolute;left:0;top:.62em;width:12px;height:7px;border-radius:9px;background:var(--red)}
 ol.items li{counter-increment:i;padding-left:30px}ol.items li::before{content:counter(i);background:none;color:var(--red);font:750 18px/1.35 var(--head);top:0;height:auto;width:auto}
 .goal{width:100%;background:var(--soft);padding:14px 18px;font-weight:550}.goal b{color:var(--red);margin-right:4px}
+.foot{position:sticky;bottom:-26px;width:100%;max-width:none!important;margin:auto 0 -26px;padding:10px 0 22px;background:var(--paper);display:grid;gap:10px;z-index:1}.foot::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+.ways{display:flex;flex-wrap:wrap;gap:4px 12px;margin-left:-10px}.rate{flex-wrap:nowrap!important;gap:8px!important}.rate .btn{padding:0 14px;font-size:17px;white-space:nowrap}.rate .go{flex:1}.rate small{font-size:14px;font-weight:600}
 .next{width:100%;padding-top:4px}.next.quiet{position:static!important;margin-left:-10px}
 .field:has(>.perf),.field.demo{display:flex;flex-direction:column}.field>.perf{flex:1}
 @media(max-width:999px){
@@ -222,7 +224,7 @@ input[role=switch]{appearance:none;flex:none;width:58px;height:32px;margin:0;bor
 [data-full=true] .toast{bottom:auto;top:calc(66px + env(safe-area-inset-top));translate:-50% -20px}[data-full=true] .toast[data-on=true]{translate:-50% 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rain{display:none}}
 @media(max-width:999px) and (min-height:900px){.step:not([data-playing=true]):not(.piece)>.field .perf .roll{height:min(26vh,320px)}}
-@media(max-width:999px) and (orientation:portrait) and (min-height:760px){.next{position:sticky;bottom:-26px;background:var(--paper);padding:8px 0 14px;max-width:none}}
+@media(max-width:999px) and (orientation:portrait) and (min-height:760px){.read{gap:10px;padding-top:14px}.read .kind.play{display:none}.read h1{font-size:26px}.goal{padding:9px 14px;font-size:16px;line-height:1.35}.foot{padding-top:6px;gap:8px}.step:not([data-playing=true]):not(.piece):not([data-kind=quiz])>.field .perf .keys{height:64px}}
 @media(max-width:380px){.transport .speed .ic{width:38px}.speed .val{width:64px}.toggles .ic{width:40px}.transport{gap:8px 4px}}
 
 /* Do central: marca fija, también con la tecla encendida */
@@ -249,7 +251,7 @@ button.where{display:flex;align-items:center;gap:6px;border:0;background:none;mi
 .tabs{mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 @media(max-width:560px){.where i{display:none}.tabs{gap:17px;font-size:16px}.jam .lead{display:none}.jam .head{padding-top:18px;margin-bottom:14px;gap:8px}.jam .shelf{padding-bottom:14px}.jam .perf .stage{height:clamp(190px,calc(100dvh - 590px),420px)}.jam .keys{height:104px}.jump{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}.jump a{width:auto;height:44px;border-radius:12px;font-size:17px}
   .transport{grid-template-columns:auto 1fr;grid-auto-flow:row}.transport .speed{grid-column:2;grid-row:1;justify-self:stretch;justify-content:space-between}.transport .toggles{grid-column:1/-1;grid-row:3;justify-content:space-evenly}.transport .toggles .ic{width:auto;flex:1;max-width:72px;height:44px}.transport .skipst{grid-column:3;grid-row:1}}
-@media(max-height:480px) and (orientation:landscape){.toggles .ic span{display:none}.toggles .ic{width:42px;height:42px}.now{min-height:0}.next{position:static}}
+@media(max-height:480px) and (orientation:landscape){.toggles .ic span{display:none}.toggles .ic{width:42px;height:42px}.now{min-height:0}.foot{position:static}}
 
 /* dedos */
 .k[data-f]::after{content:attr(data-f);position:absolute;bottom:28px;display:grid;place-items:center;width:clamp(14px,1.7vw,22px);aspect-ratio:1;border-radius:99px;background:var(--dark);color:#fff;font:700 clamp(10px,1.1vw,14px)/1 var(--body)}
@@ -301,3 +303,6 @@ button.where{display:flex;align-items:center;gap:6px;border:0;background:none;mi
 .score{--h:15px;margin-bottom:3pt}.count{font-size:9pt}.lanes{background-color:#f1e6ea;background-image:linear-gradient(90deg,#b99aa5 1px,transparent 1px);padding:4px 0;border-radius:6px}.lane+.lane,.lane.L{margin-top:6px}.lane i{border-color:#f1e6ea;border-radius:4px}.lane em{color:#2a0a16;font-size:8.500pt;padding-left:4pt;white-space:nowrap}.lane i b{font-size:9pt;padding-left:3px}
 .plan ol>li{grid-template-columns:68pt 1fr;gap:0 8pt;padding:3.500pt 0;margin:0}.plan p{font-size:11pt}.laps{font-size:11pt}.plan li>div{display:block}.plan li h3{display:inline;font-size:11pt;margin-right:5pt}.plan li h3+p{display:inline}.hands2{font-size:10pt!important;gap:0 12pt}
 .plan .items{grid-template-columns:repeat(3,1fr);gap:0 12pt}.plan .items li{padding-left:12pt;font-size:10.500pt}.items li::before{width:7pt;height:5pt}.sheet table{font-size:11.500pt;width:100%}.sheet th,.sheet td{padding-block:4pt}.fam td,.fam th{padding-block:3pt}.modes p{margin-top:5pt}}
+@media(min-width:1000px){.foot{bottom:-30px;margin-bottom:-30px;padding-bottom:26px}}
+/* Teléfonos bajitos: parado, el teclado y los interruptores dejan sitio al texto. */
+@media(max-width:999px) and (orientation:portrait) and (max-height:759px){.read{gap:10px;padding-top:12px}.read .kind{display:none}.read h1{font-size:24px}.goal{padding:8px 12px;font-size:15px;line-height:1.3}.foot{padding-top:4px;gap:6px}.rate .btn{padding:0 11px;font-size:16px;min-height:44px}.step:not([data-playing=true]):not(.piece):not([data-kind=quiz])>.field .perf :is(.stage,.toggles){display:none}}

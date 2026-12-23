@@ -60,6 +60,16 @@ describe('contenido', () => {
       expect(first(g.game, g.level) ?? 0, `${g.game} ${g.level} en el nivel ${l}`).toBeLessThanOrEqual(Math.max(l, 2));
     }
   });
+  test('las dos manos nunca comparten tecla en la ruta', () => {
+    for (const { step } of ALL_STEPS) if (step.music) for (const seed of [1, 2, 3]) {
+      const n = notesOf(buildSequence(step.music), step.music, seed), r = n.filter(x => x.h === 'R');
+      for (const a of n) if (a.h === 'L') expect(r.some(b => b.m === a.m && b.t < a.t + a.d - .01 && a.t < b.t + b.d - .01), `${step.id}, tiempo ${a.t}, ${a.label}`).toBe(false);
+    }
+  });
+  test('se improvisa en cada nivel del 1 al 19', () => {
+    const own = /impro|imp3|imp5|una|responde|acomp|adorna|respiralib|posturas|vecinolib/;
+    for (const l of LEVELS.slice(0, 19)) expect(l.steps.some(s => s.music && (own.test(s.music.rh) || s.id === 'impro2')), l.title).toBe(true);
+  });
   test('la teoría va en el orden de la ruta', () => { const n = CHAPTERS.map(c => c.level); expect(n).toEqual([...n].sort((x, y) => x - y)) });
   test('los enlaces a teoría y los retos existen', () => {
     const ch = new Set(CHAPTERS.map(c => c.id));

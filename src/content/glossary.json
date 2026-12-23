@@ -1,4 +1,5 @@
 [
+ {"term": "Adorno", "def": "Gesto corto entre acordes: giro, cascada, carrerilla…", "chapter": "acompanar"},
  {"term": "Acorde", "def": "Varias notas que suenan a la vez. El básico, la tríada, tiene tres.", "chapter": "triadas"},
  {"term": "Acorde de quinta", "def": "Fundamental y quinta, sin tercera (Do5). Ni mayor ni menor: suena abierto.", "chapter": "triadas"},
  {"term": "Acorde prestado", "def": "Acorde que viene de la tonalidad menor del mismo nombre, como Fam en Do mayor.", "chapter": "progresiones"},
@@ -41,7 +42,6 @@
  {"term": "Progresión", "def": "Serie de acordes que se repite, como I–V–vi–IV.", "chapter": "progresiones"},
  {"term": "Pulso", "def": "El latido regular de la música, lo que marcas con el pie.", "chapter": "ritmo"},
  {"term": "Relativa menor", "def": "Tonalidad menor con las mismas notas que una mayor: La menor de Do mayor.", "chapter": "tonalidad"},
- {"term": "Relleno", "def": "Gesto corto entre acordes: giro, cascada, carrerilla…", "chapter": "acompanar"},
  {"term": "Semitono", "def": "La distancia más pequeña del piano: de una tecla a la de al lado.", "chapter": "distancias"},
  {"term": "Séptima", "def": "Acorde de cuatro notas (1–3–5–7), como Do7 o Domaj7.", "chapter": "cuatro"},
  {"term": "Síncopa", "def": "Golpe fuera del pulso que se alarga por encima del pulso siguiente.", "chapter": "ritmo"},

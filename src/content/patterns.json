@@ -390,25 +390,25 @@
  },
  {
   "id": "vid2",
-  "title": "Rellenos sus2, giros y cascadas",
+  "title": "Adornos sus2, giros y cascadas",
   "tag": "Adornos",
   "difficulty": "Fácil a reto",
   "minutes": 20,
   "level": 11,
-  "hook": "Do – Lam – Fa – Sol con los adornos que hacen sonar a pianista: rellenos sus2, giro, salto de octava, apoyaturas y una cascada.",
+  "hook": "Do – Lam – Fa – Sol con los gestos que hacen sonar a pianista: sus2, giro, salto de octava, apoyaturas y una cascada.",
   "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2f", "bpm": 76},
   "steps": [
    "**Acordes:** Do – Lam – Fa – Sol, en estado fundamental junto al Do central. Izquierda: la fundamental con su octava, larga.",
    "**Elige una variante**: cada una añade un adorno distinto. Escúchala y mírala en el paso a paso.",
    "**Sus2** es cambiar la 3.ª por la 2.ª: Do–Re–Sol en vez de Do–Mi–Sol. En cualquier acorde mayor, la 2.ª está dos semitonos por encima de la fundamental, y la 4.ª del sus4, dos semitonos por debajo de la 5.ª.",
-   "**Pedal:** pisado, cambiándolo con cada acorde, para que el relleno suene unido.",
+   "**Pedal:** pisado, cambiándolo con cada acorde, para que el adorno suene unido.",
    "**Empieza en velocidad lenta**, sobre todo con la cascada (dedos en Do: 3 en Sol, 2 en Re, 1 en Do, y pasa el 3 por encima para seguir bajando)."
   ],
-  "why": "Los rellenos usan notas del propio acorde o de la tonalidad, así que no chocan: solo añaden movimiento entre un acorde y otro. Como todo está en Do, el mismo relleno de Dosus2 sirve para los cuatro acordes y suena como una melodía que vuelve.",
+  "why": "Los adornos usan notas del propio acorde o de la tonalidad, así que chocan poco: solo añaden movimiento entre un acorde y otro. Como todo está en Do, el mismo adorno de Dosus2 sirve para los cuatro acordes y suena como una melodía que vuelve.",
   "ideas": [
-   "No repitas siempre el mismo relleno: mézclalos.",
+   "No repitas siempre el mismo adorno: mézclalos.",
    "Las apoyaturas, de vez en cuando; en todos los acordes pierden la gracia.",
-   "Toca la base en el Jam con la derecha en «Yo toco» y prueba los rellenos tú encima."
+   "Toca la base en el Jam con la derecha en «Yo toco» y prueba los adornos tú encima."
   ],
   "source": {
    "title": "How to Add Fills, Runs and Embellishments to Chords",
@@ -418,22 +418,22 @@
   "variants": [
    {
     "name": "Base en negras",
-    "note": "Los cuatro acordes en estado fundamental, uno en cada tiempo. Domina esto antes de añadir rellenos.",
+    "note": "Los cuatro acordes en estado fundamental, uno en cada tiempo. Domina esto antes de añadir adornos.",
     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "bloque", "bpm": 76}
    },
    {
-    "name": "Relleno sus2 fácil",
+    "name": "Adorno sus2 fácil",
     "note": "Tiempos 1 y 2: el acorde. En el 3 y el 4, el sus2 del acorde partido: arriba, medio, abajo y vuelta arriba (en Do: Sol, Re, Do, Sol).",
     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2f", "bpm": 76}
    },
    {
-    "name": "Relleno sus2 rápido",
-    "note": "El mismo relleno al doble de velocidad y con dos notas más: Sol, Re, Do, Sol, Re, Do.",
+    "name": "Adorno sus2 rápido",
+    "note": "El mismo adorno al doble de velocidad y con dos notas más: Sol, Re, Do, Sol, Re, Do.",
     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2r", "bpm": 76}
    },
    {
     "name": "Sus2 de Do, arriba",
-    "note": "Acordes en el centro y el relleno de Dosus2 una octava más arriba, igual en los cuatro acordes: une toda la progresión como una melodía.",
+    "note": "Acordes en el centro y el adorno de Dosus2 una octava más arriba, igual en los cuatro acordes: une toda la progresión como una melodía.",
     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "sus2c", "bpm": 76}
    },
    {
@@ -458,7 +458,7 @@
    },
    {
     "name": "Todo junto",
-    "note": "Un relleno distinto en cada acorde: sus2, giro, salto de octava y cascada.",
+    "note": "Un adorno distinto en cada acorde: sus2, giro, salto de octava y cascada.",
     "music": {"custom": "I vi IV V", "key": 0, "voic": "root", "lh": "red", "rh": "mix4", "bpm": 76}
    }
   ]
@@ -582,7 +582,7 @@
   "ideas": [
    "Cascada bajando en vez de subiendo.",
    "Más lenta: en corcheas, ocupando dos tiempos.",
-   "En el Jam, actívala en «Rellenos» al final de cada frase."
+   "En el Jam, actívala en «Adornos» al final de cada frase."
   ]
  },
  {

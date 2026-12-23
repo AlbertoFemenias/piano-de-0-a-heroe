@@ -9,6 +9,8 @@ export interface Item { box: number; due: string; ok: number; seen: number }
 export interface Score { streak: number; best: number; ok: number; total: number }
 /** Tempo al que se ha dado por bueno un paso, en pulsos por minuto. */
 export interface Tempo { last: number; best: number }
+/** 1 todavía no, 2 casi, 3 me sale. */
+export interface Feel { g: 1 | 2 | 3; at: string }
 export interface SavedJam { id: string; name: string; cfg: MusicConfig; at: string }
 export interface Settings {
   instrument: Instrument; volume: number; reverb: number; theme: 'auto' | 'light' | 'dark';
@@ -24,6 +26,8 @@ export interface AppState {
   route: number;
   /** Partes de cada pieza marcadas como «Me sale». */
   parts: Record<string, number[]>;
+  /** Cómo dijo la persona que le salía cada paso, y cuándo. */
+  feel: Record<string, Feel>;
   jams: SavedJam[]; draft: MusicConfig | null; read: string[]; settings: Settings;
 }
 
@@ -33,7 +37,7 @@ export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth
 export const addDays = (iso: string, n: number) => { const [y, m, d] = iso.split('-').map(Number); return today(new Date(y, m - 1, d + n, 12)) };
 
 export const blank = (): AppState => ({
-  v: 2, started: false, done: {}, bestRun: {}, days: {}, items: {}, scores: {}, session: { date: '', ids: [] }, last: null, pieces: {}, tempos: {}, route: ROUTE, parts: {},
+  v: 2, started: false, done: {}, bestRun: {}, days: {}, items: {}, scores: {}, session: { date: '', ids: [] }, last: null, pieces: {}, tempos: {}, route: ROUTE, parts: {}, feel: {},
   jams: [], draft: null, read: [],
   settings: { instrument: 'grand', volume: .85, reverb: .25, theme: 'auto', names: 'do', computerKeys: true, guide: false, countIn: true, fingers: true }
 });
@@ -42,7 +46,7 @@ export const blank = (): AppState => ({
 export function normalize(raw: unknown): AppState | null {
   if (!raw || typeof raw !== 'object' || (raw as AppState).v !== 2) return null;
   const b = blank(), s = raw as Partial<AppState>, out = { ...b, ...s, settings: { ...b.settings, ...(s.settings || {}) } };
-  for (const k of ['done', 'bestRun', 'days', 'items', 'scores', 'pieces', 'tempos', 'parts'] as const) if (!out[k] || typeof out[k] !== 'object') (out as Record<string, unknown>)[k] = {};
+  for (const k of ['done', 'bestRun', 'days', 'items', 'scores', 'pieces', 'tempos', 'parts', 'feel'] as const) if (!out[k] || typeof out[k] !== 'object') (out as Record<string, unknown>)[k] = {};
   for (const k of ['jams', 'read'] as const) if (!Array.isArray(out[k])) (out as Record<string, unknown>)[k] = [];
   if (s.route !== ROUTE) { out.last = null; out.route = ROUTE }
   if (!out.session || !Array.isArray(out.session.ids)) out.session = b.session;
@@ -106,7 +110,8 @@ export function completeStep(id: string) {
   markSession(id);
   addPractice(0);
 }
-export function undoStep(id: string) { update(s => { const done = { ...s.done }; delete done[id]; return { done } }) }
+export function undoStep(id: string) { update(s => { const done = { ...s.done }, feel = { ...s.feel }; delete done[id]; delete feel[id]; return { done, feel } }) }
+export const rateStep = (id: string, g: Feel['g']) => update(s => ({ feel: { ...s.feel, [id]: { g, at: today() } } }));
 
 export function markSession(id: string) {
   update(s => { const d = today(), cur = s.session.date === d ? s.session.ids : []; return { session: { date: d, ids: cur.includes(id) ? cur : [...cur, id] } } });

@@ -354,9 +354,9 @@
    {
     "p": "La **dinámica** es el volumen: _p_ (piano, suave), _mf_ (mezzoforte, medio fuerte) y _f_ (forte, fuerte). El **crescendo** va subiendo poco a poco y el **diminuendo**, bajando. Un buen truco: la melodía, un poco más fuerte que el acompañamiento."
    },
-   {"h": "Rellenos y adornos"},
+   {"h": "Adornos"},
    {
-    "p": "Entre acorde y acorde caben gestos cortos: notas de adorno, suspendidos que resuelven, giros, carrerillas o cascadas. Usan notas del acorde o de la tonalidad, así que no chocan. Los tienes todos en la Biblioteca, en Patrones."
+    "p": "Entre acorde y acorde caben gestos cortos: notas de adorno, suspendidos que resuelven, giros, carrerillas o cascadas. Usan notas del acorde o de la tonalidad, así que chocan poco. Los tienes todos en la Biblioteca, en Patrones."
    },
    {"ex": [{"l": "Ver todos los patrones", "k": "go", "to": "patrones"}]}
   ]
@@ -405,7 +405,7 @@
    {
     "p": "En la **menor armónica**, la séptima nota sube un semitono (Sol → Sol♯). Así el acorde de Mi se vuelve mayor y tira con fuerza hacia La: pasa en la cadencia andaluza y en el La mayor de la pieza ambiental en Re menor."
    },
-   {"h": "Pentatónicas: las escalas sin choques"},
+   {"h": "Pentatónicas: las escalas que menos chocan"},
    {
     "p": "Si a la escala mayor le quitas las dos notas que más chocan (la 4.ª y la 7.ª), queda la **pentatónica mayor**, de cinco notas: Do, Re, Mi, Sol y La. La **pentatónica menor** tiene las mismas notas empezando en La: La, Do, Re, Mi y Sol. Las cinco teclas negras forman también una pentatónica."
    },
@@ -593,7 +593,7 @@
    {"p": "Improvisar no es tocar notas al azar: es elegir pocas notas seguras y jugar con el ritmo. Estas ideas funcionan desde el primer día:"},
    {
     "li": [
-     {"t": "**Elige una escala segura.** La pentatónica de la tonalidad no choca con ningún acorde; sobre un blues, la escala de blues."},
+     {"t": "**Elige una escala segura.** La pentatónica de la tonalidad choca muy poco. Si una nota chirría, como Do sobre el acorde de Sol, muévete a la de al lado. Sobre un blues, la escala de blues."},
      {
       "t": "**Cae en notas del acorde en el tiempo fuerte.** En el 1 de cada compás, toca la fundamental, la tercera o la quinta del acorde que suena; entre medias, lo que quieras."
      },

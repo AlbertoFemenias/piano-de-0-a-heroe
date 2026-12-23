@@ -85,8 +85,8 @@ export const SHEETS: Sheet[] = [
     basics: [{ lh: 'red', rh: 'redonda', tip: 'Todos en estado fundamental: la misma forma de mano, que se desplaza.' }, { lh: 'red', rh: 'bloque', tip: 'Cuatro golpes iguales por acorde. Es la base de todo lo demás.' }],
     more: [{ lh: 'balada', rh: 'arpeg', tip: 'El sonido clásico de los 50: todo en arpegio.' }, { lh: 'oompa', rh: 'redonda', tip: 'Bajo y acorde, como un baile lento.' }, { lh: 'oct', rh: 'corch', tip: 'Corcheas seguidas para que se anime.' }],
     extras: [{ lh: 'red', rh: 'sus2f', tip: 'El segundo dedo entra y sale del acorde. El adorno más fácil y el que más luce.' }, { lh: 'red', rh: 'turn', tip: 'Un giro pequeño en el tiempo 4, para llegar al siguiente acorde.' },
-      { lh: 'red', rh: 'hop', tip: 'La nota de arriba salta a su octava.' }, { lh: 'red', rh: 'bump', tip: 'Notas que rozan el acorde desde fuera y caen dentro.' }, { lh: 'red', rh: 'cascsus', tip: 'El relleno grande. Guárdalo para el final de la vuelta.' }],
-    plan: [part('Base', 'red', 'bloque', 2, 'Sin adornos: que se entienda la canción.'), part('Primer adorno', 'red', 'sus2f', 1, 'El relleno fácil, en los cuatro acordes.'),
+      { lh: 'red', rh: 'hop', tip: 'La nota de arriba salta a su octava.' }, { lh: 'red', rh: 'bump', tip: 'Notas que rozan el acorde desde fuera y caen dentro.' }, { lh: 'red', rh: 'cascsus', tip: 'El adorno grande. Guárdalo para el final de la vuelta.' }],
+    plan: [part('Base', 'red', 'bloque', 2, 'Sin adornos: que se entienda la canción.'), part('Primer adorno', 'red', 'sus2f', 1, 'El adorno fácil, en los cuatro acordes.'),
       part('Respira', 'red', 'bloque', 1, 'Vuelve la base. Un adorno destaca cuando antes no lo había.'), part('Giros', 'red', 'turn', 1, 'Ahora el movimiento está en el tiempo 4.'),
       part('Todo', 'red', 'cascsus', 1, 'La cascada, una vez, y a casa.')]
   },

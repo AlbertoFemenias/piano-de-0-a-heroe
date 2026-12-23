@@ -62,6 +62,43 @@ const climb = ([a, b, d]: number[]) => { const p = [[a, b, d], [b, d, a + 12], [
 /** El acorde de la tonalidad en posición fundamental, por encima del Do central. */
 const home = (c: Ctx) => { const r = above(c.seq.key.pc, 61), t = sUp(c, sUp(c, r)); return [r, t, sUp(c, sUp(c, t))] };
 const tone = (c: Ctx, deg: string): Tone | undefined => c.chord.tn.find(t => degreeBase(t.lab) === deg);
+type Beats = [number, number][];
+const FREE: Beats[] = [
+  [[0, 1], [1, 1], [2, 1.5], [3.5, 0.5]], [[0, 1.5], [1.5, 0.5], [2, 2]], [[0, 0.5], [0.5, 0.5], [1, 1], [2, 0.5], [2.5, 1.5]],
+  [[0, 2], [2.5, 0.5], [3, 1]], [[0, 1], [1.5, 0.5], [2, 1], [3, 1]]
+];
+const OFFBEAT: Beats[] = [[[0, 1], [1.5, 0.5], [2.5, 1.5]], [[0.5, 1], [1.5, 1], [3, 1]], [[0, 1.5], [1.5, 1.5], [3, 1]], [[0, 0.5], [1.5, 0.5], [2.5, 0.5], [3.5, 0.5]]];
+const TRIPLETS: Beats[] = [
+  [[0, 1 / 3], [1 / 3, 1 / 3], [2 / 3, 1 / 3], [1, 1], [2, 2]], [[0, 1], [1, 1 / 3], [4 / 3, 1 / 3], [5 / 3, 1 / 3], [2, 2]],
+  [[0, 1 / 3], [1 / 3, 1 / 3], [2 / 3, 1 / 3], [1, 1], [2, 1 / 3], [7 / 3, 1 / 3], [8 / 3, 1 / 3], [3, 1]]
+];
+/** Notas con las que se improvisa: las que marque el ejercicio, las del acorde o la escala de la progresión. */
+const poolOf = (c: Ctx): number[] => {
+  if (c.seq.pool === 'acorde') return c.V;
+  if (c.seq.pool) return c.seq.pool;
+  const sp = c.seq.scale.map(v => mod(c.seq.key.pc + v, 12));
+  return range(17).map(k => 66 + k).filter(m => sp.includes(m % 12));
+};
+/** Una melodía al azar que empieza cada compás en una nota del acorde, si hay alguna entre las permitidas. */
+function melody(c: Ctx, rhythms: Beats[], pool = poolOf(c)): Ev[] {
+  const ct = c.chord.tn.map(t => t.pc);
+  let k = pool.indexOf(c.mem.melody ?? -1);
+  if (k < 0) k = pool.length >> 1;
+  return c.pick(rhythms).map(([t, d], j) => {
+    if (!j) {
+      const start = k, near = pool.map((_, q) => q).filter(q => ct.includes(mod(pool[q], 12))).sort((a, b) => Math.abs(a - start) - Math.abs(b - start));
+      k = near[0] ?? k;
+    } else {
+      const by = c.pick([-2, -1, -1, 1, 1, 2]);
+      // En el borde se da la vuelta, para no quedarse repitiendo la última tecla.
+      k = pool[k + by] !== undefined ? k + by : Math.max(0, Math.min(pool.length - 1, k - by));
+    }
+    c.mem.melody = pool[k];
+    return ev(t, d, [pool[k]], j ? 0.5 : 0.62);
+  });
+}
+/** Las tres posiciones de una tríada, alrededor del centro del teclado. */
+const inversionsNear = (v: number[]) => { const [a, b, d] = v; return [[a, b, d], [b, d, a + 12], a >= 67 ? [d - 12, a, b] : [d, a + 12, b + 12]] };
 const ripT = (c: Ctx, m: number) => {
   const t = tone(c, '3');
   return t ? above(t.pc, m) : sUp(c, sUp(c, m));
@@ -128,6 +165,7 @@ export const LEFT: Record<string, Pattern> = {
   },
   respiraL: { n: 'Acorde que respira (2–3–4–3)', f: c => breathe(c, [c.B, c.T3, c.P5], [-1, 0, 1, 0]).map((n, i) => ev(i, 1, n, i ? 0.46 : 0.6)) },
   espejoL: { n: 'Inversiones que suben', f: c => climb([c.B, c.T3, c.P5]).map((n, i) => ev(i, 1, n, i ? 0.46 : 0.6)) },
+  pregunta: { n: 'La app pregunta', f: c => [ev(0, 4, [c.B], 0.6), ...(c.i % 4 < 2 ? melody(c, FREE) : [])] },
   none: { n: 'Nada (la tocas tú)', f: () => [] },
   valsL: { n: 'Bajo de vals', f: c => [ev(0, 0.95, [c.B], 0.78), ev(1, 0.7, c.LC, 0.42), ev(2, 0.7, c.LC, 0.4)] },
   bossaL: {
@@ -195,7 +233,7 @@ export const RIGHT: Record<string, Pattern> = {
     }
   },
   sus2f: {
-    n: 'Relleno sus2 (fácil)',
+    n: 'Adorno sus2 (fácil)',
     f: c => {
       const C = c.V,
         r = C[0],
@@ -207,7 +245,7 @@ export const RIGHT: Record<string, Pattern> = {
     }
   },
   sus2r: {
-    n: 'Relleno sus2 (rápido)',
+    n: 'Adorno sus2 (rápido)',
     f: c => {
       const C = c.V,
         r = C[0],
@@ -219,7 +257,7 @@ export const RIGHT: Record<string, Pattern> = {
     }
   },
   sus2c: {
-    n: 'Relleno sus2 de la tónica, arriba',
+    n: 'Adorno sus2 de la tónica, arriba',
     f: c => {
       const t = above(c.seq.key.pc, 71),
         s2 = sUp(c, t),
@@ -267,7 +305,7 @@ export const RIGHT: Record<string, Pattern> = {
       );
     }
   },
-  mix4: { n: 'Rellenos variados', f: c => RIGHT[['sus2f', 'turn', 'hop', 'cascsus'][c.i % 4]].f(c) },
+  mix4: { n: 'Adornos variados', f: c => RIGHT[['sus2f', 'turn', 'hop', 'cascsus'][c.i % 4]].f(c) },
   tres0: {
     n: 'Tres notas sin cambio (6 tiempos)',
     f: c => {
@@ -522,61 +560,34 @@ export const RIGHT: Record<string, Pattern> = {
       return [m, b, t ?? m, b, m, b, t ?? m, b].map((x, i) => ev(i * 0.5, 0.5, [x], i % 2 ? 0.42 : 0.56));
     }
   },
-  impro: {
-    n: 'Improvisación (ejemplo)',
+  impro: { n: 'Improvisación (ejemplo)', f: c => melody(c, FREE) },
+  improsi: { n: 'Improvisación con síncopa (ejemplo)', f: c => melody(c, OFFBEAT) },
+  improt: { n: 'Improvisación en tresillos (ejemplo)', f: c => melody(c, TRIPLETS) },
+  una: { n: 'Una nota por compás (ejemplo)', f: c => melody(c, [[[0, 4]], [[0, 4]], [[0, 2], [2, 2]]]) },
+  responde: { n: 'Pregunta la app, respondes tú (ejemplo)', f: c => (c.i % 4 > 1 ? melody(c, FREE) : []) },
+  imp3: {
+    n: 'Improvisa con tres notas (6 tiempos)',
     f: c => {
-      const sp = c.seq.scale.map(v => mod(c.seq.key.pc + v, 12)),
-        pool: number[] = [];
-      for (let m = 66; m <= 82; m++) if (sp.includes(m % 12)) pool.push(m);
-      const rh = c.pick([
-        [
-          [0, 1],
-          [1, 1],
-          [2, 1.5],
-          [3.5, 0.5]
-        ],
-        [
-          [0, 1.5],
-          [1.5, 0.5],
-          [2, 2]
-        ],
-        [
-          [0, 0.5],
-          [0.5, 0.5],
-          [1, 1],
-          [2, 0.5],
-          [2.5, 1.5]
-        ],
-        [
-          [0, 2],
-          [2.5, 0.5],
-          [3, 1]
-        ],
-        [
-          [0, 1],
-          [1.5, 0.5],
-          [2, 1],
-          [3, 1]
-        ]
-      ]);
-      let k = pool.indexOf(c.mem.melody ?? -1);
-      if (k < 0) k = pool.length >> 1;
-      const ct = c.chord.tn.map(t => t.pc);
-      return rh.map(([t, d], j) => {
-        if (!j) {
-          let bd = 99,
-            b = k;
-          pool.forEach((m, q) => {
-            if (ct.includes(m % 12) && Math.abs(q - k) < bd) {
-              bd = Math.abs(q - k);
-              b = q;
-            }
-          });
-          k = b;
-        } else k = Math.max(0, Math.min(pool.length - 1, k + c.pick([-2, -1, -1, 1, 1, 2])));
-        c.mem.melody = pool[k];
-        return ev(t, d, [pool[k]], j ? 0.5 : 0.62);
-      });
+      const dom = c.chord.c.deg === 4, a = above(c.seq.key.pc, 59), p = [a, sUp(c, a), sUp(c, sUp(c, a))];
+      return melody(c, [[[2, 1], [3, 1], [4, 2]], [[2, 1.5], [3.5, 0.5], [4, 2]], [[2, 0.5], [2.5, 0.5], [3, 1], [4, 2]], [[2, 2], [4, 2]]], dom ? [p[0] - 1, ...p.slice(0, 2)] : p.slice(0, 3));
+    }
+  },
+  acomp: { n: 'Técnica a tu gusto (ejemplo)', f: c => RIGHT[c.pick(['bloque', 'partido', 'arpeg', 'alterna'])].f(c) },
+  adorna: { n: 'Adornos a tu gusto (ejemplo)', f: c => RIGHT[c.pick(['bloque', 'bloque', 'hop', 'sus2f', 'turn'])].f(c) },
+  adorna2: { n: 'Adornos con descansos (ejemplo)', f: c => RIGHT[c.i % 2 ? c.pick(['redonda', 'turn', 'sus2r', 'cascsus']) : 'redonda'].f(c) },
+  respiralib: { n: 'Respira a tu gusto (ejemplo)', f: c => breathe(c, c.V, [c.pick([-1, 1, 0]), c.pick([-1, 0, 1]), c.pick([-1, 1]), 0]).map((n, i) => ev(i, 1, n, i ? 0.5 : 0.62)) },
+  posturas: {
+    n: 'Posiciones a tu gusto (ejemplo)',
+    f: c => {
+      const all = inversionsNear(c.V), a = c.pick(all), b = c.pick(all.filter(x => x !== a));
+      return [ev(0, 2, a, 0.62), ev(2, 2, b, 0.54)];
+    }
+  },
+  vecinolib: {
+    n: 'Vecinos a tu gusto (ejemplo)',
+    f: c => {
+      const r = c.chord.c.r.pc, near = c.V.map(m => (mod(m, 12) === r ? m : sUp(c, m)));
+      return c.chord.c.deg === 3 || c.pick([0, 0, 1]) ? [ev(0, 4, c.V, 0.62)] : [ev(0, 2, c.V, 0.62), ev(2, 1, near, 0.54), ev(3, 1, c.V, 0.56)];
     }
   },
   respira: { n: 'Acorde que respira (2–3–4–3)', f: c => breathe(c, c.V, [-1, 0, 1, 0]).map((n, i) => ev(i, 1, n, i ? 0.5 : 0.62)) },

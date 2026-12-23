@@ -54,6 +54,11 @@ describe('sesión de hoy', () => {
     const b = sessionFor({ ...s, done: { ...s.done, [first]: '2026-01-05' }, last: first, session: { date: '2026-01-05', ids: [first] } }, '2026-01-05');
     expect(b.map(i => i.id)).toEqual(a.map(i => i.id));
   });
+  test('lo que casi salía vuelve otro día, y no el mismo', () => {
+    const s = { ...doneUpTo(6), feel: { 'curso2-1': { g: 2 as const, at: '2026-01-04' }, impro: { g: 3 as const, at: '2026-01-01' } } };
+    expect(sessionFor(s, '2026-01-05').find(i => i.role === 'review')?.route).toBe('paso-curso2-1');
+    expect(sessionFor(s, '2026-01-04').some(i => i.role === 'review')).toBe(false);
+  });
   test('con toda la ruta hecha sigue habiendo sesión', () => {
     const s = doneUpTo(25); expect(nextStep(s)).toBeNull();
     expect(sessionFor(s, '2026-01-05').map(i => i.role)).toEqual(['warmup', 'train', 'free']);

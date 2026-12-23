@@ -18,7 +18,8 @@ export interface StageProps {
   romans?: boolean;
   /** Se llama al pulsar una tecla, en pantalla o con el ordenador. */
   onKey?: (m: number) => void;
-  scale?: { root: number; iv: number[] } | null;
+  /** Teclas seguras: una escala, unas teclas concretas o solo las del acorde. */
+  scale?: { root: number; iv: number[]; keys?: number[]; chord?: boolean } | null;
   silentKeys?: boolean;
   label?: string;
 }
@@ -81,7 +82,7 @@ export function Stage({ player, marks, range, roll = true, romans = false, onKey
 
     if (scale && playing && g >= 0) {
       const ch = seq.chords[player.chord.peek()], inChord = new Set(ch?.tn.map(t => t.pc));
-      for (let m = 60; m <= hi; m++) { const pc = mod(m, 12); if (scale.iv.some(v => mod(scale.root + v, 12) === pc)) active.set(m, { c: inChord.has(pc) ? 'full' : 'dot', t: '' }) }
+      for (let m = 60; m <= hi; m++) { const pc = mod(m, 12); if (scale.chord ? inChord.has(pc) && m < 77 : scale.keys ? scale.keys.includes(m) : scale.iv.some(v => mod(scale.root + v, 12) === pc)) active.set(m, { c: inChord.has(pc) ? 'full' : 'dot', t: '' }) }
     }
 
     if (cv && roll) {

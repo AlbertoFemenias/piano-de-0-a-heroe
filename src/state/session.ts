@@ -4,7 +4,7 @@ import { suggestion } from '../content/pieces';
 import type { AppState } from './store';
 
 export interface SessionItem {
-  id: string; role: 'warmup' | 'new' | 'train' | 'free'; title: string; reason: string; route: string;
+  id: string; role: 'warmup' | 'new' | 'review' | 'train' | 'free'; title: string; reason: string; route: string;
 }
 
 export const nextStep = (s: AppState): StepRef | null => {
@@ -61,6 +61,11 @@ export function sessionFor(s: AppState, day: string): SessionItem[] {
   for (const n of next.slice(0, Math.max(want, fresh.length))) out.push({
     id: n.step.id, role: 'new', title: n.step.title, reason: `Nivel ${n.level.n}, paso ${n.index + 1} de ${n.level.steps.length}`, route: 'paso-' + n.step.id
   });
+  // Lo que se quedó en «todavía no» o en «casi» vuelve otro día, empezando por lo más antiguo.
+  const weak = ALL_STEPS.filter(x => { const f = s.feel[x.step.id]; return doneToday.includes('repaso-' + x.step.id) || (f && f.g < 3 && f.at < day) })
+    .filter(x => !out.some(o => o.id === x.step.id || o.route === 'pieza-' + x.step.id));
+  const again = weak.find(x => doneToday.includes('repaso-' + x.step.id)) || [...weak].sort((a, b) => s.feel[a.step.id].at.localeCompare(s.feel[b.step.id].at))[0];
+  if (again) out.push({ id: 'repaso-' + again.step.id, role: 'review', title: again.step.title, reason: s.feel[again.step.id]?.g === 1 ? 'Se te resistió: prueba más despacio' : s.feel[again.step.id]?.g === 2 ? 'Casi te salía: una vuelta más' : 'Repasado', route: 'paso-' + again.step.id });
   if (level >= 2) {
     const g = gameFor(level, day);
     out.push({ id: 'train-' + g.game, role: 'train', title: GAME_TITLES[g.game], reason: 'Una ronda corta con lo que más te cuesta', route: `juego-${g.game}-${g.level}` });

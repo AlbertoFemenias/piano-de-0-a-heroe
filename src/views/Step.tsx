@@ -5,7 +5,7 @@ import { ALL_STEPS, chapterById, KIND_NAMES, LEVELS, pieceOf, stepById, type Ste
 import { Player, stopAll } from '../audio/player';
 import { RIGHT } from '../music/patterns';
 import { keyRange, type MusicConfig } from '../music/sequence';
-import { completeStep, isDone, markSession, saveTempo, settings, state, touchPiece, undoStep, type Tempo } from '../state/store';
+import { completeStep, isDone, markSession, rateStep, type Feel, saveTempo, settings, state, touchPiece, undoStep, type Tempo } from '../state/store';
 import { nextStep } from '../state/session';
 import { opened, pieceById } from '../content/pieces';
 import { videoFor } from '../content/videos';
@@ -21,15 +21,15 @@ import { Blocks } from '../ui/Text';
 import { toast } from '../ui/toast';
 import { ChordStrip, Hands, PlayButton, Speed, Toggles } from '../ui/Transport';
 
-const improvises = (rh: string) => ['impro', 'imp5', 'mix6'].includes(rh);
+const improvises = (rh: string) => ['impro', 'imp5', 'mix6', 'improsi', 'improt', 'una', 'responde', 'imp3'].includes(rh);
 
 /** Escenario de una pieza con todos sus controles. */
 export function Performance({ player, romans, onPlay }: { player: Player; romans: boolean; onPlay?: () => void }) {
-  const range = useMemo(() => keyRange([...player.notes(0), ...player.notes(1)]), [player]);
+  const range = useMemo(() => keyRange([...player.notes(0), ...player.notes(1), ...(Array.isArray(player.cfg.pool) ? player.cfg.pool.map(m => ({ m })) : [])]), [player]);
   const play = () => { onPlay?.(); void player.play({ countIn: settings.value.countIn, guide: settings.value.guide }) };
   const cfg = player.cfg, st = player.status.value, sec = player.seq.chords[Math.max(0, player.chord.value)];
   const scale = (cfg.arr ? improvises(sec.rhp) : improvises(cfg.rh) || cfg.rh === 'none') && player.you.value && player.you.value !== 'L'
-    ? { root: player.seq.key.pc, iv: cfg.rh === 'none' && player.seq.chords.length === 1 ? [0, 2, 4, 7, 9] : player.seq.scale } : null;
+    ? { chord: cfg.pool === 'acorde', keys: Array.isArray(cfg.pool) ? cfg.pool : undefined, root: player.seq.key.pc, iv: cfg.rh === 'none' && player.seq.chords.length === 1 ? [0, 2, 4, 7, 9] : player.seq.scale } : null;
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if (e.code === 'Space' && !/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test((document.activeElement as HTMLElement)?.tagName)) { e.preventDefault(); if (player.active.value) player.stop(); else play() } };
     window.addEventListener('keydown', f);
@@ -80,8 +80,16 @@ function StepBody({ data }: { data: StepRef }) {
 
   const video = videoFor(step.id);
 
-  const complete = () => {
-    stopAll(); model.clear();
+  const rate = (g: Feel['g']) => {
+    rateStep(step.id, g);
+    if (g > 1) { complete(g); return }
+    // Todavía no: el paso se queda abierto, más despacio, y volverá en la sesión de otro día.
+    stopAll(); player!.speed.value = Math.max(.4, Math.round((player!.speed.value - .1) * 100) / 100);
+    markSession('repaso-' + step.id);
+    toast('Apuntado para repasar. He bajado el tempo: prueba otra vuelta, o sigue y ya volverá.');
+  };
+  const complete = (g?: Feel['g']) => {
+    stopAll(); model.clear(); if (g) markSession('repaso-' + step.id);
     const wasDone = isDone(step.id), before = state.peek();
     completeStep(step.id);
     const parts = opened(before, state.peek()), fresh = parts.length ? ` Se abre «${parts[0].part.lab}», de ${parts[0].piece.title}${parts.length > 1 ? `, y ${parts.length - 1} ${parts.length > 2 ? 'partes' : 'parte'} más` : ''}.` : '';
@@ -92,7 +100,7 @@ function StepBody({ data }: { data: StepRef }) {
     const n = following || (wasDone ? ALL_STEPS[pos + 1]?.step : nextStep(state.value)?.step);
     if (!n) { go('hoy'); return }
     const at = bpm && step.music ? ` a ${bpm} ppm${bpm < step.music.bpm ? ` (el original va a ${step.music.bpm})` : ', el tempo original'}` : '';
-    if (!wasDone) toast(`Paso hecho${at}.${fresh}`, () => { undoStep(step.id); go('paso-' + step.id) });
+    if (!wasDone) toast(`${g === 2 ? 'Casi: lo repasarás otro día' : 'Paso hecho'}${at}.${fresh}`, () => { undoStep(step.id); go('paso-' + step.id) });
     else if (at) toast(`Repasado${at}.`);
     go('paso-' + n.id);
   };
@@ -109,18 +117,24 @@ function StepBody({ data }: { data: StepRef }) {
       {kind}
       <h1>{step.title}</h1>
       <Blocks body={step.body} model={model} />
-      {step.goal && <p class="goal"><b>Objetivo</b> {step.goal}</p>}
       {step.music && <TempoLine full={step.music.bpm} t={mark} />}
       {step.theory && <p><a href={'#teoria-' + step.theory}>Más detalle en Teoría: {chapterById(step.theory)!.title}</a></p>}
       {sheet && <p><a href={'#chuleta-' + sheet.id}>Chuleta: {sheet.title}</a></p>}
       {video && <p><a href="#videos">Vídeo: {video.title}</a></p>}
       {step.jam && <p><button class="btn alt" onClick={() => go('crear')}>Abrir el Jam para crear</button></p>}
-      {!step.quiz && <div class="next"><button class="btn go" onClick={complete}><Icon n="check" /> {done && !bpm ? 'Siguiente paso' : bpm ? `Lo tengo a ${bpm} ppm` : 'Lo tengo'}</button>
-        {before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}</div>}
+      {!step.quiz && <div class="ways">{before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}
+        {player && !(done && !bpm) && following && <a class="prev" href={'#paso-' + following.id}>Saltar por ahora</a>}</div>}
+      <div class="foot">
+        {step.goal && <p class="goal"><b>Objetivo</b> {step.goal}</p>}
+        {!step.quiz && (player && !(done && !bpm) ? <div class="next rate" role="group" aria-label="¿Cómo te sale?">
+          <button class="btn alt" onClick={() => rate(1)}>Todavía no</button><button class="btn alt" onClick={() => rate(2)}>Casi</button>
+          <button class="btn go" onClick={() => rate(3)}><Icon n="check" /> Me sale{bpm ? <small> a {bpm} ppm</small> : ''}</button></div>
+          : <div class="next"><button class="btn go" onClick={() => complete()}><Icon n="check" /> {done ? 'Siguiente paso' : 'Lo tengo'}</button></div>)}
+      </div>
       {step.quiz && <div class="next quiet">{before && <a class="prev" href={'#paso-' + before.id}><Icon n="back" s={18} /> Anterior</a>}
         {following && <a class="prev" href={'#paso-' + following.id}>{done ? 'Siguiente paso' : 'Saltar por ahora'}</a>}</div>}
     </div>
-    {step.quiz ? <div class="field quizfield"><Game game={step.quiz.game} level={step.quiz.level} target={{ kind: 'streak', n: step.quiz.n, stepId: step.id }} onPass={complete} /></div>
+    {step.quiz ? <div class="field quizfield"><Game game={step.quiz.game} level={step.quiz.level} target={{ kind: 'streak', n: step.quiz.n, stepId: step.id }} onPass={() => complete()} /></div>
       : player ? <div class="field"><Performance player={player} romans={romans} /></div>
         : <div class="field demo"><Demo model={model} range={range} romans={romans} /></div>}
   </article>;
@@ -143,12 +157,13 @@ export function Demo({ model, range, romans }: { model: StageModel; range: [numb
 }
 
 function LevelEnd({ data }: { data: StepRef }) {
-  const { level, step } = data, next = LEVELS[level.n];
+  const { level, step } = data, next = LEVELS[level.n], left = level.steps.filter(x => !isDone(x.id)), sure = state.value.feel[step.id]?.g !== 2;
   return <section class="levelend">
     <div class="rain" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={`--x:${(i * 37) % 100};--d:${(i * 13) % 11};--h:${2 + (i * 7) % 6};--c:${i % 3}`} />)}</div>
     <div>
-      <h1>Nivel {level.n} terminado</h1>
-      <p class="big">«{level.piece}» ya es tuya. La tienes en <a class="inv" href="#piezas">Piezas</a>.{state.value.tempos[step.id] ? ` La has tocado a ${state.value.tempos[step.id].last} ppm.` : ''}</p>
+      <h1>{left.length ? 'Has llegado a la pieza' : `Nivel ${level.n} terminado`}</h1>
+      <p class="big">«{level.piece}» {sure ? 'ya es tuya' : 'casi es tuya: volverá a salir en Hoy'}. La tienes en <a class="inv" href="#piezas">Piezas</a>.{state.value.tempos[step.id] ? ` La has tocado a ${state.value.tempos[step.id].last} ppm.` : ''}</p>
+      {left.length > 0 && <p>De este nivel te {left.length === 1 ? 'queda un paso' : `quedan ${left.length} pasos`}: <a class="inv" href={'#paso-' + left[0].id}>{left[0].title}</a>.</p>}
       {next ? <p>Ahora viene {next.title.charAt(0).toLowerCase() + next.title.slice(1)}. Al final tocarás {next.outcome}.</p> : <p>Has llegado al final de la ruta. Sigue con tu repertorio, el Jam y la sesión de cada día: la música empieza ahora.</p>}
       <div class="row">
         {next && <button class="btn sun" onClick={() => go('paso-' + next.steps[0].id)}>Empezar el nivel {next.n}</button>}

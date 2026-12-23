@@ -21,6 +21,8 @@ export interface MusicConfig {
   bassLo?: number; bassHi?: number; arr?: Section[]; end?: string;
   /** 0 = recto; 0.33 = tresillo de swing completo. */
   swing?: number; drums?: string;
+  /** Teclas con las que se improvisa; sin ellas, la escala de la progresión. */
+  pool?: number[] | 'acorde';
 }
 export interface SeqChord {
   c: Chord; tn: Tone[]; name: string; start: number; dur: number; rh: number[]; B: number;
@@ -37,7 +39,7 @@ export interface Note {
 }
 export interface Sequence {
   key: Tone; min: boolean; scale: number[]; meter: number; length: number;
-  chords: SeqChord[]; progLength: number; ends: boolean;
+  chords: SeqChord[]; progLength: number; ends: boolean; pool?: number[] | 'acorde';
 }
 
 const progOf = (cfg: MusicConfig) => (cfg.custom ? null : PROGRESSIONS.find(p => p.id === cfg.prog) || PROGRESSIONS[0]);
@@ -67,6 +69,8 @@ export function buildSequence(cfg: MusicConfig): Sequence {
     voices[i] = pv = cfg.voic === 'root' ? stack(pcs[i], 60) : nearestVoicing(pcs[i], pv);
     const lh = slots[i].sec?.lh || cfg.lh;
     basses[i] = pb = nearestBass(lh === 'pedal' ? key.pc : bassTone(c, tones[i]).pc, pb, cfg.bassLo, cfg.bassHi);
+    // El 1–5–8 sube una octava: si acabaría en una tecla de la derecha, empieza una octava más abajo.
+    if (lh === 'balada' && voices[i].includes(pb + 12) && pb >= 48) basses[i] = pb -= 12;
   });
 
   let start = 0;
@@ -85,7 +89,7 @@ export function buildSequence(cfg: MusicConfig): Sequence {
   });
   return {
     key, min, scale: (SCALES[p?.sc || 'pmaj'] || SCALES.pmaj).iv, meter: M, length: start, chords: seq,
-    progLength: base.length, ends: !!cfg.arr
+    progLength: base.length, ends: !!cfg.arr, pool: cfg.pool
   };
 }
 
@@ -163,7 +167,7 @@ function applyFills(out: Raw[], c: Ctx, seq: Sequence) {
     out.push({ t: last, d: 1, n: [ap], v: .74, h: 'L', L: target ? { [ap]: toneName(spell(mod(ap, 12), (target.l + (up ? 6 : 1)) % 7)) } : undefined });
   }
   if (F.includes('casc')) {
-    cut('R', last);
+    cut('R', last); cut('L', last);
     c.V.map(m => m - 12).concat(c.V).slice(-6).forEach((m, k) => out.push({ t: last + k / 6, d: 1 - k / 6, n: [m], v: .42 + k * .05, h: 'R' }));
   }
 }
@@ -197,6 +201,12 @@ export function notesOf(seq: Sequence, cfg: MusicConfig, seed = 1): Note[] {
     if (x.lh === 'sosten' && prev?.lh === 'sosten' && prev.B === x.B && x.start % M) {
       for (const n of notes) if (n.h === 'L' && Math.abs(n.t + n.d - x.start) < 1e-6) n.d += x.dur;
       for (let k = raw.length - 1; k >= 0; k--) if (raw[k].h === 'L') raw.splice(k, 1);
+    }
+    // Una octava de la izquierda no pisa la tecla que está usando la derecha: se queda en la nota de abajo.
+    const right = raw.filter(e => e.h === 'R');
+    for (const e of raw) if (e.h === 'L' && e.n.length > 1) {
+      const free = e.n.filter((m, k) => !k || !right.some(r => r.n.includes(m) && r.t < e.t + e.d - 1e-6 && e.t < r.t + r.d - 1e-6));
+      e.n = free;
     }
     for (const e of raw) {
       const t0 = swingTime(x.start + e.t, cfg.swing || 0), t1 = swingTime(x.start + e.t + e.d, cfg.swing || 0);
