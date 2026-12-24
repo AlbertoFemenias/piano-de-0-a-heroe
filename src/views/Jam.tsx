@@ -1,8 +1,8 @@
 /** Jam: estilos que suenan solos explicando qué hace cada mano, y un taller para crear los propios. */
-import { signal, useSignal } from '@preact/signals';
+import { effect, signal, useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { GROOVES } from '../audio/drums';
-import { Player, stopAll } from '../audio/player';
+import { Player, stopAll, type You } from '../audio/player';
 import { STYLES } from '../content';
 import { LEFT, RIGHT } from '../music/patterns';
 import { COLORS, FILLS, PROGRESSIONS } from '../music/progressions';
@@ -19,17 +19,21 @@ const Tabs = ({ on }: { on: 'jam' | 'crear' }) => <nav class="tabs" aria-label="
 const keyName = (c: MusicConfig) => `${toneName(tonic(c.key, isMinor(c)))} ${isMinor(c) ? 'menor' : 'mayor'}`;
 
 const styleIx = signal(0), stay = signal(false);
+/** Lo que eliges se queda al pasar de un estilo a otro. */
+let keep: { you: You; drums: boolean; metro: boolean; speed: number } = { you: null, drums: true, metro: false, speed: 1 };
+function jamPlayer(cfg: MusicConfig) { const p = new Player({ voic: 'smooth', ...cfg }); p.you.value = keep.you; p.drums.value = keep.drums; p.metro.value = keep.metro; p.speed.value = keep.speed; return p }
 export function Jam() {
-  const st = STYLES[styleIx.value], player = useMemo(() => new Player({ voic: 'smooth', ...st.music }), [st]);
+  const st = STYLES[styleIx.value], player = useMemo(() => jamPlayer(st.music), [st]);
   const range = useMemo(() => keyRange(innerWidth < 700 ? player.notes(0) : [{ m: 36 }, { m: 83 }, ...player.notes(0)]), [player]);
   const start = (p: Player) => {
     markSession('free');
-    void p.play({ background: true, drums: drumsOn.value ? 'x' : '', onEnd: () => { drumsOn.value = p.drums.value; if (!stay.value) styleIx.value = (styleIx.value + 1) % STYLES.length; pending.value++ } });
+    void p.play({ background: true, onEnd: () => { if (!stay.value) styleIx.value = (styleIx.value + 1) % STYLES.length; pending.value++ } });
   };
-  const pending = useSignal(0), drumsOn = useSignal(true);
+  const pending = useSignal(0);
+  useEffect(() => effect(() => { keep = { you: player.you.value, drums: player.drums.value, metro: player.metro.value, speed: player.speed.value } }), [player]);
   useEffect(() => { if (pending.value) { const t = setTimeout(() => start(player), 1200); return () => clearTimeout(t) } return undefined }, [pending.value]);
   useEffect(() => () => stopAll(), []);
-  const pickStyle = (i: number) => { const was = player.active.value; if (was) drumsOn.value = player.drums.value; stopAll(); styleIx.value = i; if (was) pending.value++ };
+  const pickStyle = (i: number) => { const was = player.active.value; stopAll(); styleIx.value = i; if (was) pending.value++ };
   const c = player.seq.chords[Math.max(0, player.chord.value)], sec = st.music.arr![Math.min(c.si, st.music.arr!.length - 1)], end = c.k < 0;
   return <div class="jam">
     <div class="wrap head"><h1>Jam</h1><Tabs on="jam" />

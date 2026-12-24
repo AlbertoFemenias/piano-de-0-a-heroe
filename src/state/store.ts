@@ -110,7 +110,11 @@ export const isDone = (id: string) => !!state.value.done[id];
 export function saveTempo(id: string, bpm: number) {
   update(s => ({ tempos: { ...s.tempos, [id]: { last: bpm, best: Math.max(bpm, s.tempos[id]?.best || 0) } } }));
 }
+/** Pide al navegador que no borre lo guardado si le falta espacio. Firefox preguntaría a la persona: ahí no se pide. */
+let asked = false;
+function persist() { if (asked || /Firefox/.test(navigator.userAgent)) return; asked = true; try { void navigator.storage?.persist?.().catch(() => { /* no pasa nada */ }) } catch { /* sin soporte */ } }
 export function completeStep(id: string) {
+  persist();
   // Repasar un paso ya hecho no cambia por dónde vas en la ruta.
   update(s => (s.done[id] ? {} : { started: true, done: { ...s.done, [id]: today() }, last: id }));
   markSession(id);

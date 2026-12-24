@@ -27,7 +27,7 @@ export class StageModel {
     const token = this.token;
     this.player.value = null;
     this.running.value = id;
-    if (!(await startAudio())) return;
+    if (!(await startAudio())) { if (token === this.token) this.running.value = null; return }
     await pianoReady(4000);
     if (token !== this.token) return;
     let t = audioTime() + .06;

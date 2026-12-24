@@ -1,7 +1,7 @@
 /** Reproductor: programa notas, batería y metrónomo con antelación y dice en qué pulso va la música. */
 import { computed, signal } from '@preact/signals';
 import { buildSequence, notesOf, swingTime, type MusicConfig, type Note, type Sequence } from '../music/sequence';
-import { click, heardTime, audioTime, keepAwake, pianoReady, playDrum, playNote, silence, startAudio } from './engine';
+import { audioLost, click, heardTime, audioTime, keepAwake, pianoReady, playDrum, playNote, silence, startAudio } from './engine';
 import { grooveHits, type DrumHit } from './drums';
 
 export type You = 'L' | 'R' | 'both' | null;
@@ -149,8 +149,11 @@ export class Player {
   }
   setRegion(r: [number, number] | null) {
     this.region.value = r;
-    if (this.active.value) void this.play({ ...this.opt, countIn: false });
+    if (this.active.value) { const { loop, background, onEnd } = this.opt; void this.play({ loop, background, onEnd }) } // guía, batería y clic, como estén ahora
   }
+
+  /** Al pasar a segundo plano el temporizador se frena: se adelanta trabajo para que no haya un corte. */
+  hurry() { if (this.active.value && this.timer) this.tick() }
 
   private silentFor(h: 'L' | 'R', pass: number) { const y = this.handAt(pass); return y === 'both' || y === h }
 
@@ -224,7 +227,8 @@ export class Player {
 
 document.addEventListener('visibilitychange', () => {
   const p = current.value;
-  if (document.hidden) { if (p && !p.background) p.stop() }
-  else if (p?.active.value) void keepAwake(true);
+  if (document.hidden) { if (p && !p.background) p.stop(); else p?.hurry() }
+  else if (p?.active.value) { void keepAwake(true); void startAudio().then(ok => { if (!ok) p.stop() }) }
 });
 window.setInterval(() => current.value?.checkEnd(), 1000);
+audioLost.subscribe(n => { if (n) current.peek()?.stop() });

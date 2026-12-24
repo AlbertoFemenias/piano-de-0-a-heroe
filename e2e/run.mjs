@@ -103,6 +103,10 @@ await go('acordes'); await click('Mi♭'); await click('maj7'); ok((await text('
 
 await go('jam'); await p.click('.play.big'); await wait(2500); ok(await lit() > 0, 'jam suena');
 for (const b of await p.$$('.shelf button')) { await b.evaluate(x => x.click()); await wait(1500); ok(await p.$eval('.play.big', e => e.dataset.on) === 'true', 'estilo ' + await b.evaluate(x => x.textContent)) }
+{ const press = t => p.evaluate(t => [...document.querySelectorAll('.transport button')].find(e => e.textContent.trim() === t)?.getAttribute('aria-pressed'), t);
+  await go('jam'); await click('Derecha'); await wait(60); await p.click('[aria-label="Siguiente estilo"]'); await wait(200); ok(await press('Derecha') === 'true', 'la mano elegida sigue en el estilo siguiente');
+  await go('paso-balada158'); await p.click('.play.big'); await wait(900); await click('Guía'); await wait(60); await p.evaluate(() => document.querySelectorAll('.chords button')[1].click()); await wait(500); ok(await press('Guía') === 'true' && await p.$('.strip[data-loop=true]'), 'el bucle conserva la guía');
+  await go('ruta'); await p.evaluate(() => window.scrollTo(0, 900)); await wait(150); await p.evaluate(() => { location.hash = 'paso-balada158' }); await wait(300); await p.click('[aria-label="Salir del paso"]'); await wait(400); ok(await p.evaluate(() => scrollY) > 800, 'la ruta vuelve a su altura'); await go('jam'); }
 await click('Llevar esta parte'); ok(await p.$('.toks'), 'llevar a Crear');
 await go('crear'); const before = (await p.$$('.toks li')).length; await p.click('.add .bor'); await wait(100); ok((await p.$$('.toks li')).length === before + 1, 'añadir acorde');
 const sel = await p.$$('.pick select');

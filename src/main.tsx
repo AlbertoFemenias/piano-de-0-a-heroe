@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { effect } from '@preact/signals';
 import { useErrorBoundary } from 'preact/hooks';
-import { setSound } from './audio/engine';
+import { audioLost, setSound } from './audio/engine';
 import { current, stopAll } from './audio/player';
 import { addPractice, exportCode, settings, state, storageWorks } from './state/store';
 import { installComputerKeys, lastTouch } from './ui/live';
@@ -79,6 +79,7 @@ function App() {
 
 effect(() => { const t = settings.value.theme; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t });
 setSound(settings.peek());
+audioLost.subscribe(n => { if (n) toast('El sonido se ha cortado. Pulsa Tocar para seguir.') });
 installComputerKeys();
 effect(() => { if (!storageWorks.value) toast('Este navegador no deja guardar el progreso. Copia tu código en Ajustes antes de cerrar.') });
 

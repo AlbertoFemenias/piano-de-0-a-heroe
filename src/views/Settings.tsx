@@ -4,6 +4,7 @@ import { stopAll } from '../audio/player';
 import { ALL_STEPS } from '../content';
 import { exportCode, importCode, replaceState, resetProgress, setSettings, settings, state, storageWorks } from '../state/store';
 import { go } from '../ui/router';
+import { InstallSection } from '../ui/install';
 import { toast } from '../ui/toast';
 
 const Seg = <T extends string | number>({ label, value, opts, on }: { label: string; value: T; opts: [T, string][]; on: (v: T) => void }) =>
@@ -41,7 +42,7 @@ export function Settings() {
       <label class="line"><span>Volumen</span><input type="range" min="0" max="1" step=".05" value={s.volume} onInput={e => sound({ volume: +e.currentTarget.value })} /></label>
       <label class="line"><span>Eco de la sala</span><input type="range" min="0" max=".7" step=".05" value={s.reverb} onInput={e => sound({ reverb: +e.currentTarget.value })} /></label>
       <p><button class="btn alt" onClick={() => void sample()}>Probar el sonido</button></p>
-      <p class="mute">¿No oyes nada en el iPhone? Quita el modo silencio y sube el volumen.</p></section>
+      <p class="mute">¿No oyes nada en el iPhone? Sube el volumen y, si sigue igual, quita el modo silencio.</p></section>
     <section><h2>Al tocar</h2>
       <Switch label="Cuenta de entrada" note="Un compás de clics antes de empezar" value={s.countIn} on={v => setSettings({ countIn: v })} />
       <Switch label="Oír bajito lo que me toca" note="Una guía suave de la mano que tocas tú" value={s.guide} on={v => setSettings({ guide: v })} />
@@ -50,6 +51,7 @@ export function Settings() {
     <section><h2>Pantalla</h2>
       <Seg label="Nombres en las teclas" value={s.names} opts={[['do', 'Solo los Do'], ['all', 'Todos'], ['none', 'Ninguno']]} on={v => setSettings({ names: v })} />
       <Seg label="Tema" value={s.theme} opts={[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']]} on={v => setSettings({ theme: v })} /></section>
+    <InstallSection />
     <section><h2>Tu práctica</h2>
       <p>Llevas {done} de {ALL_STEPS.length} pasos y has tocado {Object.keys(state.value.days).length} {Object.keys(state.value.days).length === 1 ? 'día' : 'días'}.</p>
       <h3>Pasar a otro dispositivo</h3>

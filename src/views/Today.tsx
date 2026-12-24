@@ -5,6 +5,7 @@ import { addDays, dayNow, state, streakOf } from '../state/store';
 import { ALL_STEPS } from '../content';
 import { Icon } from '../ui/icons';
 import { LevelRow } from '../ui/levels';
+import { InstallNote } from '../ui/install';
 import { go } from '../ui/router';
 import { PieceRow } from './Pieces';
 
@@ -49,6 +50,7 @@ export function Today() {
         <p>Pulsa un número para ir a ese nivel o repasarlo.</p>
       </section>
     </div>
+    <InstallNote />
     <section class="wrap">
       <h2>Tus piezas</h2>
       {mine.length ? <><ul class="rep">{mine.slice(0, 4).map(x => <PieceRow key={x.piece.id} x={x} />)}</ul><p><a href="#piezas">Ver todas las piezas</a></p></>

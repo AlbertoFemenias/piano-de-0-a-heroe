@@ -14,6 +14,8 @@ let instrument: Instrument = 'grand', volume = .85, reverb = .25;
 const SAMPLE_NOTES = [33, ...range(20).map(i => 36 + i * 3), 96];
 interface Sample { buf: AudioBuffer; at: number }
 const samples = { s: new Map<number, Sample>(), f: new Map<number, Sample>() };
+/** Con menos muestras que estas, las notas se estirarían demasiado: suena el eléctrico. */
+const ENOUGH = 16;
 let loading: Promise<void> | null = null;
 
 export const audioTime = () => ctx?.currentTime ?? 0;
@@ -46,6 +48,8 @@ function room(c: BaseAudioContext, seconds: number): AudioBuffer {
 
 function create(): AudioContext {
   const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  // Que suene aunque el iPhone esté en silencio, como un vídeo o un reproductor.
+  try { const n = navigator as unknown as { audioSession?: { type: string } }; if (n.audioSession) n.audioSession.type = 'playback' } catch { /* sin soporte */ }
   const c = new AC({ latencyHint: 'interactive' });
   master = c.createGain();
   dry = c.createGain();
@@ -61,12 +65,27 @@ function create(): AudioContext {
   return c;
 }
 
-/** Hay que llamarla desde un gesto. Devuelve false si el navegador no tiene audio web. */
+/** Sube cada vez que el sonido se corta por algo de fuera (una llamada, otra app) y no se puede recuperar. */
+export const audioLost = signal(0);
+let stuck = false;
+function watch(c: AudioContext) {
+  c.onstatechange = () => {
+    if (c !== ctx || c.state === 'running' || c.state === 'closed' || document.hidden) return;
+    void c.resume().catch(() => { /* hará falta otro gesto */ });
+    setTimeout(() => { if (c === ctx && c.state !== 'running' && !document.hidden) { stuck = true; audioLost.value++ } }, 1200);
+  };
+}
+/** Hay que llamarla desde un gesto. Devuelve false si no hay audio web o el navegador no deja que suene. */
 export async function startAudio(): Promise<boolean> {
   try {
-    if (!ctx) { ctx = create(); setSound({}) }
-    if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 800))]);
+    // En el iPhone, un audio interrumpido a veces no vuelve: se empieza con otro.
+    if (ctx && stuck && ctx.state !== 'running') { const old = ctx; ctx = null; voices.clear(); percussion.clear(); void old.close().catch(() => { /* ya cerrado */ }) }
+    stuck = false;
+    if (!ctx) { ctx = create(); setSound({}); watch(ctx) }
     void loadPiano();
+    const c = ctx;
+    if (c.state !== 'running') await Promise.race([c.resume().catch(() => { /* sin permiso */ }), new Promise(r => setTimeout(r, 2000))]);
+    if ((c.state as string) !== 'running') { stuck = true; audioLost.value++; return false }
     return true;
   } catch { return false }
 }
@@ -79,7 +98,7 @@ export function loadPiano(): Promise<void> {
   const Off = window.OfflineAudioContext || (window as unknown as { webkitOfflineAudioContext: typeof OfflineAudioContext }).webkitOfflineAudioContext;
   const dec = new Off(2, 1, 44100);
   const order = [...SAMPLE_NOTES].sort((a, b) => Math.abs(a - 60) - Math.abs(b - 60));
-  const jobs = [...order.map(m => ['s', m] as const), ...order.map(m => ['f', m] as const)];
+  const jobs = [...order.map(m => ['s', m] as const), ...order.map(m => ['f', m] as const)].filter(([l, m]) => !samples[l].has(m));
   let done = 0, failed = 0;
   const one = async ([layer, m]: readonly ['s' | 'f', number]) => {
     try {
@@ -96,7 +115,7 @@ export function loadPiano(): Promise<void> {
   loading = (async () => {
     const queue = jobs.slice();
     await Promise.all(range(6).map(async () => { for (let j = queue.shift(); j; j = queue.shift()) await one(j) }));
-    if (failed) { loading = null; if (samples.s.size < 4) pianoState.value = 'error' }
+    if (failed) { loading = null; pianoState.value = samples.s.size < ENOUGH ? 'error' : 'ready' }
     else pianoState.value = 'ready';
   })();
   return loading;
@@ -122,7 +141,7 @@ function sampled(m: number, t: number, d: number, v: number, felt: boolean, trim
   const strong = !felt && v > .6 && samples.f.size === SAMPLE_NOTES.length, bank = strong ? samples.f : samples.s;
   let near = -1, dist = 99;
   for (const k of bank.keys()) if (Math.abs(k - m) < dist) { dist = Math.abs(k - m); near = k }
-  if (near < 0 || dist > 9) return null;
+  if (near < 0 || dist > 9 || pianoState.peek() === 'error') return null;
   const c = ctx!, { buf, at } = bank.get(near)!, src = c.createBufferSource(), g = c.createGain(), lp = c.createBiquadFilter();
   src.buffer = buf;
   src.playbackRate.value = Math.pow(2, (m - near) / 12);

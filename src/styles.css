@@ -313,3 +313,4 @@ button.where{display:flex;align-items:center;gap:6px;border:0;background:none;mi
 @media(min-width:1000px){.perf[data-letra=true] .strip{display:none}}
 .kind.play{color:var(--dark)}
 @media(max-width:560px){.bar .holes{flex:0 1 auto;min-width:0}.bar .holes li{flex:0 1 22px;min-width:12px}.bar .holes a{width:100%}.bar .holes a::before{width:min(14px,70%)}.bar .holes a[aria-current]::before{width:min(20px,92%)}.bar .where{flex:1 0 104px}}
+.install{background:var(--soft);border-radius:18px;padding:20px 22px;display:grid;gap:10px;max-width:70ch;margin-bottom:34px}.install .btn.alt{background:var(--paper)}
